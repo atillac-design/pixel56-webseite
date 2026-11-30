@@ -5,6 +5,8 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { ArrowIcon, ClientMarquee, CloseCta, ContactStrip } from "@/components/ui";
 import { artikelInKategorie, blogKategorien, getBlogKategorie } from "@/lib/blog";
+import BlogCover, { CoverLegende } from "@/components/BlogCover";
+import { coverQuelle } from "@/lib/blog-cover";
 import { site } from "@/lib/site";
 import { routes } from "@/lib/routes";
 
@@ -91,7 +93,7 @@ export default async function BlogKategoriePage({ params }: Props) {
                   <span>NEUESTER ARTIKEL · {kategorie.label.toUpperCase()}</span>
                   <i>{beitraege[0].lesezeit} MIN.</i>
                 </div>
-                <div className={`blog-cover ${beitraege[0].cover} kat-${kategorie.slug}`} data-tag={kategorie.label} aria-hidden="true" />
+                <BlogCover artikel={coverQuelle(beitraege[0])} variante="gross" prioritaet />
                 <strong className="bf-title">{beitraege[0].titel}</strong>
                 <p className="bf-text">{beitraege[0].teaser}</p>
                 <span className="bf-meta">{datumLesbar(beitraege[0].datum)} · Artikel lesen <ArrowIcon /></span>
@@ -114,10 +116,11 @@ export default async function BlogKategoriePage({ params }: Props) {
             </div>
             <p className="band-note">Nach Datum sortiert, neueste zuerst.</p>
           </div>
+          <CoverLegende />
           <div className="blog-grid reveal">
             {beitraege.map((beitrag) => (
               <Link className="blog-card" href={`/blog/${beitrag.slug}`} key={beitrag.slug}>
-                <div className={`blog-cover ${beitrag.cover} kat-${kategorie.slug}`} data-tag={kategorie.label} />
+                <BlogCover artikel={coverQuelle(beitrag)} />
                 <h3>{beitrag.titel}</h3>
                 <p>{beitrag.teaser}</p>
                 <span className="bc-meta">{beitrag.lesezeit} Min. Lesezeit{beitrag.datum ? ` · ${datumLesbar(beitrag.datum)}` : ""}</span>

@@ -11,6 +11,7 @@ const artikel: Artikel = {
   slug: "seo-dauer-bis-ergebnisse",
   cover: "c5",
   kategorie: "SEO",
+  art: "strategie",
   titel: "Wie lange dauert SEO? Ehrliche Zeiträume für Betriebe",
   seoTitel: "Wie lange dauert SEO? Ehrliche Zeiträume",
   teaser:

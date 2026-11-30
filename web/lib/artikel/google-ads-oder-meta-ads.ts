@@ -7,6 +7,8 @@ const artikel: Artikel = {
   slug: "google-ads-oder-meta-ads",
   cover: "c3",
   kategorie: "Wachstum",
+  art: "werbung",
+  titelbild: { src: "/bilder/foto-idee-gluehbirne.webp", alt: "Glühbirne als Sinnbild für die Entscheidung zwischen zwei Werbekanälen" },
   titel: "Google Ads oder Meta Ads: Was passt zu welchem Betrieb?",
   seoTitel: "Google Ads oder Meta Ads: Was passt zu dir?",
   teaser:

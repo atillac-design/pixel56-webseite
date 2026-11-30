@@ -8,6 +8,7 @@ const artikel: Artikel = {
   slug: "karriereseite-die-bewerbungen-bringt",
   cover: "c4",
   kategorie: "Website",
+  art: "technik",
   titel: "Karriereseite, die Bewerbungen bringt: Was gehört drauf?",
   seoTitel: "Karriereseite, die Bewerbungen bringt",
   teaser:

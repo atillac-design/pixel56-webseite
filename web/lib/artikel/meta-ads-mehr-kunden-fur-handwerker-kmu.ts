@@ -9,6 +9,8 @@ const artikel: Artikel = {
   slug: "meta-ads-mehr-kunden-fur-handwerker-kmu",
   cover: "c2",
   kategorie: "Meta-Ads",
+  art: "werbung",
+  hinweis: "meistgelesen",
   titel: "Meta Ads für Handwerk und KMU: Wie kommen daraus Kunden?",
   seoTitel: "Meta Ads für Handwerk und KMU: So kommen Kunden",
   teaser:

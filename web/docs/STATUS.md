@@ -1264,6 +1264,34 @@ woff2-Anfrage mehr, Überschrift mit und ohne gedrosselter Schrift gleich
 hoch, Build 748 Seiten, Hintergrund dunkel ab dem ersten Frame.
 Nicht gepusht, wartet auf „push“ des Inhabers.
 
+## 30.11.2026 (lokal): Titelbilder, Farbrahmen und Marken für den Blog
+
+- Anlass: Sprachnachricht des Inhabers nach dem Push der Blog-Woche 4. Die
+  Artikel wirkten ohne Titelbild, neue Artikel waren nicht erkennbar, er
+  wünschte Bilder (generiert oder über Canva, mit Logo), farbige Rahmen je
+  Art (grün hilfreich, gelb Idee, blau Technik), „Neu“ und „beliebtester
+  Blog“. Befund: Cover waren Farbverlauf plus Themenzeichnung je Kategorie,
+  innerhalb einer Kategorie identisch.
+- Umsetzung ohne KI-Bilder: `lib/blog-typen.ts` um `art`, `hinweis`,
+  `titelbild` erweitert; `lib/blog-cover.ts` mit Arten (Label, Farbe),
+  Standard-Art und Standardfoto je Kategorie, `istNeu` (21 Tage),
+  `titelbildVon` (eigenes Bild → erstes Artikelbild → Kategorie-Foto);
+  `components/BlogCover.tsx` (Foto, Farbrahmen über `--art`, Art-Marke mit
+  Symbol unten links, „Neu“/„Meistgelesen“/„Tipp der Redaktion“ oben rechts,
+  Logo unten rechts, Verlaufsschatten) plus `CoverLegende`. Stile in
+  `globals.css` (`.blog-cover` Rahmen, `.bc-*`, `.blog-legende`); die alte
+  Kategorie-Pille `::before` nur noch bei `data-tag`. Eingebaut auf `/blog`
+  (Aufmacher, neueste, Archiv, Legende), Themenseiten, Startseite,
+  Artikelkopf und „Weitere Artikel“.
+- Zuordnung der neuen Artikel: KI-Übersichten ki + Tipp der Redaktion,
+  Bewerberkampagne werbung, SEO-Dauer strategie, Karriereseite technik,
+  5 Hebel anleitung, Google/Meta werbung (Titelbild Glühbirne, damit nicht
+  dasselbe Motiv wie der Meta-Artikel daneben), KI für Selbstständige ki +
+  meistgelesen, Relaunch technik, Meta Ads werbung + meistgelesen.
+  „Meistgelesen“ nach Export vom 23.11. (meiste Blog-Klicks).
+- Build 759 Seiten, `tsc` ohne Fehler, `seo:check:strict` ohne Befund,
+  `blog:check` unverändert 10/10, Playwright Desktop/Handy ohne Skriptfehler.
+
 ## 30.11.2026 (lokal): Blog-Woche 4, zwei Artikel
 
 - Neu: `website-relaunch-ohne-rankingverlust` (Kategorie Website). Titel

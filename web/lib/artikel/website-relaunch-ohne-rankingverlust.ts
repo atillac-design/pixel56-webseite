@@ -7,6 +7,7 @@ const artikel: Artikel = {
   slug: "website-relaunch-ohne-rankingverlust",
   cover: "c5",
   kategorie: "Website",
+  art: "technik",
   titel: "Relaunch ohne Rankingverlust: Was muss auf die Checkliste?",
   seoTitel: "Relaunch ohne Rankingverlust: Checkliste",
   teaser:

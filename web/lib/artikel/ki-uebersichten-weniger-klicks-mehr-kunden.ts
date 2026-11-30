@@ -4,6 +4,8 @@ const artikel: Artikel = {
   slug: "ki-uebersichten-weniger-klicks-mehr-kunden",
   cover: "c2",
   kategorie: "SEO",
+  art: "ki",
+  hinweis: "empfehlung",
   titel: "Googles KI-Übersichten: Weniger Klicks heißt nicht weniger Kunden",
   seoTitel: "KI-Übersichten: Klicks sinken, Kunden nicht",
   teaser:

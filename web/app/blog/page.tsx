@@ -5,7 +5,9 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { ArrowIcon, ClientMarquee, CloseCta, ContactStrip } from "@/components/ui";
 import { getBlogBeitraege } from "@/lib/sanity";
-import { artikel as fallbackArtikel, artikelInKategorie, blogKategorien, coverKlasse } from "@/lib/blog";
+import { artikel as fallbackArtikel, artikelInKategorie, blogKategorien } from "@/lib/blog";
+import BlogCover, { CoverLegende } from "@/components/BlogCover";
+import type { CoverQuelle } from "@/lib/blog-cover";
 import { site } from "@/lib/site";
 import { resourceRoutes, routes } from "@/lib/routes";
 import seoFreebieImage from "@/public/bilder/freebie-seo-ebook-transparent.webp";
@@ -27,7 +29,10 @@ export const metadata: Metadata = {
   },
 };
 
-type Karte = { cover: string; tag: string; title: string; text: string; meta: string; slug: string; datum: string };
+type Karte = { cover: string; tag: string; title: string; text: string; meta: string; slug: string; datum: string } & Pick<CoverQuelle, "art" | "hinweis" | "titelbild" | "body">;
+
+/** Daten für das Titelbild einer Karte (statische Artikel bringen Art, Hinweis und Bild mit, CMS-Beiträge nur Kategorie und Farbe). */
+const coverVon = (a: Karte): CoverQuelle => ({ titel: a.title, kategorie: a.tag, cover: a.cover, datum: a.datum, art: a.art, hinweis: a.hinweis, titelbild: a.titelbild, body: a.body });
 
 const resources = [
   { tag: "Checkliste · PDF", title: "SEO-Checkliste", text: "Lokales SEO für Handwerker: sieben Schritte, 30 Prüfpunkte, Textvorlagen für Bewertungen, Selbsttest und ein Wochenplan mit 30 Minuten. Ehrlich eingeordnet, ohne Platz-1-Versprechen.", href: resourceRoutes["seo-checkliste"], image: seoFreebieImage },
@@ -54,7 +59,7 @@ export default async function BlogPage() {
   const cmsSlugs = new Set(cmsArtikel.map((a) => a.slug));
   const statisch: Karte[] = fallbackArtikel
     .filter((a) => !cmsSlugs.has(a.slug))
-    .map((a) => ({ cover: a.cover, tag: a.kategorie, title: a.titel, text: a.teaser, meta: `${a.kategorie} · ${a.lesezeit} Min. Lesezeit`, slug: a.slug, datum: a.datum }));
+    .map((a) => ({ cover: a.cover, tag: a.kategorie, title: a.titel, text: a.teaser, meta: `${a.kategorie} · ${a.lesezeit} Min. Lesezeit`, slug: a.slug, datum: a.datum, art: a.art, hinweis: a.hinweis, titelbild: a.titelbild, body: a.body }));
   const alle = [...cmsArtikel, ...statisch].sort((a, b) => b.datum.localeCompare(a.datum));
   const [neuester, ...uebrige] = alle;
   const neueste = uebrige.slice(0, 5);
@@ -117,7 +122,7 @@ export default async function BlogPage() {
                   <span>NEUESTER ARTIKEL · {neuester.tag.toUpperCase()}</span>
                   <i>{neuester.meta.split(" · ")[1] ?? "LESEN"}</i>
                 </div>
-                <div className={`blog-cover ${neuester.cover} ${coverKlasse(neuester.tag)}`} data-tag={neuester.tag} aria-hidden="true" />
+                <BlogCover artikel={coverVon(neuester)} variante="gross" prioritaet />
                 <strong className="bf-title">{neuester.title}</strong>
                 <p className="bf-text">{neuester.text}</p>
                 <span className="bf-meta">{datumLesbar(neuester.datum)} · Artikel lesen <ArrowIcon /></span>
@@ -162,10 +167,11 @@ export default async function BlogPage() {
               uns so oder ähnlich im Erstgespräch gestellt wurde.
             </p>
           </div>
+          <CoverLegende />
           <div className="blog-grid reveal">
             {neueste.map((a) => (
               <Link className="blog-card" href={`/blog/${a.slug}`} key={a.slug}>
-                <div className={`blog-cover ${a.cover} ${coverKlasse(a.tag)}`} data-tag={a.tag} />
+                <BlogCover artikel={coverVon(a)} />
                 <h3>{a.title}</h3>
                 <p>{a.text}</p>
                 <span className="bc-meta">{a.meta}{a.datum ? ` · ${datumLesbar(a.datum)}` : ""}</span>
@@ -219,7 +225,7 @@ export default async function BlogPage() {
             <div className="blog-grid reveal">
               {archiv.map((a) => (
                 <Link className="blog-card" href={`/blog/${a.slug}`} key={a.slug}>
-                  <div className={`blog-cover ${a.cover} ${coverKlasse(a.tag)}`} data-tag={a.tag} />
+                  <BlogCover artikel={coverVon(a)} />
                   <h3>{a.title}</h3>
                   <p>{a.text}</p>
                   <span className="bc-meta">{a.meta}{a.datum ? ` · ${datumLesbar(a.datum)}` : ""}</span>

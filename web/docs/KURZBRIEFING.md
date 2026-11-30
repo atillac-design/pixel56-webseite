@@ -246,6 +246,28 @@ Er schreibt beide Stücke, baut, prüft, macht Screenshots, committet lokal
 und bittet um „Push“. Der Inhaber antwortet möglichst am selben Tag, sonst
 können lokale Commits mit dem Container verloren gehen.
 
+**Titelbilder und Marken (30.11., Auftrag des Inhabers, lokal):** Der Inhaber
+sah „keine Titelbilder“ (die Cover waren Farbverlauf plus Themenzeichnung,
+je Kategorie identisch) und wollte Bilder, farbige Rahmen nach Art des
+Artikels, eine „Neu“-Marke und Hinweise wie „beliebtester Blog“, notfalls
+KI-generiert oder über Canva. Entscheidung: keine KI-Bilder (Kennzeichnungs-
+pflicht, wöchentliche Automatik), sondern echte Fotos aus `public/bilder`
+plus Komponente `components/BlogCover.tsx`, Logik in `lib/blog-cover.ts`.
+Felder im Artikel (optional): `art` = anleitung (grün) · strategie (gelb) ·
+technik (blau) · werbung (rot) · ki (violett), sonst aus der Kategorie
+abgeleitet; `hinweis` = meistgelesen (nur mit Search-Console-Beleg, aktuell
+`ki-agenten-fuer-selbststaendige` und `meta-ads-mehr-kunden-fur-handwerker-kmu`)
+oder empfehlung („Tipp der Redaktion“, aktuell `ki-uebersichten`);
+`titelbild` = eigenes Foto, sonst erstes `bild` des Artikels, sonst
+Standardfoto der Kategorie. „Neu“ automatisch bei Datum jünger als 21 Tage
+(gemessen beim Build). Legende über den Karten auf `/blog` und den
+Themenseiten. Gilt überall: Blog-Übersicht, Themenseiten, Startseite,
+Artikelkopf (Cover mit Marken), „Weitere Artikel“. **Für jeden neuen
+Artikel:** `art` setzen und, wenn das erste Bild nicht als Titelbild taugt,
+`titelbild` eigens angeben. Offen beim Inhaber: Farben und Begriffe der
+fünf Arten abnehmen, „Meistgelesen“ alle zwei Wochen mit dem Export
+nachziehen.
+
 **Technik (3.11. gebaut):** Blocktypen `bild`, `grafik`, `faq`, `cta` in
 `lib/blog-typen.ts`, Darstellung in `app/blog/[slug]/page.tsx` (FAQ auch
 als FAQPage-Schema, erstes Bild als Artikelbild im Schema, Quellenliste

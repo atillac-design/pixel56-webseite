@@ -37,6 +37,8 @@ import seoFreebieImage from "@/public/bilder/freebie-seo-ebook-transparent.webp"
 import kiFreebieImage from "@/public/bilder/freebie-ki-ebook.webp";
 import kiSucheImage from "@/public/bilder/freebie-ki-suche.webp";
 import SystemSzene from "@/components/SystemSzene";
+import BlogCover from "@/components/BlogCover";
+import { coverQuelle } from "@/lib/blog-cover";
 import { startseiteSzene } from "@/lib/system-szene";
 
 export const metadata: Metadata = {
@@ -876,7 +878,7 @@ export default async function HomePage() {
             <div className="blog-grid reveal">
               {latestArticles.map((article) => (
                 <Link className="blog-card" href={`/blog/${article.slug}`} key={article.slug}>
-                  <div className={`blog-cover ${article.cover}`} data-tag={article.kategorie} />
+                  <BlogCover artikel={coverQuelle(article)} />
                   <h3>{article.titel}</h3>
                   <p>{article.teaser}</p>
                   <span className="bc-meta">{article.kategorie} · {article.lesezeit} Min. Lesezeit</span>

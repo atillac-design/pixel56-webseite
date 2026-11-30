@@ -9,6 +9,7 @@ const artikel: Artikel = {
   slug: "5-einfache-tipps-um-mehr-kundenanfragen-als-handwerker-zu-bekommen",
   cover: "c1",
   kategorie: "Wachstum",
+  art: "anleitung",
   titel: "Mehr Anfragen als Handwerksbetrieb: Welche 5 Hebel wirken zuerst?",
   seoTitel: "Mehr Anfragen als Handwerksbetrieb: 5 Hebel",
   teaser:

@@ -10,6 +10,8 @@ const artikel: Artikel = {
   slug: "ki-agenten-fuer-selbststaendige",
   cover: "c1",
   kategorie: "Künstliche Intelligenz",
+  art: "ki",
+  hinweis: "meistgelesen",
   titel: "KI für Selbstständige: Welche Aufgaben lohnen sich zuerst?",
   seoTitel: "KI für Selbstständige: Was lohnt sich zuerst?",
   teaser:

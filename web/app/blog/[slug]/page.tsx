@@ -7,7 +7,9 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import BlogGrafik from "@/components/BlogGrafik";
 import { ArrowIcon, CloseCta, ContactStrip } from "@/components/ui";
-import { aehnlicheArtikel, artikel, coverKlasse, getArtikel, kategorieVonArtikel, relativeLinks, type Artikel, type Block } from "@/lib/blog";
+import { aehnlicheArtikel, artikel, getArtikel, kategorieVonArtikel, relativeLinks, type Artikel, type Block } from "@/lib/blog";
+import BlogCover from "@/components/BlogCover";
+import { coverQuelle } from "@/lib/blog-cover";
 import { getBlogBeitrag } from "@/lib/sanity";
 import { site } from "@/lib/site";
 import { resourceRoutes, routes } from "@/lib/routes";
@@ -208,7 +210,7 @@ export default async function ArtikelPage({ params }: Props) {
           </div>
         </div>
 
-        <div className={`article-cover blog-cover ${a.cover} kat-${kategorie.slug}`} data-tag={kategorie.label} aria-hidden="true" />
+        <BlogCover artikel={coverQuelle(a)} variante="artikel" prioritaet className="article-cover" />
 
         <div className="article-body">
           <p className="lead-intro">{a.intro}</p>
@@ -326,7 +328,7 @@ export default async function ArtikelPage({ params }: Props) {
         <div className="blog-grid reveal">
           {weitere.map((w) => (
             <Link className="blog-card" href={`/blog/${w.slug}`} key={w.slug}>
-              <div className={`blog-cover ${w.cover} ${coverKlasse(w.kategorie)}`} data-tag={w.kategorie} />
+              <BlogCover artikel={coverQuelle(w)} />
               <h3>{w.titel}</h3>
               <p>{w.teaser}</p>
               <span className="bc-meta">{w.kategorie} · {w.lesezeit} Min. Lesezeit</span>

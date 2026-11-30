@@ -7,6 +7,7 @@ const artikel: Artikel = {
   slug: "mitarbeiter-finden-social-media",
   cover: "c3",
   kategorie: "Meta-Ads",
+  art: "werbung",
   titel: "Mitarbeiter finden über Social Media: Wie läuft eine Bewerberkampagne?",
   seoTitel: "Mitarbeiter finden über Social Media: So geht es",
   teaser:
