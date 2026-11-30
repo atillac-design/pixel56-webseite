@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltwerk Elektrotechnik – Wallbox, PV, Smart Home (Konzept)</title>
+<style>
+@font-face{font-family:Space;font-weight:500;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Space;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format('woff2')}
+:root{--night:#0d1424;--night2:#16203a;--volt:#f6c400;--volt2:#ffe066;--paper:#f4f5f7;--ink:#0d1424;--mute:#5b6478;--line:#e1e4ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:Space,Inter,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.04}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.concept{background:var(--volt);color:var(--night);font-size:12.5px;text-align:center;padding:7px 12px;font-weight:500}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.01em}
+.logo .bolt{width:36px;height:36px;border-radius:10px;background:var(--volt);display:flex;align-items:center;justify-content:center}
+.logo .bolt svg{width:20px;height:20px}
+.logo small{display:block;font-family:Inter;font-size:10.5px;font-weight:600;letter-spacing:.18em;color:#9aa6c0;margin-top:1px}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500;color:#c6cde0}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--volt);color:var(--night);font-weight:600;font-size:15.5px;padding:14px 22px;border-radius:12px;font-family:Inter}
+.btn svg{width:18px;height:18px}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.burger{display:none;width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.08);align-items:center;justify-content:center}
+.hero{position:relative;color:#fff;background:var(--night);overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/haus.jpg) center/cover}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,20,36,.96) 0%,rgba(13,20,36,.82) 45%,rgba(13,20,36,.25) 100%)}
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:96px}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(246,196,0,.5);color:var(--volt);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:24px}
+.hero h1{font-size:74px;max-width:720px;margin-bottom:22px}
+.hero h1 span{color:var(--volt)}
+.hero p{font-size:20px;color:#c6cde0;max-width:560px;margin-bottom:32px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.trust>div{display:flex;align-items:center;gap:12px}
+.trust b{display:block;font-family:Space;font-size:22px}
+.trust span{font-size:13.5px;color:#9aa6c0}
+.trust i{width:44px;height:44px;border-radius:12px;background:rgba(246,196,0,.14);display:flex;align-items:center;justify-content:center}
+.trust i svg{width:22px;height:22px;color:var(--volt)}
+section{padding:86px 0}
+.kick{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#b38f00;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.head h2{font-size:48px;max-width:640px}
+.head p{color:var(--mute);max-width:380px}
+/* konfigurator */
+.konf{background:var(--night);color:#fff}
+.konf .kick{color:var(--volt)}
+.konf .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.konf h2{font-size:50px;margin-bottom:18px}
+.konf p.l{color:#aeb8cf;font-size:18px}
+.vs{margin-top:28px;display:grid;gap:12px}
+.vs div{display:flex;gap:12px;align-items:center;font-size:15.5px;color:#d3d9e8}
+.vs s{color:#7a849b}
+.vs svg{width:20px;height:20px;color:var(--volt);flex:none}
+.card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.c-top{padding:22px 26px 0}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--volt);width:33%;transition:.3s}
+.c-top small{font-size:13px;color:var(--mute);font-weight:500}
+.c-top h4{font-family:Space;font-size:26px;margin:4px 0 4px;letter-spacing:-.02em}
+.c-body{padding:16px 26px 26px;min-height:330px}
+.pane{display:none}.pane.on{display:block}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:1.5px solid var(--line);border-radius:16px;padding:18px 16px;font-weight:600;font-size:16px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.tile small{font-weight:400;color:var(--mute);font-size:13px}
+.tile .e{width:42px;height:42px;border-radius:11px;background:#fff6cc;display:flex;align-items:center;justify-content:center}
+.tile .e svg{width:22px;height:22px;color:#8a6d00}
+.tile.sel{border-color:var(--night);background:#fffbe6;box-shadow:0 0 0 3px rgba(246,196,0,.45)}
+.list{display:grid;gap:10px}
+.li{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.li{display:grid;grid-template-columns:1fr auto;row-gap:2px}.li small{font-weight:400;color:var(--mute);grid-column:1;grid-row:2;font-size:14px}.li .r{grid-column:2;grid-row:1/3;align-self:center}
+.li .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.li.sel{border-color:var(--night);background:#fffbe6}.li.sel .r{border:7px solid var(--night)}
+.in{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.in label{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.sumrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.sumrow span{background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.c-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.c-foot .btn{background:var(--night);color:#fff}
+.ok{text-align:center;padding-top:26px}
+.ok .big{width:86px;height:86px;border-radius:50%;background:var(--volt);margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+.ok .big svg{width:42px;height:42px;color:var(--night)}
+.ok h4{font-family:Space;font-size:28px}
+.ok p{color:var(--mute);margin-top:6px}
+/* leistungen */
+.lgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.lg.big{grid-row:span 2;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--night);color:#fff;border:0}
+.lg.big .im{flex:1;min-height:300px;background:url(img/wallbox.jpg) center/cover}
+.lg.big .tx{padding:26px}
+.lg.big .tx p{color:#aeb8cf}
+.lg h3{font-size:25px;margin-bottom:8px}
+.lg p{color:var(--mute);font-size:15px}
+.lg .pr{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;background:#fff6cc;color:#7a6000;padding:5px 10px;border-radius:8px}
+.lg.big .pr{background:var(--volt);color:var(--night)}
+/* ablauf */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.st{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.st:before{counter-increment:s;content:"0" counter(s);font-family:Space;font-weight:700;font-size:44px;color:var(--volt);display:block;line-height:1;margin-bottom:14px;-webkit-text-stroke:1px #c9a000}
+.st h3{font-size:22px;margin-bottom:6px}
+.st p{color:var(--mute);font-size:15px}
+.st .d{position:absolute;top:26px;right:24px;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--paper);padding:4px 10px;border-radius:999px}
+.not{background:var(--volt)}
+.not .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:44px;padding-bottom:44px}
+.not h2{font-size:40px}
+.not .tel{font-family:Space;font-weight:700;font-size:38px}
+.not p{font-weight:500}
+footer{background:var(--night);color:#8f9ab4;font-size:13.5px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  nav .wrap{height:62px}
+  .links,nav .btn{display:none}.burger{display:flex}
+  .logo{font-size:19px}.logo .bolt{width:32px;height:32px}
+  .hero .ph:after{background:linear-gradient(180deg,rgba(13,20,36,.65) 0%,rgba(13,20,36,.92) 60%,rgba(13,20,36,1) 100%)}
+  .hero .wrap{padding-top:44px;padding-bottom:50px}
+  .hero h1{font-size:46px}
+  .hero p{font-size:17px;margin-bottom:24px}
+  .row{flex-direction:column}.row .btn{justify-content:center}
+  .trust{gap:16px;margin-top:32px;display:grid;grid-template-columns:1fr}
+  section{padding:56px 0}
+  .head{display:block;margin-bottom:24px}.head p{margin-top:10px}
+  .head h2,.konf h2{font-size:34px}
+  .konf .wrap{grid-template-columns:1fr;gap:28px}
+  .c-body{min-height:0;padding:14px 20px 22px}.c-top{padding:20px 20px 0}
+  .tile{padding:14px}
+  .lgrid{grid-template-columns:1fr;}
+  .lg.big{grid-row:auto}.lg.big .im{min-height:220px}
+  .steps4{grid-template-columns:1fr;gap:12px}
+  .not .wrap{display:block}.not h2{font-size:30px}.not .tel{font-size:32px;margin:10px 0}
+}
+</style>
+</head>
+<body>
+<div class="concept"><b>Konzept</b> · Beispielseite von Pixel56 · Betrieb und Inhalte sind fiktiv</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="bolt"><svg viewBox="0 0 24 24" fill="#0d1424"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8Z"/></svg></span><div>VOLTWERK<small>ELEKTROTECHNIK · MEISTERBETRIEB</small></div></a>
+  <div class="links"><a href="#anfrage">Anfrage</a><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#notdienst">Notdienst</a></div>
+  <a class="btn" href="#anfrage">Anfrage starten</a>
+  <span class="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+</div></nav>
+
+<header class="hero"><div class="ph"></div><div class="wrap">
+  <span class="tag">⚡ Termine für Januar frei</span>
+  <h1>Wallbox, PV, Smart&nbsp;Home. <span>Anfrage in 2&nbsp;Minuten.</span></h1>
+  <p>Beantworte 3 kurze Fragen. Du bekommst innerhalb von 48 Stunden ein Festpreis-Angebot vom Meisterbetrieb, ohne Rückruf-Pingpong.</p>
+  <div class="row"><a class="btn" href="#anfrage" id="herobtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Anfrage starten</a><a class="btn line" href="#notdienst">Notdienst 24/7</a></div>
+  <div class="trust">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Meisterbetrieb</b><span>eingetragen in der Handwerksrolle</span></div></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></i><div><b>Festpreis</b><span>keine Überraschung auf der Rechnung</span></div></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Angebot in 48 h</b><span>nach deiner Anfrage</span></div></div>
+  </div>
+</div></header>
+
+<section class="konf" id="anfrage"><div class="wrap">
+  <div>
+    <div class="kick">Anfrage in 2 Minuten</div>
+    <h2>3 Fragen statt Kontaktformular.</h2>
+    <p class="l">Wir wissen sofort, worum es geht, und rufen nicht erst zurück, um nachzufragen.</p>
+    <div class="vs">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4L19 7"/></svg>Leistung, Objekt und Ort in einem Schritt</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4L19 7"/></svg>Festpreis-Angebot statt „Wir melden uns“</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4L19 7"/></svg><span>Kein <s>„Was genau brauchen Sie denn?“</s></span></div>
+    </div>
+  </div>
+  <div class="card" id="konfcard">
+    <div class="c-top"><div class="bar"><i id="barfill"></i></div><small id="kstep">Frage 1 von 3</small><h4 id="ktitle">Was möchtest du umsetzen?</h4></div>
+    <div class="c-body">
+      <div class="pane on" data-p="1"><div class="tiles">
+        <div class="tile" id="t1"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="10" height="14" rx="2"/><path d="M11 7l-2 3h4l-2 3M16 12h2a2 2 0 0 1 2 2v4"/></svg></span>Wallbox<small>E-Auto zu Hause laden</small></div>
+        <div class="tile"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20 7 8h10l4 12Z"/><path d="M5.5 14h13M9 8l-1 12M15 8l1 12"/></svg></span>Photovoltaik<small>mit Speicher</small></div>
+        <div class="tile"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3Z"/><circle cx="12" cy="14" r="2.5"/></svg></span>Smart Home<small>Licht, Heizung, Rollos</small></div>
+        <div class="tile"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-9 9H5v-6Z"/></svg></span>Elektrik<small>Sanierung, Zählerschrank</small></div>
+      </div></div>
+      <div class="pane" data-p="2"><div class="list">
+        <div class="li" id="l1">Einfamilienhaus<small>mit Garage oder Stellplatz</small><span class="r"></span></div>
+        <div class="li">Wohnung / Tiefgarage<small>Eigentümergemeinschaft</small><span class="r"></span></div>
+        <div class="li">Gewerbe<small>Firmenparkplatz, Flotte</small><span class="r"></span></div>
+      </div></div>
+      <div class="pane" data-p="3">
+        <div class="sumrow"><span>⚡ Wallbox</span><span>🏠 Einfamilienhaus</span></div>
+        <div class="in"><label>Postleitzahl</label>56170</div>
+        <div class="in"><label>Telefon für Rückfragen</label>0170 000 00 00</div>
+      </div>
+      <div class="pane" data-p="4"><div class="ok"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l4 4L19 7"/></svg></div><h4>Anfrage ist da.</h4><p>Dein Festpreis-Angebot kommt innerhalb von 48 Stunden.</p></div></div>
+      <div class="c-foot" id="kfoot"><span style="font-size:13px;color:var(--mute)">Dauert unter 2 Minuten</span><a class="btn" id="knext">Weiter</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="leistungen"><div class="wrap">
+  <div class="head"><div><div class="kick">Leistungen</div><h2>Strom für morgen. Sauber installiert.</h2></div><p>Wir planen, installieren und melden beim Netzbetreiber an. Du hast einen Ansprechpartner von der Anfrage bis zur Abnahme.</p></div>
+  <div class="lgrid">
+    <div class="lg big"><div class="im"></div><div class="tx"><h3>Wallbox</h3><p>Förderfähig, beim Netzbetreiber angemeldet, sauber verlegt. Meist an einem Tag erledigt.</p><span class="pr">Festpreis nach Vor-Ort-Check</span></div></div>
+    <div class="lg"><h3>Photovoltaik</h3><p>Anlage mit Speicher, abgestimmt auf deinen Verbrauch.</p><span class="pr">mit Ertragsrechnung</span></div>
+    <div class="lg"><h3>Smart Home</h3><p>Licht, Heizung und Rollos per App und Sprachsteuerung.</p><span class="pr">nachrüstbar</span></div>
+    <div class="lg"><h3>Zählerschrank</h3><p>Erneuerung nach aktueller Norm, oft Voraussetzung für Wallbox und PV.</p><span class="pr">inkl. Anmeldung</span></div>
+    <div class="lg"><h3>E-Check</h3><p>Prüfung deiner Anlage für Versicherung und Vermietung.</p><span class="pr">mit Protokoll</span></div>
+  </div>
+</div></section>
+
+<section id="ablauf" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kick">Ablauf</div><h2>Vier Schritte. Keine Überraschungen.</h2></div><p>Du weißt jederzeit, was als Nächstes passiert und was es kostet.</p></div>
+  <div class="steps4">
+    <div class="st"><span class="d">2 Min</span><h3>Anfrage</h3><p>3 Fragen online beantworten.</p></div>
+    <div class="st"><span class="d">48 h</span><h3>Festpreis</h3><p>Angebot mit allen Posten, schriftlich.</p></div>
+    <div class="st"><span class="d">1 Termin</span><h3>Vor-Ort-Check</h3><p>Wir prüfen Zählerschrank und Leitungsweg.</p></div>
+    <div class="st"><span class="d">1 Tag</span><h3>Installation</h3><p>Sauber montiert, angemeldet, erklärt.</p></div>
+  </div>
+</div></section>
+
+<div class="not" id="notdienst"><div class="wrap"><div><h2>Strom weg? Notdienst rund um die Uhr.</h2><p>Für Kunden in der Region, auch am Wochenende.</p></div><div class="tel">0261 00 00 00</div></div></div>
+<footer><div class="wrap"><span>© Voltwerk Elektrotechnik · Impressum · Datenschutz</span><span>Konzeptstudie von Pixel56 · Betrieb und Kontaktdaten sind fiktiv</span></div></footer>
+<script>
+window.setStep=function(n){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));
+  const T={1:'Was möchtest du umsetzen?',2:'Wo soll es hin?',3:'Wohin dürfen wir das Angebot schicken?',4:'Fertig'};
+  document.getElementById('ktitle').textContent=T[n];
+  document.getElementById('kstep').textContent=n<4?`Frage ${n} von 3`:'Geschafft';
+  document.getElementById('barfill').style.width=(Math.min(n,3)/3*100)+'%';
+  document.getElementById('knext').textContent=n===3?'Anfrage senden':'Weiter';
+  document.getElementById('kfoot').style.display=n===4?'none':'flex';
+};
+window.markSel=function(id,on){const e=document.getElementById(id);if(e)e.classList.toggle('sel',on)};
+</script>
+</body>
+</html>

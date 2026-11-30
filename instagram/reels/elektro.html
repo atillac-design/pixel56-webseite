@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2)}
+@font-face{font-family:Bricolage;font-weight:800;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(fs/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(fs/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e0a12}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:DM,sans-serif;color:#fff}
+.bg{position:absolute;inset:-40px;background:url(bg.jpg) center/cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,18,.93) 0%,rgba(30,10,18,.78) 38%,rgba(30,10,18,.55) 70%,rgba(30,10,18,.85) 100%)}
+.top{position:absolute;left:80px;right:80px;top:150px}
+.chip{display:inline-flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:.14em;color:#D4B896;text-transform:uppercase}
+.chip i{width:46px;height:3px;background:#ff4242;display:block}
+.hook{font-family:Bricolage;font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.025em;margin-top:26px}
+.hook span{display:block}
+.hook em{font-style:normal;color:#ff4242}
+.cap{position:absolute;left:80px;right:80px;top:150px;opacity:0}
+.cap .n{font-family:Bricolage;font-weight:800;font-size:30px;color:#1e0a12;background:#D4B896;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.cap h3{font-family:Bricolage;font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.02em}
+.cap p{font-size:32px;color:#e9dccb;margin-top:14px;font-weight:500}
+.phone{position:absolute;left:50%;top:540px;width:660px;height:1250px;margin-left:-330px;border-radius:92px;background:#0d0d0f;padding:22px;box-shadow:0 60px 120px rgba(0,0,0,.55),inset 0 0 0 3px #3a3a40}
+.phone:after{content:"";position:absolute;top:44px;left:50%;width:150px;height:40px;margin-left:-75px;background:#0d0d0f;border-radius:30px;z-index:3}
+.scr{position:relative;width:616px;height:1206px;border-radius:72px;overflow:hidden;background:#0d1424}
+.scr iframe{position:absolute;top:0;left:0;width:390px;height:703px;border:0;transform-origin:0 0;transform:scale(1.5795)}
+.status{position:absolute;top:0;left:0;right:0;height:96px;z-index:2;background:#fbf8f3;display:flex;justify-content:space-between;align-items:flex-end;padding:0 56px 14px;font-weight:700;font-size:26px;color:#fff;background:#0d1424}
+.scr .frame{position:absolute;top:96px;left:0;width:616px;height:1110px;overflow:hidden}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,66,66,.35);border:4px solid #ff4242;opacity:0;z-index:5;pointer-events:none}
+.laptop{position:absolute;left:50%;top:700px;width:1000px;margin-left:-500px;opacity:0}
+.lid{background:#1b1b1e;border-radius:30px 30px 0 0;padding:22px 22px 26px;box-shadow:inset 0 0 0 3px #3a3a40}
+.lscr{width:956px;height:598px;overflow:hidden;position:relative;background:#fbf8f3;border-radius:8px}
+.lscr iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(.6639)}
+.base{height:34px;background:linear-gradient(#c9c9cf,#8d8d94);border-radius:0 0 40px 40px;margin:0 -60px;position:relative}
+.base:after{content:"";position:absolute;top:0;left:50%;width:180px;height:12px;margin-left:-90px;background:#6e6e75;border-radius:0 0 14px 14px}
+.foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:Bricolage;font-weight:700;font-size:30px;letter-spacing:.06em;color:#fff;z-index:9}
+.foot b{color:#ff4242}
+.cta{position:absolute;inset:0;background:#1e0a12;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+.cta .ph{width:400px;height:400px;border-radius:50%;overflow:hidden;border:8px solid #ff4242;margin-bottom:56px}
+.cta .ph img{width:100%;height:100%;object-fit:cover}
+.cta h2{font-family:Bricolage;font-weight:800;font-size:82px;line-height:1.03;letter-spacing:-.025em}
+.cta h2 em{font-style:normal;color:#D4B896}
+.cta p{font-size:36px;color:#e9dccb;margin-top:28px;line-height:1.35}
+.cta .btn{margin-top:54px;background:#ff4242;color:#fff;font-family:Bricolage;font-weight:800;font-size:44px;padding:30px 56px;border-radius:999px}
+.cta .who{margin-top:34px;font-size:28px;color:#D4B896;font-weight:700;letter-spacing:.04em}
+</style></head><body>
+<div id="st">
+  <div class="bg"></div><div class="shade"></div>
+  <div class="top" id="top">
+    <div class="chip"><i></i>Branchen-Beispiel · Elektro</div>
+    <div class="hook"><span id="h1">Wallbox-Anfragen</span><span id="h2">statt</span><span id="h3"><em>Preisvergleich.</em></span></div>
+  </div>
+  <div class="cap" id="c1"><div class="n">1</div><h3>Oben steht, was du<br>machst. Und wie schnell.</h3><p>Nicht „Ihr Partner für alles rund um Strom“.</p></div>
+  <div class="cap" id="c2"><div class="n">2</div><h3>3 Fragen statt<br>Kontaktformular.</h3><p>Die Anfrage kommt mit allen Infos rein.</p></div>
+  <div class="cap" id="c3"><div class="n">3</div><h3>Der Kunde weiß,<br>was als Nächstes passiert.</h3><p>Ablauf mit Zeiten statt Rückruf-Pingpong.</p></div>
+  <div class="cap" id="c4"><div class="n">4</div><h3>Gleiche Seite.<br>Auch am Rechner.</h3><p>Konzept von Pixel56 · Betrieb ist fiktiv.</p></div>
+  <div class="phone" id="phone"><div class="scr"><div class="status"><span>21:17</span><span>●●● 5G</span></div><div class="frame"><iframe id="m" src="/voltwerk/index.html" scrolling="no"></iframe></div></div></div>
+  <div class="laptop" id="lap"><div class="lid"><div class="lscr"><iframe id="d" src="/voltwerk/index.html" scrolling="no"></iframe></div></div><div class="base"></div></div>
+  <div class="tap" id="tap"></div>
+  <div class="cta" id="cta">
+    <div class="ph"><img src="team-atilla.webp"></div>
+    <h2>Willst du so eine Seite<br><em>für deinen Betrieb?</em></h2>
+    <p>Wir zeigen dir im Erstgespräch,<br>wie sie für deinen Betrieb aussieht.</p>
+    <div class="btn">Kostenloses Erstgespräch · 15 Min</div>
+    <div class="who">Atilla · Pixel56</div>
+  </div>
+  <div class="foot">PIXEL56.DE <b>→</b></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=24;
+let M,D;
+window.ready=async()=>{M=$('m').contentWindow;D=$('d').contentWindow;
+  for(const w of [M,D]){w.document.documentElement.style.scrollBehavior='auto'}
+  for(const w of [M,D]){await w.document.fonts.ready}
+  window.Y={};const doc=M.document;
+  const top=e=>doc.querySelector(e).getBoundingClientRect().top+M.scrollY;
+  Y.widget=top('#konfcard');Y.angstImg=top('#ablauf .steps4')-250;
+  return Y};
+function tapAt(x,y,t,t0){const k=p(t,t0,t0+.45);const e=$('tap');if(k<=0||k>=1){e.style.opacity=0;return}
+  e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=(1-k)*1;e.style.transform=`scale(${.6+k*.9})`}
+// screen coords of an element inside phone
+function scrPos(sel,dx=0.5,dy=0.5){const r=M.document.querySelector(sel).getBoundingClientRect();const s=1.5795;
+  const ph=$('phone').getBoundingClientRect();return [ph.left+22+(r.left+r.width*dx)*s, ph.top+22+96+(r.top+r.height*dy)*s]}
+window.render=t=>{
+  // hook
+  ['h1','h2','h3'].forEach((id,i)=>{const k=eo(p(t,.15+i*.18,.75+i*.18));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*40}px)`});
+  const hookOut=eo(p(t,3.0,3.5));$('top').style.opacity=1-hookOut;
+  // phone in
+  const pin=eo(p(t,.2,1.2));const pout=eio(p(t,16.4,17.1));
+  $('phone').style.transform=`translateY(${(1-pin)*700+pout*1500}px)`;
+  // captions
+  const capw=[[3.4,7.2],[7.6,13.4],[13.8,16.6],[17.2,20.4]];
+  capw.forEach(([a,b],i)=>{const k=eo(p(t,a,a+.45))*(1-eo(p(t,b-.35,b)));const c=$('c'+(i+1));c.style.opacity=k;c.style.transform=`translateY(${(1-eo(p(t,a,a+.45)))*30}px)`});
+  // scroll timeline (mobile)
+  let y=0;
+  y+=eio(p(t,3.6,5.2))*120;           // leicht in den Hero
+  y=y*(1-eio(p(t,5.8,6.3)));          // zurück nach oben
+  const toW=Y.widget-130;
+  y+= eio(p(t,6.9,8.0))*toW;          // nach Tap zum Widget
+  const toA=Y.angstImg-60;
+  y+= eio(p(t,13.6,15.0))*(toA-toW);
+  y+= eio(p(t,15.3,16.4))*420;
+  M.scrollTo(0,y);
+  // widget states
+  let step=1;const sel=t>=8.6;M.markSel('t1',sel);
+  if(t>=9.4)step=2;M.markSel('l1',t>=10.1);
+  if(t>=11.2)step=3;if(t>=12.4)step=4;M.setStep(step);
+  // hero button pulse
+  const hb=M.document.getElementById('herobtn');const pk=p(t,4.0,5.6);hb.style.boxShadow=pk>0&&pk<1?`0 0 0 ${8+Math.sin(pk*Math.PI*3)*6}px rgba(255,66,66,.35)`:'none';
+  // taps
+  const e=$('tap');e.style.opacity=0;
+  const taps=[[6.35,'#herobtn'],[8.4,'#t1'],[9.15,'#knext'],[9.9,'#l1'],[10.95,'#knext'],[12.15,'#knext']];
+  for(const [t0,s] of taps){if(t>=t0&&t<t0+.45){const [x,yy]=scrPos(s);tapAt(x,yy,t,t0)}}
+  // laptop
+  const lin=eo(p(t,16.9,17.8))*(1-eio(p(t,20.4,20.9)));
+  $('lap').style.opacity=lin;$('lap').style.transform=`translateY(${(1-eo(p(t,16.9,17.8)))*120}px) scale(${.94+.06*eo(p(t,16.9,17.8))})`;
+  D.scrollTo(0,eio(p(t,18.2,20.2))*560);
+  // CTA
+  const c=eo(p(t,20.6,21.3));$('cta').style.opacity=c;
+  const ph=document.querySelector('.cta .ph');ph.style.transform=`scale(${.85+.15*eo(p(t,20.8,21.6))})`;
+  document.querySelector('.cta .btn').style.transform=`scale(${1+.03*Math.sin(Math.max(0,t-22)*4)})`;
+  $('st').querySelector('.bg').style.transform=`scale(${1.04+t*.002})`;
+};
+</script></body></html>
