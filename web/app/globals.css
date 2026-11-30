@@ -3571,6 +3571,19 @@ body { overflow-x: clip; }
 .article-grafik .bgkf-ziel { fill: rgba(255,57,81,0.06); stroke: var(--accent); stroke-width: 1.6; }
 .article-grafik .bgkf-pfeil { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; animation: bgkv-fluss 1.2s linear infinite; }
 .article-grafik .bgkf-klammer { fill: none; stroke: var(--ink-dim); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.article-grafik .bgrw-alt { fill: rgba(255,255,255,0.02); }
+.article-grafik .bgrw-neu { fill: rgba(255,57,81,0.05); stroke: var(--accent); stroke-width: 1.4; }
+.article-grafik .bgrw-tot { opacity: 0.6; }
+.article-grafik .bgrw-404 { fill: rgba(255,255,255,0.02); stroke: var(--ink-dim); stroke-dasharray: 4 4; }
+.article-grafik .bgrw-code { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--ink); }
+.article-grafik .bgrw-pfeil { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; animation: bgkv-fluss 1.2s linear infinite; }
+.article-grafik .bgrw-pfeil-tot { stroke: var(--ink-dim); stroke-dasharray: 2 6; animation: none; opacity: 0.6; }
+.article-grafik .bgrw-warn { font: 600 12px var(--sans); fill: var(--ink-dim); }
+.article-grafik .bgmk-box { fill: rgba(255,255,255,0.02); }
+.article-grafik .bgmk-ziel { stroke: var(--accent); stroke-width: 1.6; fill: rgba(255,57,81,0.06); }
+.article-grafik .bgmk-t2 { font: 500 11px var(--sans); fill: var(--ink-dim); }
+.article-grafik .bgmk-pfeil { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; animation: bgkv-fluss 1.2s linear infinite; }
+.article-grafik .bgmk-rueck { stroke: var(--ink-dim); animation-duration: 2.4s; }
 @keyframes bgkr-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bgkr-teil, .article-grafik .bgkw-zeile { opacity: 1; } }
 @keyframes bgsz-zeichnen { to { stroke-dashoffset: 0; } }

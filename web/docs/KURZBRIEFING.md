@@ -1,4 +1,4 @@
-# Kurzbriefing — Stand 23.11.2026
+# Kurzbriefing — Stand 30.11.2026
 
 Einstieg für jede neue Sitzung. Kurz halten (unter 150 Zeilen), nach jedem
 Arbeitsschritt aktualisieren. Details und Begründungen stehen im Protokoll
@@ -277,9 +277,22 @@ eine in undici; `npm audit fix` → 0). Grund neben der Sicherheit: Next
 bricht seit 16.4.x den Build mit `SecurityFatalError` ab, wenn die
 installierte Version eine bekannte Lücke hat (erster Lauf scheitert, der
 sofortige zweite Lauf geht durch). Auf Netlify ist jeder Build ein erster
-Lauf, deshalb bei dieser Meldung immer zuerst Next aktualisieren. Nächste
-Woche: neu „Website-Relaunch ohne Rankingverlust: die Checkliste“, alt die
-Google-Rezensionen-Zwillinge zusammenlegen. Screenshot-Hinweis:
+Lauf, deshalb bei dieser Meldung immer zuerst Next aktualisieren.
+**Blog-Woche 4 (30.11., lokal committet, Push offen):** neu
+`website-relaunch-ohne-rankingverlust` (10/10, 1.600 Wörter, Grafik
+`relaunch-weiterleitung`, Bild Website-Check der eigenen Seite, Quellen
+Google Site-Move und Change-of-Address, eigener Relaunch mit 365 Adressen
+als Beispiel), alt `meta-ads-mehr-kunden-fur-handwerker-kmu` komplett neu
+geschrieben unter altem Slug (10/10, 1.540 Wörter, Grafik
+`meta-ads-kreislauf`, Motiv aus der Van-den-Berg-Kampagne, Fallstudie ohne
+Kundenzahlen, Meta-Lernphase als Quelle). Nebenbei: Alt-Text des Bildes
+`ki-projekt-pixel56-website.webp` auf der KI-Seite korrigiert (zeigt den
+Website-Check, nicht die Standortkarte). Grafiken jetzt zehn. Nächste
+Woche: neu „Landingpage oder Website: wann lohnt sich was?“, alt die
+Meta-Ads-Budget-Zwillinge zusammenlegen (`meta-ads-budget-realistisch` in
+`lib/blog.ts` und `meta-ads-budget-handwerksbetrieb` aus Webflow, der
+Handwerks-Slug ist der ältere mit Google-Historie), danach
+Google-Rezensionen. Screenshot-Hinweis:
 Handy-Aufnahmen mit eigenem Kontext und weggeklicktem Cookie-Banner
 machen, sonst kommen leere Bilder. Vorher: Alle 36 Artikel im Build lagen im Schnitt bei 4,9/10; die 16
 alten (2024/25) und die Rohfassungen aus Webflow bei 4–5. Muster-Artikel
@@ -432,6 +445,11 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
   neu geschrieben, Titel „KI für Selbstständige: Welche Aufgaben lohnen sich
   zuerst?“, H2 zu „KI-Tools für Selbstständige“ ohne Produktnamen, CTA
   KI-Agenten-Checkliste, 10/10, 1.630 Wörter.
+- [x] Meta Ads für Handwerk (30.11.): Rohfassung
+  `meta-ads-mehr-kunden-fur-handwerker-kmu` neu geschrieben, Titel „Meta Ads
+  für Handwerk und KMU: Wie kommen daraus Kunden?“, Ziel „meta ads
+  handwerk“ (Position 4) und „facebook werbung handwerker“, 10/10. Die
+  Budget-Zwillinge sind noch offen (nächste Woche).
 - [ ] Tagesplaner-Seite: Titel und Beschreibung auf „Tagesplaner Vorlage
   kostenlos als PDF“ schärfen, kurzer Fragen-Block; Position 8 → 3 ist
   der schnellste Klick-Gewinn der Seite.
@@ -448,7 +466,9 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
 - [x] Google Ads oder Meta Ads: was passt zu welchem Betrieb? (23.11.,
   `google-ads-oder-meta-ads`, 10/10, 1.730 Wörter, Grafik `kanal-wahl`,
   drei erfundene Beispielbetriebe als solche gekennzeichnet, CTA Website-Check)
-- [ ] Website-Relaunch ohne Rankingverlust: die Checkliste
+- [x] Website-Relaunch ohne Rankingverlust: die Checkliste (30.11.,
+  `website-relaunch-ohne-rankingverlust`, Kategorie Website, 10/10,
+  Grafik `relaunch-weiterleitung`, CTA SEO-Checkliste)
 - [ ] Landingpage oder Website: wann lohnt sich was?
 - [ ] Auf Google-Bewertungen antworten: Vorlagen für Betriebe
 - [ ] WhatsApp als Kundenkanal: Einrichtung, Regeln, Datenschutz

@@ -262,7 +262,71 @@ function KiFreigabe() {
   );
 }
 
+function RelaunchWeiterleitung() {
+  // Alte Adressen links, neue rechts, jede mit dauerhafter Weiterleitung. Die letzte ohne Ziel kostet das Ranking.
+  const paare = [
+    { alt: "/leistungen/webdesign.html", neu: "/webdesign" },
+    { alt: "/blog/seo-dauer-kurz", neu: "/blog/seo-dauer" },
+    { alt: "/standorte/koblenz", neu: "/standorte/koblenz (bleibt)" },
+  ];
+  return (
+    <svg className="bg-relaunch" viewBox="0 0 720 260" role="img" aria-label="Schema: Drei alte Adressen werden dauerhaft auf ihre neuen Seiten weitergeleitet, eine alte Adresse ohne Weiterleitung endet als Fehlerseite und verliert ihr Ranking.">
+      <text x="24" y="30" className="bgka-t1">Alte Website</text>
+      <text x="456" y="30" className="bgka-t1">Neue Website</text>
+      {paare.map((p, i) => (
+        <g key={p.alt}>
+          <rect x="16" y={48 + i * 50} width="250" height="36" rx="10" className="bgrw-alt" />
+          <text x="30" y={71 + i * 50} className="bgrw-code">{p.alt}</text>
+          <path className="bgrw-pfeil" d={`M268 ${66 + i * 50} L 444 ${66 + i * 50}`} />
+          <text x="356" y={60 + i * 50} textAnchor="middle" className="bgka-t3">301 dauerhaft</text>
+          <rect x="448" y={48 + i * 50} width="256" height="36" rx="10" className="bgrw-neu" />
+          <text x="462" y={71 + i * 50} className="bgrw-code">{p.neu}</text>
+          <circle className="bgka-punkt" r="5">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin={`${i * 0.5}s`} path={`M268 ${66 + i * 50} L 444 ${66 + i * 50}`} />
+          </circle>
+        </g>
+      ))}
+      <rect x="16" y="198" width="250" height="36" rx="10" className="bgrw-alt bgrw-tot" />
+      <text x="30" y="221" className="bgrw-code">/angebot-2019</text>
+      <path className="bgrw-pfeil bgrw-pfeil-tot" d="M268 216 L 444 216" />
+      <text x="356" y="210" textAnchor="middle" className="bgrw-warn">keine Weiterleitung</text>
+      <rect x="448" y="198" width="256" height="36" rx="10" className="bgrw-neu bgrw-404" />
+      <text x="462" y="221" className="bgrw-code">404 · Ranking und Links weg</text>
+    </svg>
+  );
+}
+
+function MetaAdsKreislauf() {
+  const schritte = [
+    { x: 10, t1: "Angebot", t2: "eins, mit Ort und Frist" },
+    { x: 152, t1: "Motiv", t2: "aus dem Betrieb" },
+    { x: 294, t1: "Zielseite", t2: "ein Angebot, ein Weg" },
+    { x: 436, t1: "Anfrage", t2: "Anruf, WhatsApp" },
+    { x: 578, t1: "Messung", t2: "Kosten je Anfrage" },
+  ];
+  return (
+    <svg className="bg-meta-kreislauf" viewBox="0 0 720 220" role="img" aria-label="Kreislauf einer Meta-Kampagne: Angebot, Motiv, Zielseite, Anfrage, Messung, und von der Messung zurück zum Motiv.">
+      <text x="360" y="26" textAnchor="middle" className="bgka-t2">Kein einmaliger Beitrag, sondern ein Kreislauf, der aus Daten lernt</text>
+      {schritte.map((s, i) => (
+        <g key={s.t1}>
+          <rect x={s.x} y="52" width="132" height="72" rx="12" className={i === 3 ? "bgmk-box bgmk-ziel" : "bgmk-box"} />
+          <text x={s.x + 66} y="80" textAnchor="middle" className="bgka-t1">{s.t1}</text>
+          <text x={s.x + 66} y="100" textAnchor="middle" className="bgmk-t2">{s.t2}</text>
+          {i < 4 && <path className="bgmk-pfeil" d={`M${s.x + 134} 88 L${s.x + 150} 88`} />}
+        </g>
+      ))}
+      <path className="bgmk-pfeil bgmk-rueck" d="M644 126 L644 168 L218 168 L218 128" />
+      <text x="431" y="190" textAnchor="middle" className="bgka-t3">Was die Messung zeigt, ändert das Motiv, nicht das Budget</text>
+      <circle className="bgka-punkt" r="5">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M76 88 L 644 88 L 644 168 L 218 168 L 218 128" />
+      </circle>
+    </svg>
+  );
+}
+
 const grafiken: Record<string, () => React.JSX.Element> = {
+  "relaunch-weiterleitung": RelaunchWeiterleitung,
+  "meta-ads-kreislauf": MetaAdsKreislauf,
   "kanal-wahl": KanalWahl,
   "ki-freigabe": KiFreigabe,
   "ki-antwort": KiAntwort,

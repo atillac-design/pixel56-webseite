@@ -26,7 +26,10 @@ import n4 from "./karriereseite-die-bewerbungen-bringt";
 import n5 from "./google-ads-oder-meta-ads";
 // Neu geschrieben unter altem Slug (Google kennt ihn für „ki für selbstständige“).
 import n6 from "./ki-agenten-fuer-selbststaendige";
+import n7 from "./website-relaunch-ohne-rankingverlust";
+// Neu geschrieben unter altem Slug (Google kennt ihn für „meta ads handwerk“).
+import n8 from "./meta-ads-mehr-kunden-fur-handwerker-kmu";
 
-const dateien: Artikel[] = [n1, n2, n3, n4, n5, n6, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16];
+const dateien: Artikel[] = [n1, n2, n3, n4, n5, n6, n7, n8, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16];
 
 export const ueberarbeiteteArtikel: Artikel[] = dateien;

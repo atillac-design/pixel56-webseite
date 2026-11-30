@@ -1264,6 +1264,33 @@ woff2-Anfrage mehr, Überschrift mit und ohne gedrosselter Schrift gleich
 hoch, Build 748 Seiten, Hintergrund dunkel ab dem ersten Frame.
 Nicht gepusht, wartet auf „push“ des Inhabers.
 
+## 30.11.2026 (lokal): Blog-Woche 4, zwei Artikel
+
+- Neu: `website-relaunch-ohne-rankingverlust` (Kategorie Website). Titel
+  „Relaunch ohne Rankingverlust: Was muss auf die Checkliste?“. Inhalt: vier
+  Ursachen für Verluste, Inventar vor dem Bau (Search Console, Sitemap,
+  Crawl), Weiterleitungen einzeln und mindestens ein Jahr (Google), was am
+  Inhalt bleiben muss, interne Verlinkung, Technik am Umzugstag, Kontrolle
+  danach, kompakte Checkliste. Beispiel: eigener Relaunch im Oktober 2026
+  (365 Bestandsadressen, 291 Standortseiten unverändert, Prüfskript vor jedem
+  Push). Grafik `relaunch-weiterleitung` (drei Weiterleitungen mit Laufpunkt,
+  eine Adresse ohne Ziel als 404). Bild `ki-projekt-pixel56-website.webp`;
+  dabei aufgefallen, dass das Bild den Website-Check zeigt und nicht die
+  Standortkarte, Alt-Text hier und auf der KI-Seite korrigiert.
+- Alt neu geschrieben: `meta-ads-mehr-kunden-fur-handwerker-kmu` (Slug
+  bleibt; Export 23.11.: 1.032 Impressionen, Position 22, „meta ads
+  handwerk“ Position 3,95). Rohfassung von Mai 2025 hatte erfundene Zahlen
+  („über 60 % der Deutschen suchen auf Facebook nach Dienstleistungen“),
+  Düsseldorfer Elektriker ohne Beleg, „Kundenflut“-Ton. Neu: warum die
+  erste Kampagne scheitert, passende Angebote, Motiv aus dem Betrieb,
+  Zielseite, Budget und Lernphase (Meta-Richtwert 50 Ergebnisse in sieben
+  Tagen), Messung, Fallstudie Van den Berg ohne Zahlen, FAQ. Grafik
+  `meta-ads-kreislauf` (fünf Schritte mit Rückführung; Untertitel zuerst zu
+  lang, gekürzt). Bild `content-creative-abbruch.webp`, als Bewerbermotiv
+  gekennzeichnet.
+- Build 759 Seiten, `blog:check` beide 10/10, `seo:check:strict` ohne
+  Befund, Playwright Desktop und Handy ohne Skriptfehler.
+
 ## 23.11.2026 (lokal): Blog-Woche 3, zwei Artikel, Next-Sicherheitsupdate
 
 - Neu: `google-ads-oder-meta-ads` (Kategorie Wachstum). Kernsatz: Google

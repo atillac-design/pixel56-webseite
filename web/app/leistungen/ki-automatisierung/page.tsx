@@ -237,7 +237,7 @@ const eigeneProjekte: DetailEintrag[] = [
       "Alle Weiterleitungen aus dem alten System übernommen, Rankings bleiben erhalten",
     ],
     bild: "/bilder/ki-projekt-pixel56-website.webp",
-    bildAlt: "Standortkarte der Pixel56-Website mit dreizehn Städten der Region Koblenz",
+    bildAlt: "Website-Check auf der neuen Pixel56-Website: Adresse eingeben, in dreißig Sekunden geprüft",
     href: "/website-check",
     linkText: "Website-Check ausprobieren",
   },
