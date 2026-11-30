@@ -278,7 +278,7 @@ bricht seit 16.4.x den Build mit `SecurityFatalError` ab, wenn die
 installierte Version eine bekannte Lücke hat (erster Lauf scheitert, der
 sofortige zweite Lauf geht durch). Auf Netlify ist jeder Build ein erster
 Lauf, deshalb bei dieser Meldung immer zuerst Next aktualisieren.
-**Blog-Woche 4 (30.11., lokal committet, Push offen):** neu
+**Blog-Woche 4 (30.11., gepusht 94681a9 nach Freigabe am selben Tag):** neu
 `website-relaunch-ohne-rankingverlust` (10/10, 1.600 Wörter, Grafik
 `relaunch-weiterleitung`, Bild Website-Check der eigenen Seite, Quellen
 Google Site-Move und Change-of-Address, eigener Relaunch mit 365 Adressen
