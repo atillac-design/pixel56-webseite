@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahnraum Lindenhof – Zahnarztpraxis (Konzept)</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:400;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:600;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format('woff2')}
+:root{--ink:#0f3433;--ink2:#3d5958;--mint:#e7f1ed;--mint2:#d3e6df;--paper:#fbf8f3;--sand:#c9a77c;--accent:#1f7a6c;--line:#dfe7e3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.concept{background:var(--ink);color:#cfe3dc;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.concept b{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-family:Inter;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:-2px}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-weight:600;font-size:15.5px;padding:14px 22px;border-radius:999px;transition:.2s}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn svg{width:18px;height:18px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--mint);align-items:center;justify-content:center}
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--accent);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#2fb38f;display:block;box-shadow:0 0 0 4px rgba(47,179,143,.18)}
+.hero h1{font-size:68px;margin-bottom:20px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.hero p.lead{font-size:20px;color:var(--ink2);max-width:520px;margin-bottom:30px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:var(--ink2);font-weight:500}
+.chips span{display:flex;align-items:center;gap:8px}
+.chips svg{width:18px;height:18px;color:var(--accent)}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.3;background:var(--mint2) center/cover no-repeat}
+.hero-img .card{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px rgba(15,52,51,.15)}
+.hero-img .card .dot{width:44px;height:44px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;flex:none}
+.hero-img .card .dot svg{width:22px;height:22px;color:var(--accent)}
+.hero-img .card b{display:block;font-size:15px}
+.hero-img .card span{font-size:13.5px;color:var(--ink2)}
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.sec-head h2{font-size:46px;max-width:620px}
+.sec-head p{color:var(--ink2);max-width:380px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px 28px}
+.svc .ic{width:52px;height:52px;border-radius:15px;background:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.svc .ic svg{width:26px;height:26px;color:var(--accent)}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{font-size:15px;color:var(--ink2)}
+.svc.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc.hl p{color:#bcd6cd}
+.svc.hl .ic{background:rgba(255,255,255,.1)}
+.svc.hl .ic svg{color:#7fe0c3}
+/* booking */
+.book{background:var(--mint)}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.book h2{font-size:48px;margin-bottom:18px}
+.book .points{margin-top:26px;display:grid;gap:14px}
+.book .points div{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.book .points svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:2px}
+.widget{background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(15,52,51,.14);overflow:hidden}
+.w-top{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--line)}
+.w-top b{font-size:16px}
+.steps{display:flex;gap:6px}
+.steps i{width:30px;height:5px;border-radius:5px;background:var(--line);display:block;transition:.3s}
+.steps i.on{background:var(--accent)}
+.w-body{padding:24px 26px 26px;min-height:340px;position:relative}
+.pane{display:none}
+.pane.on{display:block}
+.pane h4{font-size:19px;font-family:Fraunces,serif;font-weight:600;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px;transition:.2s}
+.opt small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.opt .e{width:40px;height:40px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;flex:none}
+.opt .e svg{width:20px;height:20px;color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:#f1f8f5;box-shadow:0 0 0 3px rgba(31,122,108,.15)}
+.days{display:flex;gap:10px;margin-bottom:16px}
+.day{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px 0;text-align:center;font-size:13px;color:var(--ink2)}
+.day b{display:block;font-size:20px;color:var(--ink);font-family:Fraunces,serif}
+.day.sel{border-color:var(--accent);background:#f1f8f5}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:11px 0;text-align:center;font-weight:600;font-size:15px}
+.slot.off{color:#b8c6c1;text-decoration:line-through;border-style:dashed}
+.slot.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.slot.eve{position:relative}
+.slot.eve:after{content:"Abend";position:absolute;top:-8px;right:-4px;background:var(--sand);color:#fff;font-size:10px;padding:1px 6px;border-radius:6px}
+.field{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:15px}
+.field label{display:block;font-size:12px;color:var(--ink2);font-weight:500}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2);margin:6px 0 18px}
+.check i{width:20px;height:20px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.check i svg{width:13px;height:13px;color:#fff}
+.w-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.w-foot .btn{padding:12px 20px}
+.done{text-align:center;padding-top:20px}
+.done .big{width:84px;height:84px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done .big svg{width:42px;height:42px;color:var(--accent)}
+.done h4{font-size:26px}
+.done p{color:var(--ink2);margin-top:6px}
+.sum{display:inline-flex;gap:18px;background:var(--paper);border-radius:14px;padding:12px 18px;margin-top:18px;font-weight:600;font-size:15px}
+/* angst */
+.angst .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.angst .img{border-radius:28px;aspect-ratio:1/1.05;background:var(--mint2) center/cover no-repeat}
+.angst h2{font-size:48px;margin-bottom:16px}
+.angst p.lead{color:var(--ink2);font-size:18px;margin-bottom:28px}
+.alist{display:grid;gap:16px}
+.alist>div{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.alist .n{font-family:Fraunces,serif;font-size:26px;color:var(--sand);width:30px;flex:none;line-height:1}
+.alist b{display:block;margin-bottom:2px}
+.alist span{font-size:15px;color:var(--ink2)}
+/* first visit */
+.visit{background:var(--ink);color:#fff}
+.visit h2{color:#fff}
+.visit .sec-head p{color:#a9c6bd}
+.visit .kicker{color:#7fe0c3}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tl div{border-top:2px solid rgba(255,255,255,.18);padding-top:22px;position:relative}
+.tl div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#7fe0c3}
+.tl small{color:#7fe0c3;font-weight:600;font-size:13px;letter-spacing:.1em}
+.tl h3{font-size:24px;margin:8px 0}
+.tl p{color:#bcd6cd;font-size:15px}
+/* info */
+.info .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.box h3{font-size:24px;margin-bottom:16px}
+.hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours div b{font-weight:600}
+.box.red{background:#fff4ef;border-color:#f3d9cc}
+.box.red .tel{font-family:Fraunces,serif;font-size:30px;margin:10px 0 6px}
+.map{height:160px;border-radius:16px;background:var(--mint);margin-bottom:14px;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+footer{padding:36px 0 44px;font-size:13.5px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+/* mobile */
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  nav .wrap{height:64px}
+  .links,nav .btn{display:none}
+  .burger{display:flex}
+  .logo{font-size:18px}.logo svg{width:30px;height:30px}
+  .hero{padding:26px 0 20px}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero h1{font-size:44px}
+  .hero p.lead{font-size:17px;margin-bottom:22px}
+  .cta-row{flex-direction:column;gap:10px}
+  .cta-row .btn{justify-content:center}
+  .chips{gap:10px 16px;font-size:13.5px}
+  .hero-img{aspect-ratio:4/3.4;border-radius:22px}
+  section{padding:56px 0}
+  .sec-head{display:block;margin-bottom:24px}
+  .sec-head h2,.book h2,.angst h2{font-size:34px}
+  .sec-head p{margin-top:10px}
+  .grid4{grid-template-columns:1fr 1fr;gap:12px}
+  .svc{padding:18px 16px 20px;border-radius:18px}
+  .svc .ic{width:44px;height:44px;margin-bottom:14px}
+  .svc h3{font-size:19px}.svc p{font-size:13.5px}
+  .book .wrap,.angst .wrap,.info .wrap{grid-template-columns:1fr;gap:28px}
+  .opts{grid-template-columns:1fr}
+  .w-body{padding:20px;min-height:0}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .tl{grid-template-columns:1fr;gap:26px}
+  .angst .img{aspect-ratio:4/3.3}
+}
+</style>
+</head>
+<body>
+<div class="concept"><b>Konzept</b> · Beispielseite von Pixel56 · Praxis und Inhalte sind fiktiv</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#1f7a6c"/><path d="M13 12c3.5-2 6 .3 7 .3S23.5 10 27 12c3 1.8 2.6 6.2 1.3 9.5-1 2.6-1.4 7.4-3.3 7.4-2.2 0-2-5.2-5-5.2s-2.8 5.2-5 5.2c-1.9 0-2.3-4.8-3.3-7.4C10.4 18.2 10 13.8 13 12Z" fill="#fff"/><path d="M20 12.5c.8 2.5 2.7 3.6 5 3.6" stroke="#1f7a6c" stroke-width="1.6" stroke-linecap="round"/></svg><div>Zahnraum Lindenhof<small>Zahnarztpraxis</small></div></a>
+  <div class="links"><a href="#leistungen">Leistungen</a><a href="#angst">Angstpatienten</a><a href="#ablauf">Erster Besuch</a><a href="#kontakt">Kontakt</a></div>
+  <a class="btn" href="#termin" id="navbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Online-Termin</a>
+  <span class="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f3433" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i></i>Neupatienten willkommen · Termine ab morgen</span>
+    <h1>Keine Angst vorm Zahnarzt. <em>Termin in 60&nbsp;Sekunden.</em></h1>
+    <p class="lead">Online buchen, auch abends und am Wochenende. Wir nehmen uns Zeit, erklären jeden Schritt und behandeln erst, wenn du bereit bist.</p>
+    <div class="cta-row">
+      <a class="btn" href="#termin" id="herobtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Online-Termin buchen</a>
+      <a class="btn ghost" href="#kontakt">0261 00 00 00</a>
+    </div>
+    <div class="chips">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Abendsprechstunde bis 20 Uhr</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>Angstpatienten-Konzept</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 7"/></svg>Alle Kassen</span>
+    </div>
+  </div>
+  <div class="hero-img" style="background-image:url(img/empfang.jpg)">
+    <div class="card"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 7"/></svg></span><div><b>Nächster freier Termin</b><span>Morgen, 18:30 Uhr · Kontrolle</span></div></div>
+  </div>
+</div></header>
+
+<section id="leistungen"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Leistungen</div><h2>Alles für gesunde Zähne. Unter einem Dach.</h2></div><p>Von der Vorsorge bis zum Implantat. Und immer mit einem Plan, den du verstehst, bevor wir anfangen.</p></div>
+  <div class="grid4">
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9Z"/></svg></div><h3>Prophylaxe</h3><p>Professionelle Zahnreinigung in 60 Minuten. Online buchbar.</p></div>
+    <div class="svc hl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></div><h3>Angstpatienten</h3><p>Erst reden, dann behandeln. Mit Pausenzeichen und ohne Zeitdruck.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6v4l-1 2v12h-4V9L9 7Z"/><path d="M10 13h4M10 16h4"/></svg></div><h3>Implantate</h3><p>Fester Zahnersatz mit transparentem Kostenplan vorab.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><h3>Kinder</h3><p>Spielerisch an den Zahnarzt gewöhnen. Termine nach der Schule.</p></div>
+  </div>
+</div></section>
+
+<section class="book" id="termin"><div class="wrap">
+  <div>
+    <div class="kicker">Online-Termin</div>
+    <h2>Drei Klicks. Kein Telefon, keine Warteschleife.</h2>
+    <p style="color:var(--ink2);font-size:18px">Such dir deinen Termin selbst aus, rund um die Uhr. Du bekommst sofort eine Bestätigung und am Vortag eine Erinnerung.</p>
+    <div class="points">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 7"/></svg>Freie Termine in Echtzeit</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 7"/></svg>Abendtermine bis 20 Uhr</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 7"/></svg>Erinnerung per SMS am Vortag</div>
+    </div>
+  </div>
+  <div class="widget">
+    <div class="w-top"><b id="wtitle">Wofür brauchst du einen Termin?</b><div class="steps"><i class="on"></i><i></i><i></i></div></div>
+    <div class="w-body">
+      <div class="pane on" data-p="1">
+        <div class="opts">
+          <div class="opt" id="opt1"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div>Kontrolle<small>ca. 20 Min</small></div></div>
+          <div class="opt"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8Z"/></svg></span><div>Zahnreinigung<small>ca. 60 Min</small></div></div>
+          <div class="opt"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3L4 14h7l-1 7 9-11h-7Z"/></svg></span><div>Schmerzen<small>noch heute</small></div></div>
+          <div class="opt"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v10H8l-4 4Z"/></svg></span><div>Beratung<small>ca. 30 Min</small></div></div>
+        </div>
+      </div>
+      <div class="pane" data-p="2">
+        <div class="days"><div class="day">Mo<b>7</b></div><div class="day sel" id="d2">Di<b>8</b></div><div class="day">Mi<b>9</b></div><div class="day">Do<b>10</b></div><div class="day">Fr<b>11</b></div></div>
+        <div class="slots"><div class="slot off">08:00</div><div class="slot">09:30</div><div class="slot off">11:00</div><div class="slot">14:15</div><div class="slot off">16:00</div><div class="slot">17:30</div><div class="slot eve" id="s7">18:30</div><div class="slot eve">19:15</div></div>
+      </div>
+      <div class="pane" data-p="3">
+        <div class="field"><label>Name</label>Julia Becker</div>
+        <div class="field"><label>Telefon</label>0170 000 00 00</div>
+        <div class="check"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 7"/></svg></i>Ich bin Neupatientin</div>
+      </div>
+      <div class="pane" data-p="4">
+        <div class="done"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4L19 7"/></svg></div><h4>Termin bestätigt.</h4><p>Wir freuen uns auf dich.</p><div class="sum"><span>Di, 8. Dez.</span><span>18:30 Uhr</span><span>Kontrolle</span></div></div>
+      </div>
+      <div class="w-foot" id="wfoot"><span style="font-size:13px;color:var(--ink2)" id="wstep">Schritt 1 von 3</span><a class="btn" id="wnext">Weiter</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="angst" id="angst"><div class="wrap">
+  <div class="img" style="background-image:url(img/aerztin.jpg)"></div>
+  <div>
+    <div class="kicker">Angstpatienten</div>
+    <h2>Angst? Sag es uns vorher. Wir richten uns danach.</h2>
+    <p class="lead">Viele schieben den Termin jahrelang. Bei uns musst du dich dafür nicht rechtfertigen.</p>
+    <div class="alist">
+      <div><span class="n">1</span><div><b>Erst reden, dann behandeln</b><span>Der erste Termin ist ein Gespräch. Ohne Bohrer.</span></div></div>
+      <div><span class="n">2</span><div><b>Du hast die Kontrolle</b><span>Hand heben heißt Pause. Immer, ohne Diskussion.</span></div></div>
+      <div><span class="n">3</span><div><b>Zeit statt Fließband</b><span>Längere Termine, damit niemand hetzen muss.</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="visit" id="ablauf"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Dein erster Besuch</div><h2>So läuft es ab. Ohne Überraschungen.</h2></div><p>Plane etwa 45 Minuten ein. Bring deine Versichertenkarte mit, den Rest machen wir.</p></div>
+  <div class="tl">
+    <div><small>SCHRITT 1</small><h3>Ankommen</h3><p>Kurzer Fragebogen am Tablet, Wasser oder Kaffee im Wartebereich.</p></div>
+    <div><small>SCHRITT 2</small><h3>Kennenlernen</h3><p>Wir sprechen über deine Wünsche und Sorgen, bevor wir etwas anfassen.</p></div>
+    <div><small>SCHRITT 3</small><h3>Untersuchung</h3><p>Sanfte Kontrolle, digitales Röntgen nur wenn nötig.</p></div>
+    <div><small>SCHRITT 4</small><h3>Dein Plan</h3><p>Klare Empfehlung mit Kosten. Du entscheidest in Ruhe.</p></div>
+  </div>
+</div></section>
+
+<section class="info" id="kontakt"><div class="wrap">
+  <div class="box"><h3>Sprechzeiten</h3><div class="hours">
+    <div><span>Mo, Di, Do</span><b>8–20 Uhr</b></div><div><span>Mittwoch</span><b>8–14 Uhr</b></div><div><span>Freitag</span><b>8–16 Uhr</b></div><div><span>Samstag</span><b>9–13 Uhr</b></div></div></div>
+  <div class="box red"><h3>Zahnschmerzen?</h3><p style="color:var(--ink2)">Schmerzpatienten nehmen wir noch am selben Tag dran. Ruf einfach an.</p><div class="tel">0261 00 00 00</div><a class="btn" href="#termin">Schmerz-Termin buchen</a></div>
+  <div class="box"><h3>Anfahrt</h3><div class="map"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice"><path d="M-10 110 C 60 90, 120 130, 310 70" stroke="#fff" stroke-width="14" fill="none"/><path d="M90 -10 L 140 170" stroke="#fff" stroke-width="10"/><path d="M-10 40 L 310 30" stroke="#fff" stroke-width="7"/><circle cx="124" cy="98" r="15" fill="#1f7a6c"/><circle cx="124" cy="98" r="5" fill="#fff"/></svg></div><p style="font-size:15px;color:var(--ink2)">Lindenhof 12 · Musterstadt<br>Parkplätze direkt vor der Praxis</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© Zahnraum Lindenhof · Impressum · Datenschutz</span><span>Konzeptstudie von Pixel56 · Praxis, Personen und Kontaktdaten sind fiktiv</span></div></footer>
+
+<script>
+// Steuerung für das Reel: window.setStep(n, sel)
+window.setStep=function(n){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));
+  document.querySelectorAll('.steps i').forEach((s,i)=>s.classList.toggle('on',i<Math.min(n,3)));
+  const t={1:'Wofür brauchst du einen Termin?',2:'Wann passt es dir?',3:'Fast geschafft',4:'Fertig'};
+  document.getElementById('wtitle').textContent=t[n];
+  document.getElementById('wstep').textContent=n<4?`Schritt ${n} von 3`:'';
+  document.getElementById('wnext').textContent=n===3?'Termin buchen':'Weiter';
+  document.getElementById('wfoot').style.display=n===4?'none':'flex';
+};
+window.markSel=function(id,on){const e=document.getElementById(id);if(e)e.classList.toggle('sel',on)};
+</script>
+</body>
+</html>
