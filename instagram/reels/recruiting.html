@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2)}
+@font-face{font-family:Bricolage;font-weight:800;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:DM;font-weight:400;src:url(fs/dm-sans/files/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(fs/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(fs/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e0a12}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:DM,sans-serif;color:#fff;background:radial-gradient(120% 70% at 50% 100%,#3a1422 0%,#1e0a12 60%)}
+.grain{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(212,184,150,.10),transparent 40%),radial-gradient(circle at 85% 70%,rgba(255,66,66,.10),transparent 45%)}
+.cap{position:absolute;left:80px;right:80px;top:150px;opacity:0}
+.chip{display:inline-flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:.14em;color:#D4B896;text-transform:uppercase;margin-bottom:24px}
+.chip i{width:46px;height:3px;background:#ff4242;display:block}
+.cap h2{font-family:Bricolage;font-weight:800;font-size:86px;line-height:1.0;letter-spacing:-.025em}
+.cap h3{font-family:Bricolage;font-weight:800;font-size:70px;line-height:1.04;letter-spacing:-.02em}
+.cap em{font-style:normal;color:#ff4242}
+.cap .s{font-family:Bricolage;color:#D4B896}
+.cap p{font-size:33px;color:#e9dccb;margin-top:16px;font-weight:500;line-height:1.3}
+.num{display:inline-flex;width:58px;height:58px;border-radius:50%;background:#ff4242;color:#fff;font-family:Bricolage;font-weight:800;font-size:32px;align-items:center;justify-content:center;margin-bottom:20px}
+/* Kalender */
+.cal{position:absolute;left:90px;right:90px;top:640px;opacity:0}
+.cal .hd{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px;font-weight:700;color:#D4B896;font-size:26px;text-align:center;letter-spacing:.08em}
+.cal .gr{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cal .c{height:150px;border-radius:20px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);position:relative;overflow:hidden;padding:14px}
+.cal .c b{display:block;font-size:22px;color:#cbb;font-weight:500}
+.cal .job{position:absolute;left:12px;right:12px;bottom:12px;height:58px;border-radius:12px;background:#D4B896;color:#1e0a12;font-weight:700;font-size:21px;display:flex;align-items:center;padding:0 12px;opacity:0}
+.cal .x{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+.cal .x span{border:5px solid #ff4242;color:#ff4242;font-family:Bricolage;font-weight:800;font-size:24px;padding:6px 10px;border-radius:10px;transform:rotate(-14deg);background:rgba(30,10,18,.85);letter-spacing:.04em}
+/* Telefon */
+.phone{position:absolute;left:50%;top:600px;width:640px;height:1200px;margin-left:-320px;border-radius:90px;background:#0d0d0f;padding:20px;box-shadow:0 60px 120px rgba(0,0,0,.6),inset 0 0 0 3px #3a3a40;opacity:0}
+.phone:after{content:"";position:absolute;top:40px;left:50%;width:140px;height:38px;margin-left:-70px;background:#0d0d0f;border-radius:30px;z-index:9}
+.scr{position:relative;width:600px;height:1160px;border-radius:72px;overflow:hidden;background:#fff;color:#111}
+.sb{position:absolute;top:0;left:0;right:0;height:90px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 54px 12px;font-weight:700;font-size:24px;z-index:8;background:#fff}
+.view{position:absolute;top:90px;left:0;right:0;bottom:0;overflow:hidden;opacity:0}
+.inner{position:absolute;left:0;right:0;top:0}
+/* Feed */
+.ig-top{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-family:Bricolage;font-weight:800;font-size:38px;border-bottom:1px solid #eee}
+.post{border-bottom:1px solid #eee;padding-bottom:16px}
+.ph{display:flex;align-items:center;gap:14px;padding:16px 24px}
+.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(45deg,#f7b733,#fc4a1a);padding:3px}
+.av i{display:block;width:100%;height:100%;border-radius:50%;background:#ccc center/cover;border:3px solid #fff}
+.ph b{font-size:23px}.ph small{display:block;font-size:19px;color:#888}
+.pimg{width:600px;height:600px;background:#ddd center/cover}
+.pact{display:flex;gap:26px;padding:16px 24px 6px;font-size:30px}
+.ptx{padding:0 24px;font-size:21px;line-height:1.35;color:#222}
+.ad .adbtn{margin:0 24px;height:66px;border-radius:12px;background:#1e0a12;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:700;font-size:24px}
+.ad .adbtn span{color:#D4B896}
+/* Formular */
+.form{padding:28px}
+.form h4{font-size:30px;margin-bottom:6px}
+.form .pr{font-size:19px;color:#888;margin-bottom:18px}
+.form .bar{height:8px;border-radius:8px;background:#eee;margin-bottom:24px}.form .bar i{display:block;width:16%;height:100%;background:#999;border-radius:8px}
+.f{border:2px solid #e3e3e3;border-radius:14px;padding:16px 18px;margin-bottom:14px;font-size:22px;color:#999}
+.f b{display:block;color:#333;font-size:19px;margin-bottom:4px}
+.f.big{height:170px}
+.up{border:2px dashed #ccc;border-radius:14px;padding:22px;text-align:center;color:#999;font-size:22px;margin-bottom:14px}
+.stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(1.6);border:8px solid #ff4242;color:#ff4242;font-family:Bricolage;font-weight:800;font-size:64px;padding:10px 26px;border-radius:18px;background:rgba(255,255,255,.9);opacity:0;z-index:5;letter-spacing:.02em}
+/* Karriereseite */
+.kp-hero{height:520px;background:#333 center/cover;position:relative}
+.kp-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(18,24,40,.92))}
+.kp-hero .tx{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;color:#fff}
+.kp-hero small{display:inline-block;background:#f6c400;color:#111;font-weight:700;font-size:18px;padding:5px 12px;border-radius:8px;margin-bottom:12px}
+.kp-hero h4{font-family:Bricolage;font-weight:800;font-size:50px;line-height:1.02}
+.bsp{position:absolute;top:18px;right:18px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:17px;padding:4px 10px;border-radius:8px}
+.kp-body{padding:26px 26px 0}
+.kp-ch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.kp-ch div{background:#f3f4f7;border-radius:14px;padding:14px 16px;font-weight:700;font-size:22px}
+.kp-ch div small{display:block;font-weight:500;color:#777;font-size:17px}
+.kp-btn{height:78px;border-radius:16px;background:#f6c400;color:#111;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.kp-team{display:flex;gap:10px}
+.kp-team i{flex:1;height:150px;border-radius:14px;background:#ccc center/cover}
+/* Quiz */
+.qz{padding:30px 28px}
+.qz .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.qz .bar{flex:1;height:10px;border-radius:10px;background:#eee;margin-right:18px;overflow:hidden}.qz .bar i{display:block;height:100%;background:#f6c400;width:0}
+.qz .tm{font-weight:700;font-size:24px;background:#111;color:#fff;border-radius:999px;padding:6px 16px;font-variant-numeric:tabular-nums}
+.qpane h4{font-family:Bricolage;font-weight:800;font-size:44px;line-height:1.05;margin-bottom:26px}
+.qo{border:2.5px solid #e5e5e5;border-radius:18px;padding:24px 22px;font-weight:700;font-size:27px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.qo.sel{border-color:#111;background:#fff8d6}
+.qo.sel:after{content:"✓";font-size:28px}
+.qpane{position:absolute;left:28px;right:28px;top:110px;opacity:0}
+.done{text-align:center;padding-top:60px}
+.done .ok{width:130px;height:130px;border-radius:50%;background:#f6c400;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:800}
+.done h4{font-family:Bricolage;font-size:46px;font-weight:800}
+.done p{font-size:24px;color:#666;margin-top:10px}
+/* Lockscreen */
+.lock{position:absolute;inset:0;background:linear-gradient(160deg,#2b1220,#5a2234 55%,#1e0a12);opacity:0;color:#fff;text-align:center}
+.lock .t{font-family:Bricolage;font-weight:700;font-size:150px;margin-top:150px;letter-spacing:-.03em}
+.lock .d{font-size:28px;opacity:.85}
+.noti{position:absolute;left:26px;right:26px;top:520px;background:rgba(255,255,255,.92);color:#111;border-radius:30px;padding:22px 24px;display:flex;gap:18px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0}
+.noti .wa{width:64px;height:64px;border-radius:16px;background:#25D366;flex:none;display:flex;align-items:center;justify-content:center}
+.noti .wa svg{width:40px;height:40px}
+.noti b{font-size:24px}.noti small{float:right;color:#888;font-size:19px}
+.noti p{font-size:23px;line-height:1.35;margin-top:4px;color:#222}
+.noti2{top:690px}
+/* CTA */
+.cta{position:absolute;inset:0;background:#1e0a12;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+.cta .pf{width:400px;height:400px;border-radius:50%;overflow:hidden;border:8px solid #ff4242;margin-bottom:56px}
+.cta .pf img{width:100%;height:100%;object-fit:cover}
+.cta h2{font-family:Bricolage;font-weight:800;font-size:80px;line-height:1.03;letter-spacing:-.025em}
+.cta h2 em{font-style:normal;color:#D4B896}
+.cta p{font-size:36px;color:#e9dccb;margin-top:28px;line-height:1.35}
+.cta .btn{margin-top:54px;background:#ff4242;color:#fff;font-family:Bricolage;font-weight:800;font-size:44px;padding:30px 56px;border-radius:999px}
+.cta .who{margin-top:34px;font-size:28px;color:#D4B896;font-weight:700;letter-spacing:.04em}
+.foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:Bricolage;font-weight:700;font-size:30px;letter-spacing:.06em;z-index:20}
+.foot b{color:#ff4242}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,66,66,.35);border:4px solid #ff4242;opacity:0;z-index:30}
+</style></head><body>
+<div id="st"><div class="grain"></div>
+
+<div class="cap" id="c0"><div class="chip"><i></i>Mitarbeitergewinnung</div><h2><span id="h1">Stelle seit</span><br><span id="h2">Monaten offen?</span></h2><p id="h3" style="font-size:40px;color:#fff;font-weight:700;margin-top:26px">So kommen Bewerbungen <span style="color:#ff4242">in 60 Sekunden</span> rein.</p></div>
+<div class="cap" id="c1"><div class="chip"><i></i>Das kennst du</div><h3>Aufträge sind da.<br><em>Leute fehlen.</em></h3><p>Du sagst ab oder stehst selbst bis abends auf der Baustelle.</p></div>
+<div class="cap" id="c2"><div class="chip"><i></i>Das Problem</div><h3>Gute Gesellen suchen nicht.<br><span class="s">Sie scrollen.</span></h3><p>Sie haben einen Job. Deine Stellenanzeige sehen sie nie.</p></div>
+<div class="cap" id="c3"><div class="chip"><i></i>Das Problem</div><h3>Und wer klickt,<br><em>bricht ab.</em></h3><p>Anschreiben, Lebenslauf, Zeugnisse. Abends auf dem Sofa macht das keiner.</p></div>
+<div class="cap" id="c4"><div class="num">1</div><h3>Die Anzeige läuft dort,<br>wo sie scrollen.</h3><p>Instagram und Facebook, im Umkreis deines Betriebs.</p></div>
+<div class="cap" id="c5"><div class="num">2</div><h3>Eine Karriereseite,<br>die überzeugt.</h3><p>Echte Fotos, Gehalt, Arbeitszeiten. Warum man bei dir arbeiten will.</p></div>
+<div class="cap" id="c6"><div class="num">3</div><h3>Bewerbung in 60 Sekunden.</h3><p>Vier Fragen zum Antippen. Kein Lebenslauf, kein Anschreiben.</p></div>
+<div class="cap" id="c7"><div class="num">4</div><h3>Die Bewerbung kommt per WhatsApp.</h3><p>Du rufst nur noch an.</p></div>
+
+<div class="cal" id="cal"><div class="hd"><span>MO</span><span>DI</span><span>MI</span><span>DO</span><span>FR</span></div><div class="gr" id="gr"></div></div>
+
+<div class="phone" id="phone"><div class="scr">
+  <div class="sb" id="sb"><span>19:48</span><span>●●● 5G</span></div>
+  <!-- Feed -->
+  <div class="view" id="vFeed"><div class="inner" id="feedIn">
+    <div class="ig-top">Instagram<span style="font-size:30px">♡ ✉</span></div>
+    <div class="post"><div class="ph"><span class="av"><i style="background-image:url(img/f1.jpg)"></i></span><div><b>urlaub.mit.lisa</b></div></div><div class="pimg" style="background-image:url(img/f1.jpg)"></div><div class="pact">♡ 💬 ➤</div><div class="ptx"><b>urlaub.mit.lisa</b> Abendsonne 🌅</div></div>
+    <div class="post"><div class="ph"><span class="av"><i style="background-image:url(img/f2.jpg)"></i></span><div><b>wohnideen.daily</b></div></div><div class="pimg" style="background-image:url(img/f2.jpg)"></div><div class="pact">♡ 💬 ➤</div><div class="ptx"><b>wohnideen.daily</b> So schön kann Empfang sein.</div></div>
+    <div class="post ad" id="adpost"><div class="ph"><span class="av"><i style="background:#1e0a12"></i></span><div><b>dein.betrieb</b><small>Gesponsert</small></div></div><div class="pimg" style="background-image:url(img/geselle.jpg)"></div><div class="adbtn" id="adcta">Jetzt in 60 Sek. bewerben <span>›</span></div><div class="pact">♡ 💬 ➤</div><div class="ptx"><b>dein.betrieb</b> Wir suchen dich: Anlagenmechaniker SHK (m/w/d). Fester Lohn, Firmenwagen, kein Anschreiben nötig.</div></div>
+    <div class="post"><div class="ph"><span class="av"><i style="background-image:url(img/f3.jpg)"></i></span><div><b>autofans.de</b></div></div><div class="pimg" style="background-image:url(img/f3.jpg)"></div></div>
+  </div></div>
+  <!-- Jobbörsen-Formular -->
+  <div class="view" id="vForm"><div class="inner" id="formIn"><div class="form">
+    <h4>Bewerbung: Anlagenmechaniker</h4><div class="pr">Schritt 1 von 6 · ca. 25 Minuten</div><div class="bar"><i></i></div>
+    <div class="f"><b>Anrede*</b>Bitte wählen</div><div class="f"><b>Vorname*</b></div><div class="f"><b>Nachname*</b></div>
+    <div class="up">📎 Lebenslauf hochladen* (PDF, max. 5 MB)</div><div class="up">📎 Zeugnisse hochladen*</div>
+    <div class="f big"><b>Anschreiben*</b>Warum möchten Sie bei uns arbeiten? (mind. 500 Zeichen)</div>
+    <div class="f"><b>Gehaltsvorstellung*</b></div><div class="f"><b>Frühester Eintritt*</b></div>
+  </div></div><div class="stamp" id="stamp">ABGEBROCHEN</div></div>
+  <!-- Karriereseite -->
+  <div class="view" id="vKarr"><div class="inner" id="karrIn">
+    <div class="kp-hero" style="background-image:url(img/team.jpg)"><span class="bsp">Beispiel</span><div class="tx"><small>Wir stellen ein</small><h4>Komm in unser Team.<br>Anlagenmechaniker SHK</h4></div></div>
+    <div class="kp-body">
+      <div class="kp-ch"><div>3.400–3.900 €<small>brutto/Monat · Beispiel</small></div><div>7–16 Uhr<small>Freitag früher Schluss</small></div><div>Firmenwagen<small>auch privat</small></div><div>Neue Werkzeuge<small>keine Bastelei</small></div></div>
+      <div class="kp-btn" id="kbtn">In 60 Sekunden bewerben →</div>
+      <div class="kp-team"><i style="background-image:url(img/geselle.jpg)"></i><i style="background-image:url(img/team.jpg);background-position:70% 50%"></i></div>
+    </div>
+  </div></div>
+  <!-- Quiz -->
+  <div class="view" id="vQuiz"><div class="qz"><div class="top"><div class="bar"><i id="qbar"></i></div><span class="tm" id="tm">0:00</span></div></div>
+    <div class="qpane" id="q1"><h4>Was bist du?</h4><div class="qo" id="o1">Geselle</div><div class="qo">Meister</div><div class="qo">Azubi / Quereinsteiger</div></div>
+    <div class="qpane" id="q2"><h4>Wie viel Erfahrung hast du?</h4><div class="qo">unter 2 Jahre</div><div class="qo">2 bis 5 Jahre</div><div class="qo" id="o2">mehr als 5 Jahre</div></div>
+    <div class="qpane" id="q3"><h4>Ab wann kannst du starten?</h4><div class="qo" id="o3">sofort</div><div class="qo">in 1 Monat</div><div class="qo">in 3 Monaten</div></div>
+    <div class="qpane" id="q4"><h4>Wie erreichen wir dich?</h4><div class="qo" style="color:#111">Jonas K.</div><div class="qo" style="color:#111">0170 000 00 00</div><div class="kp-btn" id="send" style="margin-top:10px">Bewerbung absenden</div></div>
+    <div class="qpane" id="q5"><div class="done"><div class="ok">✓</div><h4>Fertig.</h4><p>Wir melden uns heute noch.</p></div></div>
+  </div>
+  <!-- Lockscreen -->
+  <div class="lock" id="vLock"><div class="t">20:03</div><div class="d">Dienstag, 1. Dezember</div>
+    <div class="noti" id="n1"><span class="wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span><div style="flex:1"><b>Neue Bewerbung</b><small>jetzt</small><p>Jonas K. · Geselle · mehr als 5 Jahre · ab sofort · 0170 000 00 00</p></div></div>
+    <div class="noti noti2" id="n2"><span class="wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span><div style="flex:1"><b>Neue Bewerbung</b><small>vor 2 Std.</small><p>Mehmet A. · Meister · ab 1. März</p></div></div>
+  </div>
+</div></div>
+
+<div class="tap" id="tap"></div>
+<div class="cta" id="cta"><div class="pf"><img src="team-atilla.webp"></div><h2>Du suchst<br><em>Mitarbeiter?</em></h2><p>Wir zeigen dir, wie das<br>für deinen Betrieb aussieht.</p><div class="btn">Kostenloses Erstgespräch · 15 Min</div><div class="who">Atilla · Pixel56</div></div>
+<div class="foot">PIXEL56.DE <b>→</b></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=34;
+// Kalender bauen
+const days=['1','2','3','4','5','8','9','10','11','12','15','16','17','18','19'];
+const jobs=['Heizung','Bad','Wartung','Heizung','Notdienst','Bad','Heizung','Wartung','Bad','Heizung','Wartung','Bad','Heizung','Notdienst','Bad'];
+const X=[1,4,6,9,12,14];
+$('gr').innerHTML=days.map((d,i)=>`<div class="c"><b>${d}.</b><div class="job" id="j${i}">${jobs[i]}</div>${X.includes(i)?`<div class="x" id="x${i}"><span>ABGESAGT</span></div>`:''}</div>`).join('');
+window.ready=async()=>{await document.fonts.ready;return 'ok'};
+function show(id,k){const e=$(id);e.style.opacity=k}
+function capAt(id,t,a,b){const k=eo(p(t,a,a+.4))*(1-eo(p(t,b-.3,b)));const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-eo(p(t,a,a+.4)))*30}px)`}
+function tapEl(el,t,t0){const k=p(t,t0,t0+.45);const e=$('tap');if(k<=0||k>=1)return;const r=el.getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/2)+'px';e.style.opacity=1-k;e.style.transform=`scale(${.6+k*.9})`}
+window.render=t=>{
+  $('tap').style.opacity=0;
+  // Hook
+  const c0=$('c0');c0.style.opacity=1-eo(p(t,2.9,3.3));c0.style.transform='none';
+  ['h1','h2','h3'].forEach((id,i)=>{const k=eo(p(t,.1+i*.35,.6+i*.35));$(id).style.opacity=k;$(id).style.display='inline-block';$(id).style.transform=`translateY(${(1-k)*40}px)`});
+  // Kalender (Schmerz)
+  const calIn=eo(p(t,.4,1.2))*(1-eo(p(t,6.6,7.1)));$('cal').style.opacity=calIn;$('cal').style.transform=`translateY(${(1-eo(p(t,.4,1.2)))*80}px)`;
+  days.forEach((d,i)=>{const k=eo(p(t,.6+i*.09,.9+i*.09));$('j'+i).style.opacity=k;$('j'+i).style.transform=`translateY(${(1-k)*20}px)`});
+  X.forEach((i,n)=>{const k=eo(p(t,3.8+n*.35,4.1+n*.35));const e=$('x'+i);e.style.opacity=k;e.querySelector('span').style.transform=`rotate(-14deg) scale(${1.8-.8*k})`});
+  capAt('c1',t,3.3,7.0);
+  // Phone
+  const pin=eo(p(t,6.9,7.8))*(1-eio(p(t,28.4,29.0)));$('phone').style.opacity=pin;$('phone').style.transform=`translateY(${(1-eo(p(t,6.9,7.8)))*600}px)`;
+  // Feed Szene 1 (7-10.4): scrollt an Anzeige vorbei
+  const feedA=t<10.4||t>=12.6&&t<16.4;
+  $('vFeed').style.opacity=(t>=7&&t<10.4)||(t>=12.6&&t<16.4)?1:0;
+  let fy=0;
+  if(t<10.4){fy=eio(p(t,7.6,10.2))*560;} // schnelles Scrollen bis weiter unten
+  else{const ad=$('adpost').offsetTop; fy=560+eio(p(t,12.8,14.2))*(ad-84-560);}
+  $('feedIn').style.transform=`translateY(${-fy}px)`;
+  capAt('c2',t,7.4,10.3);
+  // Formular (10.4-12.6)
+  $('vForm').style.opacity=t>=10.4&&t<12.6?1:0;
+  $('formIn').style.transform=`translateY(${-eio(p(t,10.5,11.6))*420}px)`;
+  const st=eo(p(t,11.6,11.9));$('stamp').style.opacity=st;$('stamp').style.transform=`translate(-50%,-50%) rotate(-12deg) scale(${1.6-.6*st})`;
+  capAt('c3',t,10.4,12.6);
+  // Lösung 1: Anzeige
+  capAt('c4',t,12.7,16.3);
+  const cta=$('adcta');const pk=p(t,14.4,15.6);cta.style.boxShadow=pk>0&&pk<1?`0 0 0 ${6+Math.sin(pk*Math.PI*3)*6}px rgba(255,66,66,.45)`:'none';
+  if(t>=15.7&&t<16.15)tapEl(cta,t,15.7);
+  // Karriereseite (16.4-20.4)
+  $('vKarr').style.opacity=t>=16.4&&t<20.4?1:0;
+  $('karrIn').style.transform=`translateY(${-eio(p(t,17.4,19.0))*170}px)`;
+  capAt('c5',t,16.4,20.3);
+  if(t>=19.75&&t<20.2)tapEl($('kbtn'),t,19.75);
+  // Quiz (20.4-25.6)
+  $('vQuiz').style.opacity=t>=20.4&&t<25.6?1:0;
+  const qt=[20.4,21.6,22.8,24.0,25.0];
+  qt.forEach((a,i)=>{const b=qt[i+1]||25.6;const k=eo(p(t,a,a+.25))*(1-eo(p(t,b-.15,b)));const q=$('q'+(i+1));q.style.opacity=k;q.style.transform=`translateX(${(1-eo(p(t,a,a+.25)))*60}px)`});
+  ['o1','o2','o3'].forEach((id,i)=>{$(id).classList.toggle('sel',t>=qt[i]+.85)});
+  [['o1',qt[0]+.75],['o2',qt[1]+.75],['o3',qt[2]+.75],['send',qt[3]+.7]].forEach(([id,t0])=>{if(t>=t0&&t<t0+.45)tapEl($(id),t,t0)});
+  $('qbar').style.width=(cl((t-20.4)/4.6)*100)+'%';
+  const secs=Math.min(52,Math.floor(cl((t-20.4)/4.6)*52));$('tm').textContent='0:'+String(secs).padStart(2,'0');
+  capAt('c6',t,20.4,25.5);
+  // Lockscreen (25.6-28.6)
+  const lk=t>=25.6&&t<29?1:0;$('vLock').style.opacity=lk;$('sb').style.opacity=lk?0:1;
+  const n1=eo(p(t,26.0,26.5));$('n1').style.opacity=n1;$('n1').style.transform=`translateY(${(1-n1)*-60}px)`;
+  const n2=eo(p(t,26.5,27.0));$('n2').style.opacity=n2;$('n2').style.transform=`translateY(${(1-n2)*-40}px)`;
+  capAt('c7',t,25.6,28.8);
+  // CTA
+  const c=eo(p(t,28.9,29.6));$('cta').style.opacity=c;
+  document.querySelector('.cta .pf').style.transform=`scale(${.85+.15*eo(p(t,29.1,29.9))})`;
+  document.querySelector('.cta .btn').style.transform=`scale(${1+.03*Math.sin(Math.max(0,t-30)*4)})`;
+};
+</script></body></html>
