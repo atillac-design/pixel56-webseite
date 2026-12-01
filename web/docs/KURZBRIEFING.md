@@ -246,7 +246,7 @@ Er schreibt beide Stücke, baut, prüft, macht Screenshots, committet lokal
 und bittet um „Push“. Der Inhaber antwortet möglichst am selben Tag, sonst
 können lokale Commits mit dem Container verloren gehen.
 
-**Titelbilder und Marken (30.11., Auftrag des Inhabers, lokal):** Der Inhaber
+**Titelbilder und Marken (30.11., Auftrag des Inhabers, gepusht 1.12. mit 63a0854):** Der Inhaber
 sah „keine Titelbilder“ (die Cover waren Farbverlauf plus Themenzeichnung,
 je Kategorie identisch) und wollte Bilder, farbige Rahmen nach Art des
 Artikels, eine „Neu“-Marke und Hinweise wie „beliebtester Blog“, notfalls
