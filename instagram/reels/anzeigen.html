@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2)}
+@font-face{font-family:Bricolage;font-weight:800;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:DM;font-weight:400;src:url(fs/dm-sans/files/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(fs/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(fs/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e0a12}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:DM,sans-serif;color:#fff;background:radial-gradient(120% 70% at 50% 100%,#3d1524 0%,#1e0a12 62%)}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(120px);opacity:.35}
+.logo{position:absolute;left:70px;top:68px;height:58px;z-index:40}
+.cap{position:absolute;left:80px;right:80px;top:170px;opacity:0;z-index:12}
+.chip{display:inline-flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:.14em;color:#D4B896;text-transform:uppercase;margin-bottom:22px}
+.chip i{width:46px;height:3px;background:#ff4242;display:block}
+.cap h3{font-family:Bricolage;font-weight:800;font-size:72px;line-height:1.03;letter-spacing:-.02em}
+.cap em{font-style:normal;color:#ff4242}
+.cap .s{color:#D4B896}
+.cap p{font-size:33px;color:#e9dccb;margin-top:16px;font-weight:500;line-height:1.3}
+.num{display:inline-flex;width:58px;height:58px;border-radius:50%;background:#ff4242;color:#fff;font-family:Bricolage;font-weight:800;font-size:32px;align-items:center;justify-content:center;margin-bottom:20px}
+/* Phone */
+.phone{position:absolute;left:50%;top:640px;width:620px;height:1170px;margin-left:-310px;border-radius:88px;background:#0d0d0f;padding:20px;box-shadow:0 70px 140px rgba(0,0,0,.65),0 0 0 2px #2a2a30,inset 0 0 0 3px #3a3a40;opacity:0;z-index:5}
+.phone:after{content:"";position:absolute;top:40px;left:50%;width:140px;height:38px;margin-left:-70px;background:#0d0d0f;border-radius:30px;z-index:9}
+.scr{position:relative;width:580px;height:1130px;border-radius:70px;overflow:hidden;background:#fff;color:#111}
+.sb{position:absolute;top:0;left:0;right:0;height:88px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 52px 12px;font-weight:700;font-size:24px;z-index:8;background:#fff}
+.view{position:absolute;top:88px;left:0;right:0;bottom:0;overflow:hidden;opacity:0}
+.inner{position:absolute;left:0;right:0;top:0}
+/* IG-Post */
+.ph{display:flex;align-items:center;gap:14px;padding:18px 24px}
+.av{width:54px;height:54px;border-radius:50%;background:#1e0a12;display:flex;align-items:center;justify-content:center;color:#D4B896;font-family:Bricolage;font-weight:800;font-size:22px}
+.ph b{font-size:23px}.ph small{display:block;font-size:18px;color:#888}
+.pimg{width:580px;height:620px;background:url(img/bad.jpg) center/cover}
+.pact{display:flex;gap:26px;padding:16px 24px 4px;font-size:32px;align-items:center}
+.likes{padding:4px 24px;font-weight:700;font-size:24px}
+.boost{margin:14px 24px;height:72px;border-radius:14px;background:#0a66ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}
+.insights{margin:0 24px;border:2px solid #eee;border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.insights b{display:block;font-family:Bricolage;font-size:36px}
+.insights span{font-size:17px;color:#777}
+.insights .zero b{color:#ff4242}
+/* Alte Startseite */
+.old{background:#f2f2f2;min-height:1600px;font-family:Georgia,serif;color:#444}
+.old .nav{background:#7a8a99;color:#fff;padding:18px 20px;font-size:19px;display:flex;gap:16px;flex-wrap:wrap}
+.old h4{font-size:34px;padding:30px 22px 10px;color:#334}
+.old p{padding:6px 22px;font-size:20px;line-height:1.5}
+.old .gimg{margin:16px 22px;height:200px;background:#c9ced3 url(img/bad.jpg) center/cover;filter:grayscale(.6) brightness(.9)}
+.old .row{display:flex;gap:10px;padding:0 22px}.old .row i{flex:1;height:120px;background:#d5d9dd}
+.lost{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-10deg);border:8px solid #ff4242;color:#ff4242;font-family:Bricolage;font-weight:800;font-size:56px;padding:10px 24px;border-radius:18px;background:rgba(255,255,255,.92);opacity:0;z-index:6;white-space:nowrap}
+/* Ziel-Karte */
+.card{position:absolute;left:80px;right:80px;top:820px;background:#fff;color:#111;border-radius:36px;padding:40px 40px 34px;box-shadow:0 60px 120px rgba(0,0,0,.6);opacity:0;z-index:6}
+.card h5{font-size:24px;color:#777;font-weight:500;margin-bottom:6px}
+.card h4{font-family:Bricolage;font-size:44px;font-weight:800;margin-bottom:26px}
+.obj{display:flex;align-items:center;gap:22px;border:2.5px solid #eee;border-radius:22px;padding:30px 28px;margin-bottom:16px;font-weight:700;font-size:34px;transition:none}
+.obj .r{width:34px;height:34px;border-radius:50%;border:3px solid #ccc;flex:none}
+.obj small{display:block;font-weight:500;font-size:23px;color:#888}
+.obj.on{border-color:#ff4242;background:#fff3f3}.obj.on .r{border:11px solid #ff4242}
+.obj.off{opacity:.45}
+/* Landingpage */
+.lp-hero{height:560px;background:url(img/bad.jpg) center 40%/cover;position:relative}
+.lp-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(20,16,14,.88))}
+.lp-hero .tx{position:absolute;left:26px;right:26px;bottom:26px;color:#fff;z-index:2}
+.lp-hero small{display:inline-block;background:#D4B896;color:#1e0a12;font-weight:700;font-size:18px;padding:5px 12px;border-radius:8px;margin-bottom:12px}
+.lp-hero h4{font-family:Bricolage;font-weight:800;font-size:50px;line-height:1.02}
+.bsp{position:absolute;top:16px;right:16px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:17px;padding:4px 10px;border-radius:8px}
+.lp-b{padding:24px 26px}
+.lp-b li{list-style:none;font-size:24px;font-weight:500;padding:8px 0;display:flex;gap:12px}
+.lp-b li:before{content:"✓";color:#1e9e5a;font-weight:800}
+.lp-btn{height:80px;border-radius:16px;background:#ff4242;color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;margin:18px 0}
+/* Formular */
+.fm{padding:28px}
+.fm h4{font-family:Bricolage;font-weight:800;font-size:40px;margin-bottom:22px}
+.fi{border:2.5px solid #e4e4e4;border-radius:16px;padding:16px 20px;margin-bottom:14px;font-size:25px;min-height:84px}
+.fi label{display:block;font-size:18px;color:#888;margin-bottom:4px}
+.fi.on{border-color:#111}
+.caret{display:inline-block;width:3px;height:28px;background:#111;vertical-align:middle;margin-left:2px}
+.wa{position:absolute;left:24px;right:24px;top:30px;background:rgba(255,255,255,.98);border-radius:28px;padding:20px 22px;display:flex;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);opacity:0;z-index:7}
+.wa .ic{width:60px;height:60px;border-radius:15px;background:#25D366;flex:none;display:flex;align-items:center;justify-content:center}
+.wa .ic svg{width:38px;height:38px}
+.wa b{font-size:23px}.wa small{float:right;color:#888;font-size:18px}
+.wa p{font-size:21px;color:#333;margin-top:2px;line-height:1.3}
+/* Dashboard */
+.dash{position:absolute;left:70px;right:70px;top:800px;background:#fff;color:#111;border-radius:36px;padding:36px;box-shadow:0 60px 120px rgba(0,0,0,.6);opacity:0;z-index:6}
+.dash .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.dash .hd b{font-family:Bricolage;font-size:36px}
+.dash .hd span{font-size:19px;background:#f2f2f2;padding:6px 12px;border-radius:8px;color:#666}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+.kpi{background:#f7f5f2;border-radius:20px;padding:20px 22px}
+.kpi small{font-size:19px;color:#777;display:block}
+.kpi b{font-family:Bricolage;font-size:52px;display:block;margin-top:4px}
+.kpi i{font-style:normal;font-weight:700;font-size:21px}
+.kpi .up{color:#1e9e5a}.kpi .dn{color:#1e9e5a}
+.chart{height:420px;position:relative}
+.chart svg{width:100%;height:100%;overflow:visible}
+.dash .note{font-size:18px;color:#999;margin-top:12px}
+/* Herzen */
+.heart{position:absolute;font-size:64px;color:#ff4242;opacity:0;z-index:8;text-shadow:0 8px 20px rgba(0,0,0,.4)}
+/* Cover */
+#cov{position:absolute;inset:0;z-index:30}
+#cov .bg{position:absolute;inset:-60px;background:url(img/bad.jpg) center/cover;filter:blur(18px) saturate(1.05)}
+#cov .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,18,.94) 0%,rgba(30,10,18,.62) 40%,rgba(30,10,18,.62) 62%,rgba(30,10,18,.96) 100%)}
+#cov .hl{position:absolute;left:70px;right:70px;top:230px}
+#cov .k{display:inline-block;background:#ff4242;color:#fff;font-weight:700;font-size:28px;letter-spacing:.12em;padding:10px 18px;border-radius:10px;margin-bottom:26px}
+#cov h1{font-family:Bricolage;font-weight:800;font-size:124px;line-height:.93;letter-spacing:-.035em}
+#cov h1 em{font-style:normal;color:#ff4242}
+#cov .cph{position:absolute;left:250px;top:720px;width:470px;height:840px;border-radius:64px;background:#0d0d0f;padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.65),inset 0 0 0 3px #3a3a40;transform:rotate(5deg)}
+#cov .cph .in{width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff;color:#111}
+#cov .cph .hd{height:96px;display:flex;align-items:flex-end;gap:12px;padding:0 22px 12px}
+#cov .cph .hd i{width:44px;height:44px;border-radius:50%;background:#1e0a12;display:block}
+#cov .cph .hd b{font-size:21px;display:block}#cov .cph .hd small{font-size:16px;color:#888}
+#cov .cph .im{height:470px;background:url(img/bad.jpg) center/cover}
+#cov .cph .lk{padding:14px 20px;font-size:26px;font-weight:700}
+#cov .cph .bo{margin:4px 18px;height:62px;border-radius:12px;background:#0a66ff;color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+#cov .lb{position:absolute;left:60px;top:860px;background:#fff;color:#111;border-radius:26px;padding:20px 26px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-6deg);display:flex;align-items:center;gap:16px}
+#cov .lb b{font-family:Bricolage;font-size:64px;color:#ff4242;line-height:1}
+#cov .lb span{font-size:22px;font-weight:700;color:#555}
+#cov .ib{position:absolute;right:60px;top:1320px;background:#fff;color:#111;border-radius:26px;padding:20px 26px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(4deg);display:flex;align-items:center;gap:16px}
+#cov .ib .z{width:74px;height:74px;border-radius:18px;background:#ffecec;display:flex;align-items:center;justify-content:center;font-family:Bricolage;font-weight:800;font-size:46px;color:#ff4242}
+#cov .ib b{font-size:26px;display:block}#cov .ib span{font-size:21px;color:#777}
+/* CTA */
+.cta{position:absolute;inset:0;background:#1e0a12;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;z-index:35}
+.cta .lg{height:110px;margin-bottom:60px}
+.cta .pf{width:360px;height:360px;border-radius:50%;overflow:hidden;border:8px solid #ff4242;margin-bottom:50px}
+.cta .pf img{width:100%;height:100%;object-fit:cover}
+.cta h2{font-family:Bricolage;font-weight:800;font-size:80px;line-height:1.03;letter-spacing:-.025em}
+.cta h2 em{font-style:normal;color:#D4B896}
+.cta p{font-size:36px;color:#e9dccb;margin-top:26px;line-height:1.35}
+.cta .btn{margin-top:50px;background:#ff4242;color:#fff;font-family:Bricolage;font-weight:800;font-size:44px;padding:30px 56px;border-radius:999px}
+.cta .who{margin-top:30px;font-size:28px;color:#D4B896;font-weight:700;letter-spacing:.04em}
+.foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:Bricolage;font-weight:700;font-size:30px;letter-spacing:.06em;z-index:45}
+.foot b{color:#ff4242}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,66,66,.35);border:4px solid #ff4242;opacity:0;z-index:50}
+</style></head><body>
+<div id="st">
+<div class="glow" style="left:-300px;top:200px;background:#7a2236"></div><div class="glow" style="right:-350px;top:1100px;background:#ff4242;opacity:.18"></div>
+<div id="bgp" style="position:absolute;inset:-80px;background:url(img/bad.jpg) center/cover;filter:blur(26px);opacity:0"></div><div id="bgo" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,18,.95) 0%,rgba(30,10,18,.7) 45%,rgba(30,10,18,.85) 100%);opacity:0"></div>
+<img class="logo" id="logo" src="logo-pixel56.webp">
+
+<div class="cap" id="c1"><div class="chip"><i></i>Das kennst du</div><h3>Beitrag hervorgehoben.<br><em>Telefon bleibt still.</em></h3><p>Die Likes kommen. Die Anfragen nicht.</p></div>
+<div class="cap" id="c2"><div class="chip"><i></i>Das Problem</div><h3>Der Button sucht Leute,<br>die liken. <span class="s">Nicht Kunden.</span></h3><p>Und wer klickt, landet auf der Startseite und sucht.</p></div>
+<div class="cap" id="c3"><div class="num">1</div><h3>Ziel: Anfragen.<br>Nicht Likes.</h3><p>Die Kampagne läuft auf „Leads", nicht auf Interaktion.</p></div>
+<div class="cap" id="c4"><div class="num">2</div><h3>Eine Seite.<br>Ein Angebot.</h3><p>Statt Startseite: genau das, was in der Anzeige versprochen wurde.</p></div>
+<div class="cap" id="c5"><div class="num">3</div><h3>Anfrage mit einem Tipp.</h3><p>Drei Felder. Landet sofort per WhatsApp bei dir.</p></div>
+<div class="cap" id="c6"><div class="num">4</div><h3>Wir messen, was eine<br>Anfrage kostet.</h3><p>Und stellen nach, bis die Zahl passt.</p></div>
+
+<!-- Ziel-Karte -->
+<div class="card" id="card"><h5>Werbeanzeigenmanager · Neue Kampagne</h5><h4>Was ist dein Ziel?</h4>
+  <div class="obj" id="ob1"><span class="r"></span><div>Bekanntheit<small>Möglichst viele sehen es</small></div></div>
+  <div class="obj" id="ob2"><span class="r"></span><div>Interaktion<small>Likes, Kommentare</small></div></div>
+  <div class="obj" id="ob3"><span class="r"></span><div>Leads<small>Anfragen von Interessenten</small></div></div>
+  <div class="obj" id="ob4"><span class="r"></span><div>Umsatz<small>Käufe im Shop</small></div></div>
+</div>
+
+<!-- Dashboard -->
+<div class="dash" id="dash"><div class="hd"><b>Deine Kampagne</b><span>Beispielwerte</span></div>
+  <div class="kpis"><div class="kpi"><small>Anfragen</small><b id="k1">0</b><i class="up" id="k1t">↑</i></div><div class="kpi"><small>Kosten pro Anfrage</small><b id="k2">0 €</b><i class="dn" id="k2t">↓</i></div></div>
+  <div class="chart"><svg viewBox="0 0 800 330" preserveAspectRatio="none">
+    <g stroke="#eee" stroke-width="2"><line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="240" x2="800" y2="240"/><line x1="0" y1="330" x2="800" y2="330"/></g>
+    <path id="area" d="" fill="rgba(255,66,66,.12)"/><path id="line" d="" fill="none" stroke="#ff4242" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="dot" r="14" fill="#ff4242" stroke="#fff" stroke-width="5"/>
+  </svg></div>
+  <div class="note">Kosten pro Anfrage über 4 Wochen · Beispiel</div>
+</div>
+
+<div class="phone" id="phone"><div class="scr">
+  <div class="sb"><span>18:12</span><span>●●● 5G</span></div>
+  <div class="view" id="vPost"><div class="inner">
+    <div class="ph"><span class="av">MB</span><div><b>malerbetrieb.muster</b><small>Beispiel</small></div></div>
+    <div class="pimg"></div>
+    <div class="pact">♥ 💬 ➤</div><div class="likes" id="likes">0 „Gefällt mir"-Angaben</div>
+    <div class="boost" id="boost">Beitrag hervorheben</div>
+    <div class="insights"><div><b id="i1">0</b><span>Likes</span></div><div><b id="i2">0</b><span>Profilbesuche</span></div><div class="zero"><b>0</b><span>Anfragen</span></div></div>
+  </div></div>
+  <div class="view" id="vOld"><div class="inner" id="oldIn"><div class="old">
+    <div class="nav"><span>Home</span><span>Über uns</span><span>Leistungen</span><span>Referenzen</span><span>Aktuelles</span><span>Kontakt</span><span>Impressum</span></div>
+    <h4>Herzlich willkommen auf unserer Homepage!</h4>
+    <p>Seit über 30 Jahren sind wir Ihr kompetenter Partner rund um Malerarbeiten, Tapezieren, Fassaden, Bodenbeläge und vieles mehr.</p>
+    <div class="gimg"></div>
+    <p>Wir freuen uns auf Ihren Besuch. Unsere Öffnungszeiten finden Sie unter Kontakt.</p>
+    <div class="row"><i></i><i></i><i></i></div>
+    <p>Aktuelles: Betriebsausflug 2019</p>
+  </div></div><div class="lost" id="lost">WEG.</div></div>
+  <div class="view" id="vLp"><div class="inner" id="lpIn">
+    <div class="lp-hero"><span class="bsp">Beispiel</span><div class="tx"><small>Badsanierung</small><h4>Dein neues Bad in 10 Arbeitstagen. Festpreis vorab.</h4></div></div>
+    <div class="lp-b"><ul><li>Ein Ansprechpartner von A bis Z</li><li>Alle Gewerke aus einer Hand</li><li>Besichtigung kostenlos</li></ul><div class="lp-btn" id="lpbtn">Kostenlos anfragen →</div><div style="font-family:Bricolage;font-weight:800;font-size:32px;margin:26px 0 14px">So läuft es ab</div><div style="display:grid;gap:12px"><div style="background:#f6f3ef;border-radius:14px;padding:16px 18px;font-size:22px"><b>1.</b> Anfrage in 30 Sekunden</div><div style="background:#f6f3ef;border-radius:14px;padding:16px 18px;font-size:22px"><b>2.</b> Besichtigung vor Ort, kostenlos</div><div style="background:#f6f3ef;border-radius:14px;padding:16px 18px;font-size:22px"><b>3.</b> Festpreis-Angebot in 48 Stunden</div></div><div style="display:flex;gap:10px;margin-top:18px"><i style="flex:1;height:170px;border-radius:14px;background:url(img/bad.jpg) 20% 40%/220%"></i><i style="flex:1;height:170px;border-radius:14px;background:url(img/bad.jpg) 80% 60%/220%"></i></div></div>
+  </div></div>
+  <div class="view" id="vForm"><div class="fm"><h4>Kurz zu deinem Bad</h4>
+    <div class="fi" id="fi1"><label>Wie groß ist das Bad?</label><span id="t1"></span></div>
+    <div class="fi" id="fi2"><label>Postleitzahl</label><span id="t2"></span></div>
+    <div class="fi" id="fi3"><label>Telefon</label><span id="t3"></span></div>
+    <div class="lp-btn" id="fsend">Anfrage senden</div><div style="text-align:center;color:#777;font-size:20px;margin-top:6px">Antwort innerhalb von 24 Stunden</div><div style="margin-top:26px;height:330px;border-radius:20px;background:url(img/bad.jpg) center 45%/cover;position:relative"><span class="bsp">Beispiel</span></div></div>
+    <div class="wa" id="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span><div style="flex:1"><b>Neue Anfrage: Badsanierung</b><small>jetzt</small><p>ca. 8 m² · PLZ 56170 · 0170 000 00 00</p></div></div>
+  </div>
+</div></div>
+
+<div id="hearts"></div>
+<div class="tap" id="tap"></div>
+
+<div id="cov"><div class="bg"></div><div class="ov"></div>
+  <div class="hl"><div class="k" id="ck">ANZEIGEN</div><h1><span id="w1">Viele Likes.</span><br><em id="w2">Null Anfragen.</em></h1></div>
+  <div class="cph" id="cph"><div class="in"><div class="hd"><i></i><div><b>dein.betrieb</b><small>Gesponsert</small></div></div><div class="im"></div><div class="lk">♥ 248 „Gefällt mir"</div><div class="bo">Beitrag hervorheben</div></div></div>
+  <div class="lb" id="clb"><b>♥ 248</b><span>Likes</span></div>
+  <div class="ib" id="cib"><span class="z">0</span><div><b>Neue Anfragen</b><span>Posteingang</span></div></div>
+</div>
+
+<div class="cta" id="cta"><img class="lg" src="logo-pixel56.webp"><div class="pf"><img src="team-atilla.webp"></div><h2>Anfragen<br><em>statt Likes?</em></h2><p>Wir zeigen dir, wie deine<br>Anzeige Kunden bringt.</p><div class="btn">Kostenloses Erstgespräch · 15 Min</div><div class="who">Atilla · Pixel56</div></div>
+<div class="foot">PIXEL56.DE <b>→</b></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=32;
+// Herzen
+const H=[];for(let i=0;i<14;i++){const e=document.createElement('div');e.className='heart';e.textContent='♥';$('hearts').appendChild(e);H.push({e,x:200+((i*137)%700),t0:4.3+i*.17,dx:((i*53)%80)-40,s:.7+((i*29)%60)/100})}
+// Chart
+const pts=[[0,40],[100,60],[200,95],[300,120],[400,170],[500,190],[600,230],[700,250],[800,268]];
+function chart(k){const n=1+Math.floor(k*(pts.length-1));const fr=k*(pts.length-1)-Math.floor(k*(pts.length-1));
+  const P=pts.slice(0,n);if(n<pts.length){const a=pts[n-1],b=pts[n];P.push([a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr])}
+  const d='M'+P.map(q=>q.join(',')).join(' L');$('line').setAttribute('d',d);
+  $('area').setAttribute('d',d+` L${P[P.length-1][0]},330 L0,330 Z`);const L=P[P.length-1];$('dot').setAttribute('cx',L[0]);$('dot').setAttribute('cy',L[1])}
+window.ready=async()=>{await document.fonts.ready;return 'ok'};
+function capAt(id,t,a,b){const k=eo(p(t,a,a+.4))*(1-eo(p(t,b-.3,b)));const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-eo(p(t,a,a+.4)))*30}px)`}
+function tapEl(el,t,t0){const k=p(t,t0,t0+.45);const e=$('tap');if(k<=0||k>=1)return;const r=el.getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/2)+'px';e.style.opacity=1-k;e.style.transform=`scale(${.6+k*.9})`}
+function typ(id,txt,t,a,b){const k=p(t,a,b);const n=Math.round(k*txt.length);$(id).innerHTML=txt.slice(0,n)+(k>0&&k<1?'<span class="caret"></span>':'')}
+window.render=t=>{
+  $('tap').style.opacity=0;
+  // Cover
+  const cv=1-eo(p(t,2.9,3.3));$('cov').style.opacity=cv;$('cov').style.display=cv<=0?'none':'block';
+  $('cov').querySelector('.bg').style.transform=`scale(${1.08+t*.02})`;
+  [['ck',0,.35],['w1',.1,.5],['w2',.35,.75]].forEach(([id,a,b])=>{const k=eo(p(t,a,b));const e=$(id);e.style.display='inline-block';e.style.opacity=k;e.style.transform=`translateY(${(1-k)*50}px)`});
+  const ph=eo(p(t,.3,1.0));$('cph').style.opacity=ph;$('cph').style.transform=`translateY(${(1-ph)*500}px) rotate(5deg)`;
+  const lb=eo(p(t,.9,1.25));$('clb').style.opacity=lb;$('clb').style.transform=`rotate(-6deg) scale(${.5+.5*lb})`;
+  const ib=eo(p(t,1.3,1.7));$('cib').style.opacity=ib;$('cib').style.transform=`translateY(${(1-ib)*100}px) rotate(4deg)`;
+  // Phone
+  const vis=(t>=3.2&&t<18.6)||(t>=14.4&&t<22.6);
+  const pin=eo(p(t,3.1,3.9))*(1-eio(p(t,10.6,11.1)));const pin2=eo(p(t,14.4,15.1))*(1-eio(p(t,22.2,22.7)));
+  const po=Math.max(pin,pin2);$('phone').style.opacity=po;
+  const py=t<12?(1-eo(p(t,3.1,3.9)))*600+eio(p(t,10.6,11.1))*700:(1-eo(p(t,14.4,15.1)))*700+eio(p(t,22.2,22.7))*700;
+  $('phone').style.transform=`translateY(${py}px)`;
+  // Post (3.2–7.2)
+  $('vPost').style.opacity=t<7.2?1:0;
+  if(t>=4.0&&t<4.45)tapEl($('boost'),t,4.0);
+  const lk=Math.round(eo(p(t,4.3,6.8))*248);$('likes').textContent=lk+' „Gefällt mir"-Angaben';$('i1').textContent=lk;$('i2').textContent=Math.round(lk*.06);
+  H.forEach(h=>{const k=p(t,h.t0,h.t0+1.6);h.e.style.opacity=k>0&&k<1?(1-k)*.95:0;h.e.style.left=(h.x+h.dx*k)+'px';h.e.style.top=(1500-k*900)+'px';h.e.style.transform=`scale(${h.s*(.6+k*.6)})`});
+  capAt('c1',t,3.3,7.2);
+  // Alte Startseite (7.2–10.8)
+  $('vOld').style.opacity=t>=7.2&&t<10.8?1:0;
+  $('oldIn').style.transform=`translateY(${-(eio(p(t,7.6,8.6))*380-eio(p(t,8.7,9.4))*240)}px)`;
+  const ls=eo(p(t,9.6,9.9));$('lost').style.opacity=ls;$('lost').style.transform=`translate(-50%,-50%) rotate(-10deg) scale(${1.6-.6*ls})`;
+  capAt('c2',t,7.2,10.9);
+  // Ziel-Karte (11.0–14.4)
+  const cd=eo(p(t,11.0,11.6))*(1-eo(p(t,14.0,14.4)));$('card').style.opacity=cd;$('card').style.transform=`translateY(${(1-eo(p(t,11.0,11.6)))*120}px) rotate(${-2+2*eo(p(t,11,11.6))}deg)`;
+  const sw=t>=12.7;$('ob2').classList.toggle('on',t>=11.2&&!sw);$('ob3').classList.toggle('on',sw);
+  ['ob1','ob2','ob4'].forEach(id=>$(id).classList.toggle('off',sw));
+  if(t>=12.35&&t<12.8)tapEl($('ob3'),t,12.35);
+  capAt('c3',t,11.0,14.4);
+  // Landingpage (14.4–18.4)
+  $('vLp').style.opacity=t>=14.4&&t<18.4?1:0;
+  $('lpIn').style.transform=`translateY(${-eio(p(t,15.6,17.0))*240}px)`;
+  if(t>=17.8&&t<18.25)tapEl($('lpbtn'),t,17.8);
+  capAt('c4',t,14.5,18.4);
+  // Formular (18.4–22.4)
+  $('vForm').style.opacity=t>=18.4&&t<22.6?1:0;
+  typ('t1','ca. 8 m²',t,18.7,19.2);typ('t2','56170',t,19.3,19.7);typ('t3','0170 000 00 00',t,19.8,20.4);
+  $('fi1').classList.toggle('on',t>=18.6&&t<19.25);$('fi2').classList.toggle('on',t>=19.25&&t<19.75);$('fi3').classList.toggle('on',t>=19.75&&t<20.5);
+  if(t>=20.6&&t<21.05)tapEl($('fsend'),t,20.6);
+  const w=eo(p(t,21.0,21.45));$('wa').style.opacity=w;$('wa').style.transform=`translateY(${(1-w)*-80}px)`;
+  capAt('c5',t,18.5,22.5);
+  // Dashboard (22.6–26.8)
+  const ds=eo(p(t,22.6,23.2))*(1-eo(p(t,26.4,26.8)));$('dash').style.opacity=ds;$('dash').style.transform=`translateY(${(1-eo(p(t,22.6,23.2)))*120}px)`;
+  const ck=eio(p(t,23.2,25.6));chart(ck);
+  $('k1').textContent=Math.round(ck*23);$('k2').textContent=Math.round(48-ck*29)+' €';
+  capAt('c6',t,22.7,26.8);
+  // CTA
+  const c=eo(p(t,26.9,27.6));$('cta').style.opacity=c;
+  document.querySelector('.cta .pf').style.transform=`scale(${.85+.15*eo(p(t,27.1,27.9))})`;
+  document.querySelector('.cta .btn').style.transform=`scale(${1+.03*Math.sin(Math.max(0,t-28)*4)})`;
+  $('logo').style.opacity=1-c;
+  const bp=eo(p(t,10.8,11.6))*(1-eo(p(t,26.6,27.2)));$('bgp').style.opacity=bp*.55;$('bgo').style.opacity=bp;
+};
+</script></body></html>
