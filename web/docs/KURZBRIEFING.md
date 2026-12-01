@@ -421,6 +421,21 @@ Mobil 12.000 (Agentur-Begriffe werden am Rechner gesucht). Befund je Baustelle:
 - Google for Jobs: die Vertriebsprofi-Stelle erscheint als „Stellenangebot“
   (56 Impressionen, 2 Klicks, Position 8,8). Produkt-Snippets 2 Impressionen.
   Österreich 1.606 und Schweiz 1.121 Impressionen, je 1 Klick.
+**Vierter Export (30.11., Daten bis 28.11., eine Woche nach dem dritten):**
+120 Klicks, 53.500 Impressionen; Woche 16.11. nachträglich 11 Klicks, Woche
+23.11. (sechs Tage) 10 Klicks. Alle Blog-Zielbegriffe leicht besser:
+„wann sehe ich erste ergebnisse durch seo“ 5,9 (vorher 6,5), „mehr anfragen
+bekommen handwerksbetrieb“ 5,7 (6,0), `seo-dauer` Position 25,5 (27,0),
+`ki-agenten` 18,2 (19,2), `5-tipps` 22,8 (23,5). Google zeigt für den
+KI-Artikel bereits Sprungmarken (`#abschnitt-…`, Position 4,6), der neue
+Kanal-Artikel hat nach einer Woche 18 Impressionen auf 7,9. Tagesplaner 41
+Klicks, Zielbegriff 5 Klicks auf 8,1 (Titeländerung vom 23.11. noch nicht
+sichtbar). Koblenz unverändert (50,2), `/locations/koblenz` weiter ohne
+Impressionen. Mainz: Google-Ads-Seite 155 → 267 Impressionen, die
+Ads-Begriffe dabei von 11,5/13 auf 15/15,6 gerutscht (Umschwenken läuft,
+beobachten). Fazit: Richtung stimmt, eine Woche ist zu kurz für Schlüsse;
+Exporte alle zwei Wochen reichen, nächster um den 14.12.
+
 **Vorher/nachher Livegang (23.10.), aus demselben Export:** acht Wochen vor
 dem Livegang 6,5 Klicks und 3.400 Impressionen pro Woche, vier Wochen danach
 12 Klicks (7 ohne die Testwoche 2.11.) und 5.100 Impressionen pro Woche.
