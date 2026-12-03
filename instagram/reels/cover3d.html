@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bricolage;font-weight:800;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:Bricolage;font-weight:700;src:url(fs/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(fs/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(fs/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#d9c3a3}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:DM,sans-serif;color:#1e0a12}
+canvas#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.logo{position:absolute;right:72px;top:1606px;height:56px;z-index:5}
+.tag{position:absolute;right:72px;top:272px;font-size:22px;font-weight:700;letter-spacing:.18em;border:1.5px solid rgba(30,10,18,.4);padding:8px 16px;border-radius:999px;z-index:5}
+#hl{position:absolute;left:72px;right:60px;top:1228px;z-index:5}
+#hl h1{font-family:Bricolage;font-weight:800;font-size:124px;line-height:.93;letter-spacing:-.045em}
+#hl h1 em{font-style:normal;color:#e52f2f}
+#hl p{font-size:34px;font-weight:500;margin-top:26px;color:#4a2f33}
+.foot{position:absolute;left:72px;top:1612px;font-family:Bricolage;font-weight:700;font-size:26px;letter-spacing:.1em;background:#1e0a12;color:#fff;padding:11px 24px;border-radius:999px;z-index:5}
+.foot b{color:#ff4242}
+.noise{position:absolute;inset:0;background:url(noise.png);opacity:.4;mix-blend-mode:overlay;z-index:8;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,transparent 58%,rgba(70,35,20,.28));z-index:4;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="st"><canvas id="gl"></canvas><div class="vig"></div>
+<img class="logo" src="logo-pixel56-dunkel.webp">
+<div id="hl"><h1>Google sagt:<br>geöffnet.<br>Deine Tür ist <em>zu.</em></h1></div>
+<div class="foot">PIXEL56.DE <b>→</b></div>
+<div class="noise"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(2);renderer.setSize(W,H,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d4b896');
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.38;
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,200);cam.position.set(1.5,2.5,16);cam.lookAt(.15,1.15,0);
+// Licht
+const sun=new THREE.DirectionalLight('#fff1dc',3.0);sun.position.set(-6,9,8);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);sun.shadow.radius=9;sun.shadow.blurSamples=25;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-4,near:1,far:40});scene.add(sun);
+scene.add(new THREE.HemisphereLight('#fff6ea','#b8926a',.55));
+const rim=new THREE.DirectionalLight('#ffd9c2',.9);rim.position.set(7,4,3);scene.add(rim);
+const M=(c,r=.6,m=0,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...o});
+const sandM=M('#d9bb95',.95);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(60,30),sandM);wall.position.set(0,8,-.75);wall.receiveShadow=true;scene.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),M('#d2b28a',.9));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const add=(g,mat,x,y,z,parent=scene)=>{const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+// Tür
+const door=new THREE.Group();door.position.set(.35,0,0);door.rotation.y=-.3;scene.add(door);
+const bx='#641a2c',bxd='#48101e';
+add(new RoundedBoxGeometry(2.9,4.75,.5,4,.05),M(bxd,.55),0,2.375,-.3,door);           // Rahmen
+add(new RoundedBoxGeometry(2.36,4.36,.2,4,.04),M(bx,.42,0,{clearcoat:.5,clearcoatRoughness:.35}),0,2.2,.02,door); // Blatt
+[[3.25,1.55],[1.2,1.75]].forEach(([y,h])=>{add(new RoundedBoxGeometry(1.72,h,.07,4,.03),M('#541424',.5,0,{clearcoat:.4,clearcoatRoughness:.4}),0,y,.13,door);
+  add(new RoundedBoxGeometry(1.44,h-.28,.05,4,.02),M('#6c1d31',.45,0,{clearcoat:.4,clearcoatRoughness:.4}),0,y,.17,door)});
+const brass=M('#d9b98c',.22,1);
+add(new THREE.CylinderGeometry(.085,.085,.06,40),brass,.92,2.2,.16,door).rotation.x=Math.PI/2;
+add(new THREE.CylinderGeometry(.035,.035,.22,24),brass,.92,2.2,.27,door).rotation.x=Math.PI/2;
+const lev=add(new RoundedBoxGeometry(.46,.07,.07,4,.03),brass,.72,2.2,.37,door);
+add(new RoundedBoxGeometry(3.3,.14,1.1,4,.04),M('#cdb592',.85),0,.07,.35,door);            // Stufe
+// Texturen
+await document.fonts.load('800 100px Bricolage');await document.fonts.load('700 100px DM');await document.fonts.load('500 100px DM');
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t}
+// Schild
+const sign=new THREE.Group();sign.scale.setScalar(.9);sign.position.set(-.4,2.98,.34);sign.rotation.z=-.085;sign.rotation.x=.03;door.add(sign);
+add(new THREE.SphereGeometry(.05,24,24),brass,0,0,0,sign);
+const strM=M('#2a1a16',.9);
+[-1,1].forEach(s=>{const len=Math.hypot(.72,.5);const c=add(new THREE.CylinderGeometry(.011,.011,len,8),strM,s*.36,-.25,.02,sign);c.rotation.z=s*Math.atan2(.72,.5)});
+add(new RoundedBoxGeometry(1.86,1.02,.07,4,.035),M('#f8eedd',.6),0,-.98,.03,sign);
+const st=tex(1860,1020,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#7a2236';x.lineWidth=10;x.beginPath();x.roundRect(60,60,w-120,h-120,30);x.stroke();
+  x.fillStyle='#e52f2f';x.textAlign='center';x.font='800 232px Bricolage';x.fillText('GESCHLOSSEN',w/2,560,w-220);
+  x.fillStyle='#7a2236';x.font='700 76px DM';x.letterSpacing='16px';x.fillText('HEUTE RUHETAG',w/2+8,730)});
+const sp=new THREE.Mesh(new THREE.PlaneGeometry(1.86,1.02),new THREE.MeshBasicMaterial({map:st,transparent:true,toneMapped:false}));sp.position.set(0,-.98,.068);sign.add(sp);
+// „Geöffnet"-Pille (schwebt)
+const pill=new THREE.Group();pill.position.set(-.05,3.62,1.9);pill.scale.setScalar(.8);pill.rotation.set(-.04,.24,.06);scene.add(pill);
+add(new RoundedBoxGeometry(3.5,.98,.3,10,.15),M('#ffffff',.3,0,{clearcoat:1,clearcoatRoughness:.15}),0,0,0,pill);
+const pt=tex(1750,490,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#1d8a4e';x.beginPath();x.arc(170,245,62,0,7);x.fill();x.globalAlpha=.22;x.beginPath();x.arc(170,245,104,0,7);x.fill();x.globalAlpha=1;
+  x.textBaseline='middle';x.font='800 190px Bricolage';x.fillText('Geöffnet',310,256);const m=x.measureText('Geöffnet').width;
+  x.fillStyle='#5d5054';x.font='500 100px DM';x.fillText('· bis 18:00',310+m+44,262)});
+const pp=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.98),new THREE.MeshBasicMaterial({map:pt,transparent:true,toneMapped:false}));pp.position.z=.153;pill.add(pp);
+// Kartennadel
+const pin=new THREE.Group();pin.scale.setScalar(.8);pin.position.set(1.72,0,2.0);pin.rotation.z=-.1;pin.rotation.x=.05;scene.add(pin);
+const red=M('#ff3d3d',.18,0,{clearcoat:1,clearcoatRoughness:.08});
+add(new THREE.SphereGeometry(.62,64,64),red,0,1.72,0,pin);
+const cone=add(new THREE.ConeGeometry(.585,1.42,64,1,true),red,0,.76,0,pin);cone.rotation.x=Math.PI;
+add(new THREE.SphereGeometry(.25,48,48),M('#fff7ee',.35),0,1.76,.47,pin);
+renderer.render(scene,cam);
+window.ok=true;
+</script></body></html>
