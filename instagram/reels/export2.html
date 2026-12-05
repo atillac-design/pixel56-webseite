@@ -70,12 +70,12 @@ const foot=(dark)=>`<div class="f"><span>PIXEL56.DE →</span><img src="${dark?'
 const over=(src,k,h,pos='center',size='cover',face=false)=>`<div class="t anth"><div class="bg m" style="background-image:url(${R}${src});background-position:${pos};background-size:${size}"></div><div class="veil ${face?'f':''}"></div>${face?'<div style="margin-top:auto"></div>':''}<div class="k">${k}</div><h3 class="u">${h}</h3>${face?'<div style="height:12px"></div>':''}${foot(true)}</div>`;
 const card=(cls,k,h,src,pos='center',size='cover')=>`<div class="t ${cls}"><div class="k">${k}</div><h3 class="u">${h}</h3><div class="card" style="background-image:url(${R}${src});background-position:${pos};background-size:${size}"></div>${foot(cls!=='paper')}</div>`;
 const CT={
- beratung:over('team-atilla-quadrat.webp','LEISTUNG','Beratung.<br><i>Ehrlich und direkt.</i>','50% 12%','cover',true),
- branding:card('anth','LEISTUNG','Branding &amp; <i>Design.</i>','projekt-burgerfabriq.webp'),
- shop:card('paper','LEISTUNG','Online-<i>Shop.</i>','projekt-cavar.webp','30% 50%'),
- seo:over('foto-abend-laptop.webp','LEISTUNG','SEO.<br><i>Gefunden werden.</i>','60% 50%'),
- social:card('anth','LEISTUNG','Social <i>Media.</i>','projekt-burgerfabriq-plakat.webp','50% 38%'),
- website:over('projekt-schluesselfertig-1.webp','LEISTUNG','Websites, die <i>Anfragen bringen.</i>','50% 80%','150%')
+ website:over('projekt-schluesselfertig-1.webp','LEISTUNG','Websites, die <i>Anfragen bringen.</i>','50% 80%','150%'),
+ anzeigen:card('paper','LEISTUNG','Anzeigen: <i>Meta &amp; Google.</i>','projekt-stark-ins-neue-4.webp','35% 50%'),
+ content:card('anth','LEISTUNG','Content &amp; <i>Social Media.</i>','reel-handwerker-tipps.webp','50% 74%'),
+ mitarbeiter:card('anth','LEISTUNG','Mitarbeiter <i>gewinnen.</i>','content-creative-recruiting.webp','50% 30%'),
+ ki:over('ki-projekt-teykto-laptop.webp','LEISTUNG','KI &amp; <i>Automatisierung.</i>','50% 60%'),
+ branding:card('anth','LEISTUNG','Branding &amp; <i>Design.</i>','projekt-burgerfabriq.webp')
 };
 const HL={freebies:['freebie-ki-suche.webp','50% 50%','210%'],blog:['foto-abend-laptop.webp','62% 50%','cover'],portfolio:['projekt-burgerfabriq-plakat.webp','50% 60%','cover'],webdesign:['projekt-schluesselfertig-1.webp','50% 60%','170%'],'wir-helfen':['team-atilla-quadrat.webp','50% 30%','cover']};
 const x=document.getElementById('x');
