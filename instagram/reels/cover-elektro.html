@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:400;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+:root{--paper:#f3f0e9;--paper2:#e9e3d7;--ink:#151319;--anth:#0d0d14;--anth2:#1a1822;--red:#ff3951;--dim:#6b6670}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;background:#000;font-family:Fig,sans-serif;color:#f5f4f2}
+#p{width:1080px;background:#0b0b10}
+.ban{background:var(--red);color:#fff;font-weight:900;font-size:34px;letter-spacing:.02em;padding:26px 44px}
+.ban small{display:block;font-weight:500;font-size:25px;opacity:.95;margin-top:4px;letter-spacing:0}
+.top{display:flex;justify-content:center;align-items:center;height:118px;font-size:44px;font-weight:800}
+.hd{display:flex;gap:44px;padding:6px 44px 0;align-items:center}
+.av{width:236px;height:236px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background-size:cover;background-position:center}
+.av img{width:164px}
+.nm{font-size:35px;font-weight:700}
+.stats{display:flex;gap:66px;margin-top:20px}.stats b{display:block;font-size:40px;font-weight:800}.stats span{font-size:29px}
+.bio{padding:28px 44px 0;font-size:33px;line-height:1.38}.bio .c{color:#8d899a}.bio .l{font-weight:700;margin-top:4px}
+.bt{display:flex;gap:14px;padding:30px 44px 0}.bt div{flex:1;background:#1c1b22;border-radius:18px;height:80px;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:700}
+.hl{display:flex;gap:30px;padding:42px 34px 0}
+.hl div{width:178px;text-align:center;font-size:26px}
+.hl i{display:block;width:166px;height:166px;border-radius:50%;margin:0 auto 14px;background-size:cover;background-position:center}
+.tabs{display:flex;margin-top:40px;border-bottom:2px solid #24232b}.tabs div{flex:1;height:90px;display:flex;align-items:center;justify-content:center}.tabs div:first-child{border-bottom:4px solid #f5f4f2}
+.tabs svg{width:48px;height:48px;fill:none;stroke:#f5f4f2;stroke-width:2.4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.t{height:476px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:28px 26px}
+.t .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.t>*:not(.bg):not(.sh):not(.glow){position:relative}
+.k{font-size:14.5px;font-weight:800;letter-spacing:.17em;display:flex;align-items:center;gap:8px;color:var(--red)}
+.k:before{content:"";width:22px;height:3px;background:currentColor}
+h3{font-size:42px;font-weight:900;line-height:.99;letter-spacing:-.035em;margin-top:14px}
+h3 i{font-family:Ser;font-style:italic;font-weight:500;letter-spacing:-.01em}
+h3 em{font-style:normal;color:var(--red)}
+.f{margin-top:auto;font-size:14px;font-weight:800;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
+.f img{height:19px}
+.paper{background:linear-gradient(160deg,#f7f4ee,var(--paper2));color:var(--ink)}
+.anth{background:radial-gradient(120% 90% at 85% 100%,#2a1630 0%,rgba(42,22,48,0) 55%),radial-gradient(90% 70% at 0% 0%,#1b2036 0%,rgba(27,32,54,0) 60%),var(--anth);color:#f5f4f2}
+.redt{background:linear-gradient(150deg,#ff4a60,#d82f49);color:#fff}.redt .k{color:#fff}
+.lab{position:absolute!important;left:0;right:0;bottom:0;padding:14px 20px 16px;font-size:14.5px;font-weight:800;letter-spacing:.12em;display:flex;justify-content:space-between}
+.lab.p{background:var(--paper);color:var(--ink)}.lab.a{background:rgba(13,13,20,.92);color:#f5f4f2}
+.lab b{color:var(--red)}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,20,.9) 0%,rgba(13,13,20,.5) 42%,rgba(13,13,20,.05) 75%)}
+.sh.b{background:linear-gradient(0deg,rgba(13,13,20,.94) 0%,rgba(13,13,20,.55) 40%,rgba(13,13,20,0) 70%)}
+.card{position:absolute!important;left:26px;right:26px;bottom:62px;height:236px;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.paper .card{box-shadow:0 18px 34px rgba(21,19,25,.25)}
+.big{font-size:118px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--red);margin-top:auto}
+.stars{display:flex;gap:5px;margin-top:auto}.stars svg{width:40px;height:40px}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:19px;padding:11px 18px;border-radius:999px;margin-top:14px;width:max-content}
+.q{font-family:Ser;font-style:italic;font-weight:500;font-size:40px;line-height:1.08;margin-top:14px;letter-spacing:-.01em}
+
+.veil{position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 100%,rgba(216,47,73,.42) 0%,rgba(216,47,73,0) 55%),radial-gradient(100% 70% at 0% 0%,rgba(38,52,110,.55) 0%,rgba(38,52,110,0) 60%),linear-gradient(180deg,rgba(13,13,20,.9) 0%,rgba(13,13,20,.62) 45%,rgba(13,13,20,.5) 100%)}
+.veil.f{background:radial-gradient(120% 80% at 100% 100%,rgba(216,47,73,.38) 0%,rgba(216,47,73,0) 55%),radial-gradient(100% 70% at 0% 0%,rgba(38,52,110,.5) 0%,rgba(38,52,110,0) 60%),linear-gradient(0deg,rgba(13,13,20,.95) 0%,rgba(13,13,20,.72) 36%,rgba(13,13,20,.12) 70%)}
+.t .bg.m{filter:saturate(.8) contrast(1.05)}
+.t>.veil{position:absolute!important}
+h3.u{text-transform:uppercase;font-size:40px}
+h3.u i{text-transform:none;font-size:43px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d14}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(90% 55% at 100% 100%,#4a1830 0%,rgba(74,24,48,0) 60%),radial-gradient(90% 50% at 0% 0%,#1c2550 0%,rgba(28,37,80,0) 62%),#0d0d14;color:#f5f4f2}
+.kk{position:absolute;left:72px;top:290px;font-size:27px;font-weight:800;letter-spacing:.17em;color:var(--red);display:flex;align-items:center;gap:14px}
+.kk:before{content:"";width:46px;height:5px;background:var(--red)}
+h1{position:absolute;left:72px;right:60px;top:346px;font-size:128px;font-weight:900;line-height:.93;letter-spacing:-.04em;text-transform:uppercase}
+h1 i{font-family:Ser;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.015em;font-size:132px}
+.sub{position:absolute;left:72px;top:742px;font-size:38px;font-weight:500;color:#d9d6de;line-height:1.25}
+.sub b{color:#fff;font-weight:800}
+.stage{position:absolute;left:0;top:836px;width:1080px;height:900px;perspective:2200px}
+.site{position:absolute;left:60px;top:40px;width:900px;height:608px;border-radius:22px;background:url(img/real/vw-hero.png) top/cover;transform:rotateY(16deg) rotateX(7deg) rotateZ(-3deg);transform-origin:20% 50%;box-shadow:-40px 60px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.1)}
+.quiz{position:absolute;right:44px;top:262px;width:560px;height:481px;border-radius:26px;background:url(img/real/vw-quiz.png) center/cover;transform:rotateY(-10deg) rotateX(4deg) rotateZ(2deg);box-shadow:0 50px 90px rgba(0,0,0,.65),0 0 0 3px rgba(255,57,81,.9),0 0 60px rgba(255,57,81,.35)}
+.ft{position:absolute;left:72px;right:72px;top:1616px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:5}
+.ft img{height:38px}
+.bot{position:absolute;left:0;right:0;bottom:0;height:340px;background:linear-gradient(0deg,#0d0d14 62%,rgba(13,13,20,0));z-index:4}
+.pillk{position:absolute;right:72px;top:284px;font-size:20px;font-weight:800;letter-spacing:.14em;border:2px solid rgba(245,244,242,.4);padding:8px 16px;border-radius:999px;color:#d9d6de}
+</style></head><body><div id="c">
+<div class="kk">WEBSITE-KONZEPT · ELEKTRIKER</div><div class="pillk">BEISPIEL</div>
+<h1>3 Fragen<br>statt <i>Kontakt-<br>formular.</i></h1>
+<div class="sub">So kommt die Wallbox-Anfrage<br><b>in 2 Minuten</b> rein.</div>
+<div class="stage"><div class="site"></div><div class="quiz"></div></div>
+<div class="bot"></div>
+<div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div>
+</div></body></html>

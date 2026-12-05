@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d14}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig,sans-serif;color:#f5f4f2;background:radial-gradient(90% 55% at 100% 100%,#4a1830 0%,rgba(74,24,48,0) 60%),radial-gradient(90% 50% at 0% 0%,#1c2550 0%,rgba(28,37,80,0) 62%),#0d0d14}
+.noise{position:absolute;inset:0;background:url(noise.png);opacity:.35;mix-blend-mode:overlay;z-index:60;pointer-events:none}
+.kk{font-size:27px;font-weight:800;letter-spacing:.17em;color:#ff3951;display:flex;align-items:center;gap:14px}
+.kk:before{content:"";width:46px;height:5px;background:#ff3951}
+h1,h2{font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:.93}
+h1 i,h2 i{font-family:Ser;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.015em}
+/* Cover */
+#cov{position:absolute;inset:0;z-index:10}
+#cov .kk{position:absolute;left:72px;top:290px}
+#cov .pill{position:absolute;right:72px;top:284px;font-size:20px;font-weight:800;letter-spacing:.14em;border:2px solid rgba(245,244,242,.4);padding:8px 16px;border-radius:999px;color:#d9d6de}
+#cov h1{position:absolute;left:72px;right:60px;top:346px;font-size:128px}#cov h1 i{font-size:132px}
+#cov .sub{position:absolute;left:72px;top:742px;font-size:38px;font-weight:500;color:#d9d6de;line-height:1.25}
+#cov .sub b{color:#fff;font-weight:800}
+.stage{position:absolute;left:0;top:836px;width:1080px;height:900px;perspective:2200px}
+.site{position:absolute;left:60px;top:40px;width:900px;height:608px;border-radius:22px;background:url(img/real/vw-hero.png) top/cover;transform:rotateY(16deg) rotateX(7deg) rotateZ(-3deg);transform-origin:20% 50%;box-shadow:-40px 60px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.1)}
+.quiz{position:absolute;right:44px;top:262px;width:560px;height:481px;border-radius:26px;background:url(img/real/vw-quiz.png) center/cover;transform:rotateY(-10deg) rotateX(4deg) rotateZ(2deg);box-shadow:0 50px 90px rgba(0,0,0,.65),0 0 0 3px rgba(255,57,81,.9),0 0 60px rgba(255,57,81,.35)}
+.bot{position:absolute;left:0;right:0;bottom:0;height:340px;background:linear-gradient(0deg,#0d0d14 62%,rgba(13,13,20,0));z-index:4}
+/* Szenen */
+.cap{position:absolute;left:72px;right:60px;top:200px;opacity:0;z-index:20}
+.cap h2{font-size:86px;margin-top:22px}.cap h2 i{font-size:90px}
+#card{position:absolute;left:110px;top:560px;width:860px;height:1010px;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12);z-index:15;opacity:0}
+#card iframe{position:absolute;left:0;top:0;width:390px;height:458px;border:0;transform-origin:0 0;transform:scale(2.2051)}
+#tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:6px solid #ff3951;background:rgba(255,57,81,.18);z-index:30;opacity:0}
+.tagb{position:absolute;right:130px;top:530px;z-index:22;font-size:20px;font-weight:800;letter-spacing:.14em;background:#0d0d14;border:2px solid rgba(245,244,242,.4);padding:8px 16px;border-radius:999px;color:#d9d6de;opacity:0}
+/* Endkarte */
+#cta{position:absolute;inset:0;z-index:40;opacity:0;background:radial-gradient(90% 55% at 100% 100%,#4a1830 0%,rgba(74,24,48,0) 60%),radial-gradient(90% 50% at 0% 0%,#1c2550 0%,rgba(28,37,80,0) 62%),#0d0d14;text-align:center}
+#cta .pf{width:420px;height:420px;border-radius:50%;margin:330px auto 0;overflow:hidden;box-shadow:0 0 0 8px #0d0d14,0 0 0 12px #ff3951,0 40px 90px rgba(0,0,0,.55)}
+#cta .pf img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+#cta .kk{justify-content:center;margin-top:60px}
+#cta h2{font-size:96px;margin-top:26px}#cta h2 i{font-size:100px}
+#cta p{font-size:36px;color:#d9d6de;margin-top:28px;font-weight:500}
+#cta .btn{display:inline-block;margin-top:52px;background:#ff3951;color:#fff;font-weight:900;font-size:44px;padding:30px 60px;border-radius:999px;box-shadow:0 24px 60px rgba(255,57,81,.45)}
+.ft{position:absolute;left:72px;right:72px;top:1616px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:50}
+.ft img{height:38px}
+</style></head><body><div id="st">
+<div id="cov">
+ <div class="kk" id="ck">WEBSITE-KONZEPT · ELEKTRIKER</div><div class="pill" id="cp">BEISPIEL</div>
+ <h1 id="ch">3 Fragen<br>statt <i>Kontakt-<br>formular.</i></h1>
+ <div class="sub" id="cs">So kommt die Wallbox-Anfrage<br><b>in 2 Minuten</b> rein.</div>
+ <div class="stage"><div class="site" id="csite"></div><div class="quiz" id="cquiz"></div></div>
+ <div class="bot"></div>
+</div>
+<div class="cap" id="c1"><div class="kk">DAS PROBLEM</div><h2>Kontaktformular. <i>Dann Pingpong.</i></h2></div>
+<div class="cap" id="c2"><div class="kk">SO LÖSEN WIR ES · 1 / 3</div><h2>3 Fragen. <i>2 Minuten.</i></h2></div>
+<div class="cap" id="c3"><div class="kk">SO LÖSEN WIR ES · 2 / 3</div><h2>Festpreis. <i>In 48 Stunden.</i></h2></div>
+<div class="cap" id="c4"><div class="kk">SO LÖSEN WIR ES · 3 / 3</div><h2>Notdienst. <i>Rund um die Uhr.</i></h2></div>
+<div class="tagb" id="tb">BEISPIEL</div>
+<div id="card"><iframe id="m" src="/voltwerk/index.html" scrolling="no"></iframe></div>
+<div id="tap"></div>
+<div id="cta"><div class="pf"><img src="team-atilla.webp"></div><div class="kk">ATILLA · PIXEL56</div><h2>So eine Seite <i>für dich?</i></h2><p>Wir zeigen dir, wie sie für deinen Betrieb aussieht.</p><div class="btn">Kostenloses Erstgespräch</div><p style="font-size:28px;margin-top:22px">15 Minuten · unverbindlich</p></div>
+<div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div>
+<div class="noise"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=26;
+const S=2.2051;let M,Y={};
+window.ready=async()=>{M=$('m').contentWindow;await new Promise(r=>{if(M.document.readyState==='complete')r();else $('m').onload=r});
+  M.document.documentElement.style.scrollBehavior='auto';await M.document.fonts.ready;await document.fonts.ready;
+  const top=s=>M.document.querySelector(s).getBoundingClientRect().top+M.scrollY;
+  Y.widget=top('#konfcard')-40;Y.ablauf=top('#ablauf')-30;Y.not=top('#notdienst')-60;return Y};
+function tapAt(sel,t,t0){const k=p(t,t0,t0+.5);if(k<=0||k>=1)return false;const r=M.document.querySelector(sel).getBoundingClientRect();
+  const c=$('card');const x=110+(r.left+r.width/2)*S,y=560+(r.top+r.height/2)*S;const e=$('tap');e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=1-k;e.style.transform=`scale(${.5+k*.9})`;return true}
+window.render=t=>{
+  // Cover: bei t=0 vollständig sichtbar
+  const out=eio(p(t,2.6,3.2));
+  $('cov').style.opacity=1-out;
+  $('csite').style.transform=`rotateY(${16-4*Math.min(t,2.6)/2.6}deg) rotateX(7deg) rotateZ(-3deg) translateY(${-out*80}px)`;
+  $('cquiz').style.transform=`rotateY(-10deg) rotateX(4deg) rotateZ(2deg) translateY(${Math.sin(t*1.6)*6-out*160}px)`;
+  $('ch').style.transform=`translateY(${-out*60}px)`;
+  // Karte mit Seite
+  const ci=eo(p(t,3.2,4.0)),co=eio(p(t,20.2,20.8));
+  $('card').style.opacity=ci*(1-co);$('card').style.transform=`translateY(${(1-ci)*260+co*200}px) scale(${.94+.06*ci})`;
+  $('tb').style.opacity=ci*(1-co);
+  [[3.4,7.2],[7.4,13.4],[13.6,16.9],[17.1,20.4]].forEach(([a,b],i)=>{const k=eo(p(t,a,a+.45))*(1-eo(p(t,b-.35,b)));const c=$('c'+(i+1));c.style.opacity=k;c.style.transform=`translateY(${(1-eo(p(t,a,a+.45)))*34}px)`});
+  // Scroll
+  let y=eio(p(t,4.2,5.6))*260;y*=1-eio(p(t,6.2,6.7));
+  y+=eio(p(t,7.3,8.4))*Y.widget;
+  y+=eio(p(t,13.6,14.8))*(Y.ablauf-Y.widget);
+  y+=eio(p(t,17.1,18.3))*(Y.not-Y.ablauf);
+  M.scrollTo(0,y);
+  // Abfrage
+  M.markSel('t1',t>=8.9);let step=1;if(t>=9.7)step=2;M.markSel('l1',t>=10.5);if(t>=11.4)step=3;if(t>=12.4)step=4;M.setStep(step);
+  $('tap').style.opacity=0;
+  for(const [t0,s] of [[6.75,'#herobtn'],[8.6,'#t1'],[9.3,'#knext'],[10.2,'#l1'],[11.0,'#knext'],[12.0,'#knext']]){if(t>=t0&&t<t0+.5){M.scrollTo(0,y);tapAt(s,t,t0)}}
+  // Endkarte
+  const e=eo(p(t,20.6,21.3));$('cta').style.opacity=e;
+  document.querySelector('#cta .pf').style.transform=`translateY(${(1-eo(p(t,20.6,21.6)))*70}px)`;
+  document.querySelector('#cta .btn').style.transform=`scale(${eo(p(t,21.2,21.8))*(1+.025*Math.sin(Math.max(0,t-22)*4))})`;
+};
+</script></body></html>
