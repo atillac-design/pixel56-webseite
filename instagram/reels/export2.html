@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:400;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+:root{--paper:#f3f0e9;--paper2:#e9e3d7;--ink:#151319;--anth:#0d0d14;--anth2:#1a1822;--red:#ff3951;--dim:#6b6670}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;background:#000;font-family:Fig,sans-serif;color:#f5f4f2}
+#p{width:1080px;background:#0b0b10}
+.ban{background:var(--red);color:#fff;font-weight:900;font-size:34px;letter-spacing:.02em;padding:26px 44px}
+.ban small{display:block;font-weight:500;font-size:25px;opacity:.95;margin-top:4px;letter-spacing:0}
+.top{display:flex;justify-content:center;align-items:center;height:118px;font-size:44px;font-weight:800}
+.hd{display:flex;gap:44px;padding:6px 44px 0;align-items:center}
+.av{width:236px;height:236px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background-size:cover;background-position:center}
+.av img{width:164px}
+.nm{font-size:35px;font-weight:700}
+.stats{display:flex;gap:66px;margin-top:20px}.stats b{display:block;font-size:40px;font-weight:800}.stats span{font-size:29px}
+.bio{padding:28px 44px 0;font-size:33px;line-height:1.38}.bio .c{color:#8d899a}.bio .l{font-weight:700;margin-top:4px}
+.bt{display:flex;gap:14px;padding:30px 44px 0}.bt div{flex:1;background:#1c1b22;border-radius:18px;height:80px;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:700}
+.hl{display:flex;gap:30px;padding:42px 34px 0}
+.hl div{width:178px;text-align:center;font-size:26px}
+.hl i{display:block;width:166px;height:166px;border-radius:50%;margin:0 auto 14px;background-size:cover;background-position:center}
+.tabs{display:flex;margin-top:40px;border-bottom:2px solid #24232b}.tabs div{flex:1;height:90px;display:flex;align-items:center;justify-content:center}.tabs div:first-child{border-bottom:4px solid #f5f4f2}
+.tabs svg{width:48px;height:48px;fill:none;stroke:#f5f4f2;stroke-width:2.4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.t{height:476px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:28px 26px}
+.t .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.t>*:not(.bg):not(.sh):not(.glow){position:relative}
+.k{font-size:14.5px;font-weight:800;letter-spacing:.17em;display:flex;align-items:center;gap:8px;color:var(--red)}
+.k:before{content:"";width:22px;height:3px;background:currentColor}
+h3{font-size:42px;font-weight:900;line-height:.99;letter-spacing:-.035em;margin-top:14px}
+h3 i{font-family:Ser;font-style:italic;font-weight:500;letter-spacing:-.01em}
+h3 em{font-style:normal;color:var(--red)}
+.f{margin-top:auto;font-size:14px;font-weight:800;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
+.f img{height:19px}
+.paper{background:linear-gradient(160deg,#f7f4ee,var(--paper2));color:var(--ink)}
+.anth{background:radial-gradient(120% 90% at 85% 100%,#2a1630 0%,rgba(42,22,48,0) 55%),radial-gradient(90% 70% at 0% 0%,#1b2036 0%,rgba(27,32,54,0) 60%),var(--anth);color:#f5f4f2}
+.redt{background:linear-gradient(150deg,#ff4a60,#d82f49);color:#fff}.redt .k{color:#fff}
+.lab{position:absolute!important;left:0;right:0;bottom:0;padding:14px 20px 16px;font-size:14.5px;font-weight:800;letter-spacing:.12em;display:flex;justify-content:space-between}
+.lab.p{background:var(--paper);color:var(--ink)}.lab.a{background:rgba(13,13,20,.92);color:#f5f4f2}
+.lab b{color:var(--red)}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,20,.9) 0%,rgba(13,13,20,.5) 42%,rgba(13,13,20,.05) 75%)}
+.sh.b{background:linear-gradient(0deg,rgba(13,13,20,.94) 0%,rgba(13,13,20,.55) 40%,rgba(13,13,20,0) 70%)}
+.card{position:absolute!important;left:26px;right:26px;bottom:62px;height:236px;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.paper .card{box-shadow:0 18px 34px rgba(21,19,25,.25)}
+.big{font-size:118px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--red);margin-top:auto}
+.stars{display:flex;gap:5px;margin-top:auto}.stars svg{width:40px;height:40px}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:19px;padding:11px 18px;border-radius:999px;margin-top:14px;width:max-content}
+.q{font-family:Ser;font-style:italic;font-weight:500;font-size:40px;line-height:1.08;margin-top:14px;letter-spacing:-.01em}
+
+.veil{position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 100%,rgba(216,47,73,.42) 0%,rgba(216,47,73,0) 55%),radial-gradient(100% 70% at 0% 0%,rgba(38,52,110,.55) 0%,rgba(38,52,110,0) 60%),linear-gradient(180deg,rgba(13,13,20,.9) 0%,rgba(13,13,20,.62) 45%,rgba(13,13,20,.5) 100%)}
+.veil.f{background:radial-gradient(120% 80% at 100% 100%,rgba(216,47,73,.38) 0%,rgba(216,47,73,0) 55%),radial-gradient(100% 70% at 0% 0%,rgba(38,52,110,.5) 0%,rgba(38,52,110,0) 60%),linear-gradient(0deg,rgba(13,13,20,.95) 0%,rgba(13,13,20,.72) 36%,rgba(13,13,20,.12) 70%)}
+.t .bg.m{filter:saturate(.8) contrast(1.05)}
+.t>.veil{position:absolute!important}
+h3.u{text-transform:uppercase;font-size:40px}
+h3.u i{text-transform:none;font-size:43px}
+
+html,body{background:#0d0d14;width:auto}
+#x{position:relative;overflow:hidden}
+#x .t{width:400px;height:400px;padding:30px 28px}
+#x .card{height:168px;bottom:60px}
+#x h3{font-size:44px}#x h3.u{font-size:42px}#x h3.u i{font-size:45px}
+.hlbg{position:absolute;left:0;right:0;top:420px;height:1080px;background-size:cover;background-position:center}
+.hlv{position:absolute;left:0;right:0;top:420px;height:1080px;background:radial-gradient(90% 70% at 100% 100%,rgba(216,47,73,.30) 0%,rgba(216,47,73,0) 60%),radial-gradient(90% 70% at 0% 0%,rgba(38,52,110,.34) 0%,rgba(38,52,110,0) 60%)}
+</style></head><body><div id="x"></div><script>
+const q=new URLSearchParams(location.search),R='img/real/',K=q.get('k');
+const foot=(dark)=>`<div class="f"><span>PIXEL56.DE →</span><img src="${dark?'logo-pixel56.webp':'logo-pixel56-dunkel.webp'}"></div>`;
+const over=(src,k,h,pos='center',size='cover',face=false)=>`<div class="t anth"><div class="bg m" style="background-image:url(${R}${src});background-position:${pos};background-size:${size}"></div><div class="veil ${face?'f':''}"></div>${face?'<div style="margin-top:auto"></div>':''}<div class="k">${k}</div><h3 class="u">${h}</h3>${face?'<div style="height:12px"></div>':''}${foot(true)}</div>`;
+const card=(cls,k,h,src,pos='center',size='cover')=>`<div class="t ${cls}"><div class="k">${k}</div><h3 class="u">${h}</h3><div class="card" style="background-image:url(${R}${src});background-position:${pos};background-size:${size}"></div>${foot(cls!=='paper')}</div>`;
+const CT={
+ beratung:over('team-atilla-quadrat.webp','LEISTUNG','Beratung.<br><i>Ehrlich und direkt.</i>','50% 12%','cover',true),
+ branding:card('anth','LEISTUNG','Branding &amp; <i>Design.</i>','projekt-burgerfabriq.webp'),
+ shop:card('paper','LEISTUNG','Online-<i>Shop.</i>','projekt-cavar.webp','30% 50%'),
+ seo:over('foto-abend-laptop.webp','LEISTUNG','SEO.<br><i>Gefunden werden.</i>','60% 50%'),
+ social:card('anth','LEISTUNG','Social <i>Media.</i>','projekt-burgerfabriq-plakat.webp','50% 38%'),
+ website:over('projekt-schluesselfertig-1.webp','LEISTUNG','Websites, die <i>Anfragen bringen.</i>','50% 80%','150%')
+};
+const HL={freebies:['freebie-ki-suche.webp','50% 50%','210%'],blog:['foto-abend-laptop.webp','62% 50%','cover'],portfolio:['projekt-burgerfabriq-plakat.webp','50% 60%','cover'],webdesign:['projekt-schluesselfertig-1.webp','50% 60%','170%'],'wir-helfen':['team-atilla-quadrat.webp','50% 30%','cover']};
+const x=document.getElementById('x');
+if(CT[K]){x.style.width='400px';x.style.height='400px';x.innerHTML=CT[K]}
+else{const [src,pos,size]=HL[K];x.style.width='1080px';x.style.height='1920px';x.style.background='#0d0d14';x.innerHTML=`<div class="hlbg" style="background-image:url(${R}${src});background-position:${pos};background-size:${size}"></div><div class="hlv"></div>`}
+window.ok=true</script></body></html>
