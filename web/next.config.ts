@@ -69,6 +69,7 @@ const nextConfig: NextConfig = {
       },
       // Blog-Zwilling zusammengelegt (9.11.2026): der schwächere Slug zeigt auf den Artikel mit Google-Historie.
       { source: "/blog/seo-wie-lange-dauert-es", destination: "/blog/seo-dauer-bis-ergebnisse", permanent: true },
+      { source: "/blog/meta-ads-budget-realistisch", destination: "/blog/meta-ads-budget-handwerksbetrieb", permanent: true },
       { source: "/locations", destination: "/standorte", permanent: true },
       { source: "/standorte/:slug", destination: "/locations/:slug", permanent: true },
     ];

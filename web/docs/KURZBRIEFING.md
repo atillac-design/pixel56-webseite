@@ -307,7 +307,23 @@ Google Site-Move und Change-of-Address, eigener Relaunch mit 365 Adressen
 als Beispiel), alt `meta-ads-mehr-kunden-fur-handwerker-kmu` komplett neu
 geschrieben unter altem Slug (10/10, 1.540 Wörter, Grafik
 `meta-ads-kreislauf`, Motiv aus der Van-den-Berg-Kampagne, Fallstudie ohne
-Kundenzahlen, Meta-Lernphase als Quelle). Nebenbei: Alt-Text des Bildes
+Kundenzahlen, Meta-Lernphase als Quelle). **Blog-Woche 5 (7.12., lokal
+committet, Push offen):** neu `landingpage-oder-website` (10/10, Art
+Strategie, Grafik `landingpage-website`, Foto Stark ins Neue, Quelle
+Google-Ads-Hilfe Qualitätsfaktor), alt `meta-ads-budget-handwerksbetrieb`
+neu geschrieben und mit `meta-ads-budget-realistisch` zusammengelegt (aus
+`lib/blog.ts` entfernt, dauerhafte Weiterleitung in `next.config.ts`, Link im
+Meta-Ads-Artikel umgestellt; 10/10, Grafik `budget-lernphase`, Titelbild
+`content-creative-recruiting.webp`). Die Webflow-Rohfassung nannte
+Pauschalbudgets (150 bis 800 € im Monat) ohne Beleg; neu nur die
+Herleitung aus Metas Richtwert (Kosten je Ergebnis × 50 ÷ 7), keine
+Beträge, im Einklang mit „keine Preisaussage“. Lernpunkt: Sätze, die mit
+„Sie“ für „die Seite“ beginnen, zählen im Prüfskript als Sie-Form (erster
+Lauf 9/10, dann umformuliert). Nächste Woche: neu „Auf Google-Bewertungen
+antworten: Vorlagen für Betriebe“, alt die Google-Rezensionen-Zwillinge
+(`mehr-google-rezensionen` in `lib/blog.ts`, 180 Impressionen auf 53, und
+`mehr-google-rezensionen-handwerksbetrieb` aus Webflow) zusammenlegen; beide
+Themen passen zusammen, Verlinkung untereinander. Nebenbei: Alt-Text des Bildes
 `ki-projekt-pixel56-website.webp` auf der KI-Seite korrigiert (zeigt den
 Website-Check, nicht die Standortkarte). Grafiken jetzt zehn. Nächste
 Woche: neu „Landingpage oder Website: wann lohnt sich was?“, alt die
@@ -485,8 +501,12 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
 - [x] Meta Ads für Handwerk (30.11.): Rohfassung
   `meta-ads-mehr-kunden-fur-handwerker-kmu` neu geschrieben, Titel „Meta Ads
   für Handwerk und KMU: Wie kommen daraus Kunden?“, Ziel „meta ads
-  handwerk“ (Position 4) und „facebook werbung handwerker“, 10/10. Die
-  Budget-Zwillinge sind noch offen (nächste Woche).
+  handwerk“ (Position 4) und „facebook werbung handwerker“, 10/10.
+- [x] Meta-Ads-Budget-Zwillinge (7.12.): zusammengelegt in
+  `meta-ads-budget-handwerksbetrieb`, `meta-ads-budget-realistisch` leitet
+  dauerhaft weiter, 10/10.
+- [ ] Google-Rezensionen-Zwillinge zusammenlegen (nächste Woche, zusammen mit
+  dem neuen Artikel zu Bewertungsantworten).
 - [ ] Tagesplaner-Seite: Titel und Beschreibung auf „Tagesplaner Vorlage
   kostenlos als PDF“ schärfen, kurzer Fragen-Block; Position 8 → 3 ist
   der schnellste Klick-Gewinn der Seite.
@@ -506,7 +526,8 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
 - [x] Website-Relaunch ohne Rankingverlust: die Checkliste (30.11.,
   `website-relaunch-ohne-rankingverlust`, Kategorie Website, 10/10,
   Grafik `relaunch-weiterleitung`, CTA SEO-Checkliste)
-- [ ] Landingpage oder Website: wann lohnt sich was?
+- [x] Landingpage oder Website: wann lohnt sich was? (7.12.,
+  `landingpage-oder-website`, 10/10, CTA Landingpages & Funnels)
 - [ ] Auf Google-Bewertungen antworten: Vorlagen für Betriebe
 - [ ] WhatsApp als Kundenkanal: Einrichtung, Regeln, Datenschutz
 - [ ] Lokales SEO für Dienstleister, nicht nur Handwerk

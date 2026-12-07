@@ -324,7 +324,77 @@ function MetaAdsKreislauf() {
   );
 }
 
+function LandingpageWebsite() {
+  // Links: Website mit vielen Wegen. Rechts: Landingpage mit einem Weg zu einem Ziel.
+  const wege = [
+    { x: 40, t: "Leistungen" },
+    { x: 122, t: "Projekte" },
+    { x: 204, t: "Über uns" },
+    { x: 286, t: "Blog" },
+  ];
+  const lp = ["Angebot aus der Anzeige", "Fragen vor dem Schritt", "Belege: Fotos, Bewertungen"];
+  return (
+    <svg className="bg-lp-website" viewBox="0 0 720 280" role="img" aria-label="Vergleich: Eine Website bietet viele Wege, Besucher wählen selbst. Eine Landingpage führt mit einem Angebot über einen Weg zu genau einem Ziel.">
+      <text x="185" y="28" textAnchor="middle" className="bgka-t1">Website: viele Wege</text>
+      <rect x="40" y="46" width="290" height="40" rx="10" className="bglw-box" />
+      <text x="185" y="71" textAnchor="middle" className="bgka-t2">Startseite</text>
+      {wege.map((w) => (
+        <g key={w.t}>
+          <path className="bglw-ast" d={`M185 86 C 185 110, ${w.x + 36} 106, ${w.x + 36} 128`} />
+          <rect x={w.x} y="130" width="72" height="34" rx="8" className="bglw-box" />
+          <text x={w.x + 36} y="152" textAnchor="middle" className="bglw-klein">{w.t}</text>
+        </g>
+      ))}
+      <path className="bglw-ast" d="M76 164 L76 196" />
+      <path className="bglw-ast" d="M240 164 L240 196" />
+      <rect x="40" y="198" width="290" height="40" rx="10" className="bglw-box bglw-blass" />
+      <text x="185" y="223" textAnchor="middle" className="bgka-t2">Kontakt, irgendwann</text>
+      <text x="185" y="262" textAnchor="middle" className="bgka-t3">Gut zum Kennenlernen, schlecht für eine Anzeige</text>
+
+      <text x="545" y="28" textAnchor="middle" className="bgka-t1">Landingpage: ein Weg</text>
+      {lp.map((t, i) => (
+        <g key={t} className="bglw-zeile" style={{ animationDelay: `${i * 0.45}s` }}>
+          <rect x="420" y={46 + i * 46} width="250" height="36" rx="10" className="bglw-box bglw-lp" />
+          <text x="545" y={69 + i * 46} textAnchor="middle" className="bgka-t2">{t}</text>
+          <path className="bglw-pfeil" d={`M545 ${82 + i * 46} L545 ${92 + i * 46}`} />
+        </g>
+      ))}
+      <rect x="420" y="190" width="250" height="44" rx="12" className="bglw-ziel" />
+      <text x="545" y="217" textAnchor="middle" className="bglw-ziel-t">Ein Ziel: anfragen</text>
+      <text x="545" y="262" textAnchor="middle" className="bgka-t3">Jeder bezahlte Klick landet am richtigen Ort</text>
+    </svg>
+  );
+}
+
+function BudgetLernphase() {
+  // Zwei schematische Verläufe: gleichmäßiges Budget verlässt die Lernphase, Stop-and-go startet immer neu.
+  return (
+    <svg className="bg-budget" viewBox="0 0 720 280" role="img" aria-label="Schema: Ein gleichmäßiges Budget verlässt nach der Lernphase das Schwanken und wird stabil. Ein Budget mit Pausen startet bei jedem Neustart wieder in der Lernphase.">
+      <text x="24" y="28" className="bgka-t1">Gleichmäßig</text>
+      <rect x="120" y="40" width="150" height="80" rx="8" className="bgbl-lern" />
+      <text x="195" y="56" textAnchor="middle" className="bgbl-lern-t">Lernphase</text>
+      <path className="bgbl-kurve" d="M120 100 C 140 70, 155 112, 175 82 S 210 104, 230 80 S 262 90, 280 72 L 690 66" />
+      <text x="480" y="56" className="bgka-t3">stabil, planbar</text>
+      <line x1="120" y1="120" x2="690" y2="120" className="bgbl-achse" />
+
+      <text x="24" y="168" className="bgka-t1">Stop-and-go</text>
+      {[120, 330, 540].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="180" width="120" height="80" rx="8" className="bgbl-lern" />
+          <text x={x + 60} y="196" textAnchor="middle" className="bgbl-lern-t">{i === 0 ? "Lernphase" : "wieder Lernphase"}</text>
+          <path className="bgbl-kurve bgbl-kurve-stopp" d={`M${x} 240 C ${x + 20} 210, ${x + 35} 250, ${x + 55} 222 S ${x + 90} 246, ${x + 120} 226`} />
+          {i < 2 && <text x={x + 165} y="232" textAnchor="middle" className="bgbl-pause">Pause</text>}
+        </g>
+      ))}
+      <line x1="120" y1="260" x2="690" y2="260" className="bgbl-achse" />
+      <text x="690" y="276" textAnchor="end" className="bgka-t2">Zeit</text>
+    </svg>
+  );
+}
+
 const grafiken: Record<string, () => React.JSX.Element> = {
+  "landingpage-website": LandingpageWebsite,
+  "budget-lernphase": BudgetLernphase,
   "relaunch-weiterleitung": RelaunchWeiterleitung,
   "meta-ads-kreislauf": MetaAdsKreislauf,
   "kanal-wahl": KanalWahl,

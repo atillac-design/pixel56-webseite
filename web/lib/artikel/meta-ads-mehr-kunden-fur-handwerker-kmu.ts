@@ -88,7 +88,7 @@ const artikel: Artikel = {
     { typ: "h2", text: "Wie viel Budget, und wie lange muss die Kampagne laufen?" },
     {
       typ: "p",
-      html: "Länger, als die meisten denken, und gleichmäßiger. Meta lernt aus jeder Reaktion, wer auf deine Anzeige anspringt. Dafür braucht das System eine Mindestmenge an Ergebnissen in kurzer Zeit; Meta selbst nennt als Richtwert rund 50 Ergebnisse innerhalb von sieben Tagen, bevor eine Anzeigengruppe die Lernphase verlässt. Wer nach zehn Tagen abschaltet oder das Budget jede Woche verdoppelt und halbiert, wirft das System immer wieder auf Anfang. Ein moderates Budget über drei Monate bringt deshalb fast immer mehr als ein hoher Betrag für zwei Wochen. Was realistisch ist und warum wir keine Pauschalzahl nennen, steht im Artikel zum <a href=\"/blog/meta-ads-budget-realistisch\">Meta-Ads-Budget</a>.",
+      html: "Länger, als die meisten denken, und gleichmäßiger. Meta lernt aus jeder Reaktion, wer auf deine Anzeige anspringt. Dafür braucht das System eine Mindestmenge an Ergebnissen in kurzer Zeit; Meta selbst nennt als Richtwert rund 50 Ergebnisse innerhalb von sieben Tagen, bevor eine Anzeigengruppe die Lernphase verlässt. Wer nach zehn Tagen abschaltet oder das Budget jede Woche verdoppelt und halbiert, wirft das System immer wieder auf Anfang. Ein moderates Budget über drei Monate bringt deshalb fast immer mehr als ein hoher Betrag für zwei Wochen. Was realistisch ist und warum wir keine Pauschalzahl nennen, steht im Artikel zum <a href=\"/blog/meta-ads-budget-handwerksbetrieb\">Meta-Ads-Budget</a>.",
       text: "",
     },
     {

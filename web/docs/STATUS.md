@@ -1264,6 +1264,33 @@ woff2-Anfrage mehr, Überschrift mit und ohne gedrosselter Schrift gleich
 hoch, Build 748 Seiten, Hintergrund dunkel ab dem ersten Frame.
 Nicht gepusht, wartet auf „push“ des Inhabers.
 
+## 7.12.2026 (lokal): Blog-Woche 5, zwei Artikel, ein Zwilling weniger
+
+- Neu: `landingpage-oder-website` (Kategorie Website, Art Strategie). Titel
+  „Landingpage oder Website: Wann lohnt sich was?“. Inhalt: Unterschied
+  (viele Wege gegen ein Ziel), wann Website, wann Landingpage, warum Anzeigen
+  nicht auf die Startseite gehören (Qualitätsfaktor bei Google Ads), Beispiel
+  Stark ins Neue (Landingpage zur Kursanmeldung, 2025) und die eigenen
+  Freebie-Seiten, fünf Entscheidungsfragen, FAQ. Grafik `landingpage-website`
+  (Baum gegen Strecke), Foto `projekt-stark-ins-neue.webp` (Bildtext zuerst
+  „Website und Landingpage nebeneinander“, das Foto zeigt aber nur die
+  Landingpage, korrigiert).
+- Alt neu und zusammengelegt: `meta-ads-budget-handwerksbetrieb` (Webflow-
+  Slug, Export 30.11.: 18 Impressionen auf 11,5) mit
+  `meta-ads-budget-realistisch` (aus `lib/blog.ts`, 99 Impressionen auf 36).
+  Behalten wurde der Webflow-Slug, weil er im Bestandsinventar steht;
+  Weiterleitung `realistisch` → `handwerksbetrieb` in `next.config.ts`, Test
+  lokal: 308 auf die neue Adresse. Rohfassung nannte Pauschalbudgets ohne
+  Beleg, neu: Auktion statt Pauschale, Lernphase (Meta: rund 50 Ergebnisse in
+  sieben Tagen, „eingeschränkt lernend“, wesentliche Änderungen starten das
+  Lernen neu), Faustformel ohne Beträge, drei Stellschrauben, Stop-and-go,
+  Motiv/Zielseite/Messung/Antwortzeit, Werbebudget und Betreuung getrennt
+  (keine Prozente vom Werbebudget, wie auf der Meta-Ads-Seite). Grafik
+  `budget-lernphase`, Titelbild `content-creative-recruiting.webp`.
+- Build 759 Seiten, `blog:check` beide 10/10 (erster Lauf Landingpage 9/10
+  wegen Satzanfängen mit „Sie“), Meta-Ads-Artikel weiter 10/10,
+  `seo:check:strict` ohne Befund, Playwright Desktop und Handy ohne Fehler.
+
 ## 30.11.2026 (lokal): Titelbilder, Farbrahmen und Marken für den Blog
 
 - Anlass: Sprachnachricht des Inhabers nach dem Push der Blog-Woche 4. Die

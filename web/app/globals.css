@@ -3609,6 +3609,22 @@ body { overflow-x: clip; }
 .article-grafik .bgmk-t2 { font: 500 11px var(--sans); fill: var(--ink-dim); }
 .article-grafik .bgmk-pfeil { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; animation: bgkv-fluss 1.2s linear infinite; }
 .article-grafik .bgmk-rueck { stroke: var(--ink-dim); animation-duration: 2.4s; }
+.article-grafik .bglw-box { fill: rgba(255,255,255,0.02); }
+.article-grafik .bglw-blass { opacity: 0.55; }
+.article-grafik .bglw-lp { stroke: var(--accent); stroke-width: 1.4; }
+.article-grafik .bglw-klein { font: 600 11.5px var(--sans); fill: var(--ink-dim); }
+.article-grafik .bglw-ast { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.article-grafik .bglw-pfeil { fill: none; stroke: var(--accent); stroke-width: 2; }
+.article-grafik .bglw-ziel { fill: var(--accent); stroke: none; }
+.article-grafik .bglw-ziel-t { font: 700 14px var(--sans); fill: #fff; }
+.article-grafik .bglw-zeile { opacity: 0; animation: bgkr-ein 0.6s ease-out forwards; }
+.article-grafik .bgbl-lern { fill: rgba(250,204,21,0.10); stroke: rgba(250,204,21,0.55); stroke-dasharray: 4 4; }
+.article-grafik .bgbl-lern-t { font: 600 11px var(--sans); fill: var(--ink-dim); }
+.article-grafik .bgbl-kurve { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: bgsz-zeichnen 3s ease-out forwards; }
+.article-grafik .bgbl-kurve-stopp { stroke: var(--ink-dim); }
+.article-grafik .bgbl-achse { stroke: var(--line-strong); stroke-width: 1.2; }
+.article-grafik .bgbl-pause { font: 600 11.5px var(--sans); fill: var(--ink-faint); }
+@media (prefers-reduced-motion: reduce) { .article-grafik .bglw-zeile { opacity: 1; } .article-grafik .bgbl-kurve { stroke-dasharray: none; stroke-dashoffset: 0; } }
 @keyframes bgkr-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bgkr-teil, .article-grafik .bgkw-zeile { opacity: 1; } }
 @keyframes bgsz-zeichnen { to { stroke-dashoffset: 0; } }

@@ -124,32 +124,6 @@ const neueArtikel: Artikel[] = [
       { typ: "p", text: "Keine Bewertungen kaufen und keine Anreize dafür bieten — das verstößt gegen Googles Richtlinien und fliegt auf. Echte Bewertungen von echten Kunden sind nicht nur erlaubt, sondern wirken auch glaubwürdiger." },
     ],
   },
-  {
-    slug: "meta-ads-budget-realistisch",
-    cover: "c4",
-    kategorie: "Kampagnen",
-    titel: "Meta Ads Budget: Was solltest du realistisch einplanen?",
-    teaser:
-      "Warum Konstanz bei Facebook- und Instagram-Werbung wichtiger ist als die Höhe des Budgets.",
-    lesezeit: 6,
-    datum: "2026-05-23",
-    intro:
-      "„Wie viel muss ich denn ausgeben, damit sich das lohnt?“ — die Frage ist verständlich, aber sie greift zu kurz. Bei Meta Ads entscheidet nicht die Höhe des Budgets über den Erfolg, sondern die Konstanz und die Struktur dahinter.",
-    body: [
-      { typ: "h2", text: "Der Algorithmus muss lernen" },
-      { typ: "p", text: "Wenn eine Kampagne startet, weiß Meta noch nicht, wer am ehesten reagiert. Der Algorithmus lernt aus jedem Klick und jeder Anfrage. Dieses Lernen braucht ein Mindestmaß an Daten — und die entstehen nur, wenn die Kampagne konstant läuft, nicht in Stößen." },
-      { typ: "h2", text: "Warum Stop-and-go teuer ist" },
-      { typ: "p", text: "Viele schalten Werbung an, sehen kurz kein Ergebnis, schalten wieder ab — und starten Wochen später neu. Jedes Mal beginnt der Algorithmus fast bei null. Ein moderates, dauerhaftes Budget bringt fast immer mehr als kurze, hohe Ausschläge." },
-      { typ: "h2", text: "Budget für Plattform und Betreuung trennen" },
-      { typ: "ul", items: [
-        "Das Werbebudget geht direkt an Meta — es ist das Geld, das für die Auslieferung der Anzeigen ausgegeben wird.",
-        "Die Betreuung deckt Strategie, Aufbau, Creatives und laufende Optimierung ab.",
-        "Beides getrennt zu betrachten hilft, den tatsächlichen Ertrag einzuschätzen.",
-      ] },
-      { typ: "h2", text: "Ab wann es sich lohnt" },
-      { typ: "p", text: "Wichtiger als eine Mindestsumme ist, dass Tracking und Zielseite stimmen. Wer Anzeigen auf eine allgemeine Startseite schickt, verbrennt einen Teil des Budgets. Mit sauberem Tracking und einer passenden Landingpage lässt sich schon mit einem überschaubaren, konstanten Budget viel erreichen — und vor allem messen." },
-    ],
-  },
 ];
 
 const migrierteArtikel = legacyBlog as Artikel[];
