@@ -452,6 +452,21 @@ Ads-Begriffe dabei von 11,5/13 auf 15/15,6 gerutscht (Umschwenken läuft,
 beobachten). Fazit: Richtung stimmt, eine Woche ist zu kurz für Schlüsse;
 Exporte alle zwei Wochen reichen, nächster um den 14.12.
 
+**Fünfter Export (7.12., Daten bis 5.12.):** 122 Klicks, 54.800 Impressionen;
+Woche 23.11. 10 Klicks, Woche 30.11. 7 Klicks, Impressionen stabil bei 4.600
+pro Woche. Startseite 24 Klicks (vorher 20). Blog weiter leicht nach vorn:
+`ki-agenten` 16,1 (18,2), Sprungmarken auf 4,3 mit dreifacher Reichweite,
+`seo-dauer` 24,0 (25,5), `5-tipps` 22,0 (22,8), „mehr anfragen bekommen
+handwerksbetrieb“ 5,4. Relaunch-Artikel nach einer Woche 63 Impressionen auf
+16,6, neuer Begriff „google-ranking nach relaunch“ auf 14,5. Tagesplaner
+unverändert (Position 8,1, rund 1,5 % Klickrate, Titeländerung vom 23.11.
+wirkt noch nicht). Koblenz-Kernbegriffe unverändert um 50, `/locations/koblenz`
+weiter nicht im Export (Indexierung beantragt? beim Inhaber nachfragen).
+Mainz: Google-Ads-Begriffe weiter gerutscht (15 → 17 bis 18), Google zeigt
+dafür noch die Meta-Ads-Seite. Wenn es am 14.12. nicht dreht: auf
+`/locations/mainz-meta-ads` einen deutlichen Link „Google Ads in Mainz“ auf
+`/locations/mainz-google-ads` setzen.
+
 **Vorher/nachher Livegang (23.10.), aus demselben Export:** acht Wochen vor
 dem Livegang 6,5 Klicks und 3.400 Impressionen pro Woche, vier Wochen danach
 12 Klicks (7 ohne die Testwoche 2.11.) und 5.100 Impressionen pro Woche.
