@@ -307,8 +307,8 @@ Google Site-Move und Change-of-Address, eigener Relaunch mit 365 Adressen
 als Beispiel), alt `meta-ads-mehr-kunden-fur-handwerker-kmu` komplett neu
 geschrieben unter altem Slug (10/10, 1.540 Wörter, Grafik
 `meta-ads-kreislauf`, Motiv aus der Van-den-Berg-Kampagne, Fallstudie ohne
-Kundenzahlen, Meta-Lernphase als Quelle). **Blog-Woche 5 (7.12., lokal
-committet, Push offen):** neu `landingpage-oder-website` (10/10, Art
+Kundenzahlen, Meta-Lernphase als Quelle). **Blog-Woche 5 (7.12., gepusht
+39554bb nach Freigabe am selben Tag):** neu `landingpage-oder-website` (10/10, Art
 Strategie, Grafik `landingpage-website`, Foto Stark ins Neue, Quelle
 Google-Ads-Hilfe Qualitätsfaktor), alt `meta-ads-budget-handwerksbetrieb`
 neu geschrieben und mit `meta-ads-budget-realistisch` zusammengelegt (aus
