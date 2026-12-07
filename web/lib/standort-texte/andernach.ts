@@ -251,7 +251,7 @@ export const andernach: StadtTexte = {
 
   "andernach-social-media": {
     title: "Social Media Andernach: Betrieb zeigen",
-    meta: "Social-Media-Betreuung für Betriebe in Andernach: Drehtage auf Baustelle und im Laden, Reels, Redaktionsplan, Community-Management..",
+    meta: "Social-Media-Betreuung für Betriebe in Andernach: Drehtage auf Baustelle und im Laden, Reels, Redaktionsplan, Community-Management.",
     heroLine: "Baustelle, Werkstatt, Altstadt.",
     heroText:
       "Andernacher Betriebe haben Inhalte, um die sie andere beneiden: die Baustelle mit Rheinblick, die Werkstatt, das Café am Geysir-Zentrum, das Team beim Michelsmarkt. Wir machen daraus Kanäle, die regelmäßig laufen: Strategie, Dreh bei dir, Schnitt, Veröffentlichung und Antworten auf Nachrichten, ohne dass dein Team Zeit verliert.",

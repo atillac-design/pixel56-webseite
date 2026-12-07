@@ -172,6 +172,12 @@ export default function StandortSeite({ location, text }: { location: LegacyLoca
                   <Link className="body-link" href={leistung.route}>
                     Alles über {leistung.kurz} bei Pixel56 <ArrowIcon />
                   </Link>
+                  {text.querverweis ? (
+                    <p className="lead standort-querverweis">
+                      {text.querverweis.text}{" "}
+                      <Link href={text.querverweis.href}>{text.querverweis.label} →</Link>
+                    </p>
+                  ) : null}
                 </div>
                 <div className="case-steps reveal" style={{ marginTop: 0 }} aria-label="Was wir dagegen tun">
                   {text.bedarf.punkte.map((punkt, index) => (

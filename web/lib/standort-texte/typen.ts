@@ -34,6 +34,8 @@ export type StandortText = {
   stimmen: string[];
   /** Vier Fragen, die zu Stadt und Leistung passen. */
   faqs: StandortFrage[];
+  /** Optionaler Hinweis auf eine Schwesterseite, wenn Google die falsche Seite zeigt (z. B. Meta Ads statt Google Ads). */
+  querverweis?: { text: string; href: string; label: string };
 };
 
 /** Schlüssel: Slug der Standortseite (z. B. „koblenz-google-ads“). */

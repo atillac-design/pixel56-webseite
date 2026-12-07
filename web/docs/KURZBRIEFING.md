@@ -467,6 +467,32 @@ dafür noch die Meta-Ads-Seite. Wenn es am 14.12. nicht dreht: auf
 `/locations/mainz-meta-ads` einen deutlichen Link „Google Ads in Mainz“ auf
 `/locations/mainz-google-ads` setzen.
 
+**Koblenz- und Mainz-Korrektur (7.12., Auftrag des Inhabers „veränder
+erstmal alles“, lokal):** Live geprüft: `/locations/koblenz` liefert 200,
+ohne noindex, Canonical auf sich selbst, steht in der Sitemap. Technisch also
+in Ordnung; Google nimmt sie trotzdem nicht. Befund: „webdesign koblenz“
+stand im Webflow-Zeitraum im Schnitt auf 33, seit dem Relaunch um 50; drei
+Seiten konkurrierten um „Koblenz“ (Startseite, `/webdesign` mit „Webdesign
+Agentur Koblenz“ im Social-Titel und im Abschnitt 05, die Standortseite).
+Umgesetzt: Koblenz-Seite Titel „Webdesign Agentur Koblenz: Websites mit
+Anfragen“, Meta mit „Webdesigner“, Hero-Satz „Als Webdesign-Agentur aus der
+Region …“; `/webdesign` gibt das Koblenz-Signal ab (Meta „deutschlandweit“,
+Social-Titel ohne Koblenz, Abschnitt 05 „Aus der Region Koblenz“ mit Link
+„Webdesign Agentur in Koblenz“). Google-Ads-Seiten Koblenz, Mainz und Bonn
+heißen jetzt „Google Ads Agentur <Stadt>: …“, weil die Suchen „… agentur
+<stadt>“ lauten; Mainz-Text nennt „früher AdWords“ (gesucht: „adwords
+agentur mainz“ 368 Impressionen). Neues optionales Feld `querverweis` in
+`lib/standort-texte/typen.ts`, dargestellt in `StandortSeite.tsx` unter dem
+Abschnitt 02 (Stil `.standort-querverweis`); eingesetzt auf
+`mainz-meta-ads` → `mainz-google-ads`. Nebenbei sechs Meta-Beschreibungen mit
+„..“ am Ende korrigiert (Andernach, Bendorf und Mayen Social Media, Limburg,
+Limburg SEO, Montabaur SEO); `standort:check` jetzt 73 Seiten ohne Befund.
+**Beim Inhaber:** Search Console → URL-Prüfung → `/locations/koblenz`,
+`/locations/mainz-google-ads`, `/locations/koblenz-google-ads`,
+`/locations/bonn-google-ads` → „Live-URL testen“ → „Indexierung beantragen“.
+Wirkung frühestens zwei bis vier Wochen nach dem Push, Kontrolle mit dem
+Export Ende Dezember.
+
 **Vorher/nachher Livegang (23.10.), aus demselben Export:** acht Wochen vor
 dem Livegang 6,5 Klicks und 3.400 Impressionen pro Woche, vier Wochen danach
 12 Klicks (7 ohne die Testwoche 2.11.) und 5.100 Impressionen pro Woche.

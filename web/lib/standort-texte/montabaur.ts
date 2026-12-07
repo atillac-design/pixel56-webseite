@@ -190,7 +190,7 @@ export const montabaur: StadtTexte = {
 
   "montabaur-seo": {
     title: "SEO Montabaur: Gefunden im Westerwaldkreis",
-    meta: "SEO für Betriebe in Montabaur: Leistungsseiten für Kreisstadt und Verbandsgemeinden, Google-Unternehmensprofil, Technik, Bewertungen..",
+    meta: "SEO für Betriebe in Montabaur: Leistungsseiten für Kreisstadt und Verbandsgemeinden, Google-Unternehmensprofil, Technik, Bewertungen.",
     heroLine: "Die Kreisstadt wird breit gesucht.",
     heroText:
       "Weil der ganze Westerwaldkreis mit „Montabaur“ sucht, lohnt sich Suchmaschinenoptimierung hier mehr als die Einwohnerzahl vermuten lässt. Die ersten Plätze gehören heute Verzeichnissen und Anbietern aus Koblenz und Limburg mit Ortsseiten. Wir sorgen dafür, dass Montabaurer Betriebe für ihre Leistungen und ihre Region dauerhaft vorn stehen, mit Technik, Inhalten und gepflegtem Unternehmensprofil.",

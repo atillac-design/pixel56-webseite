@@ -3654,3 +3654,8 @@ body { overflow-x: clip; }
 .article-quellen ul { margin: 0; padding-left: 18px; }
 .article-quellen li { font-size: 14px; line-height: 1.6; color: var(--ink-dim); margin-bottom: 4px; }
 .article-quellen a { color: inherit; }
+
+/* Querverweis auf Standortseiten (7.12.2026): lenkt Google und Besucher zur passenden Schwesterseite. */
+.standort-querverweis { margin-top: 26px; padding: 16px 20px; border-left: 3px solid var(--accent); background: rgba(255,57,81,0.05); border-radius: 0 12px 12px 0; font-size: 16px; }
+.standort-querverweis a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.standort-querverweis a:hover { text-decoration: underline; }

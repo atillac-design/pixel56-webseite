@@ -2,11 +2,11 @@ import type { StadtTexte } from "./typen";
 
 export const koblenz: StadtTexte = {
   koblenz: {
-    title: "Webdesign Koblenz: Websites, die anfragen lassen",
-    meta: "Webdesign in Koblenz für Praxen, Kanzleien, Handwerk und Dienstleister: klare Struktur, schnelle Technik, Texte für Google. Pixel56 aus der Region Koblenz.",
+    title: "Webdesign Agentur Koblenz: Websites mit Anfragen",
+    meta: "Webdesigner aus der Region Koblenz für Praxen, Kanzleien, Handwerk und Dienstleister: klare Struktur, schnelle Technik, Texte für Google.",
     heroLine: "Für die Stadt, in der alle konkurrieren.",
     heroText:
-      "Koblenz ist das Oberzentrum zwischen Rhein und Mosel, und online ist es eng: Wer hier „Zahnarzt“, „Steuerberater“ oder „Elektriker“ sucht, bekommt mehr Treffer als in jeder anderen Stadt der Region. Wir bauen Websites für Koblenzer Betriebe, die in dieser Menge auffallen und aus Besuchern Anfragen machen.",
+      "Koblenz ist das Oberzentrum zwischen Rhein und Mosel, und online ist es eng: Wer hier „Zahnarzt“, „Steuerberater“ oder „Elektriker“ sucht, bekommt mehr Treffer als in jeder anderen Stadt der Region. Als Webdesign-Agentur aus der Region bauen wir Websites für Koblenzer Betriebe, die in dieser Menge auffallen und aus Besuchern Anfragen machen.",
     proof: ["Für Praxen, Kanzleien, Handwerk", "Mobil zuerst gedacht", "Relaunch ohne Rankingverlust", "Ein Ansprechpartner in Koblenz"],
     ort: {
       tag: "Koblenz als Markt",
@@ -64,7 +64,7 @@ export const koblenz: StadtTexte = {
   },
 
   "koblenz-google-ads": {
-    title: "Google Ads Koblenz: Anfragen aus der Suche",
+    title: "Google Ads Agentur Koblenz: Anfragen aus der Suche",
     meta: "Google Ads für Unternehmen in Koblenz: Kampagnen nach Leistung und Stadtteil, Zielseiten, Anruf-Tracking, monatliche Einordnung. Pixel56, Region Koblenz.",
     heroLine: "Oben stehen, wenn Koblenz sucht.",
     heroText:

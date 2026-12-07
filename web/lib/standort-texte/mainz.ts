@@ -70,11 +70,11 @@ export const mainz: StadtTexte = {
   },
 
   "mainz-google-ads": {
-    title: "Google Ads Mainz: Anfragen aus Rheinhessen",
-    meta: "Google Ads für Betriebe in Mainz: Kampagnen für Stadtteile und Rheinhessen, Zielseiten pro Leistung, Anrufe und Termine gemessen, Konto gehört dir.",
+    title: "Google Ads Agentur Mainz: Anfragen aus Rheinhessen",
+    meta: "Google-Ads-Agentur für Betriebe in Mainz (früher AdWords): Kampagnen für Stadtteile und Rheinhessen, Zielseiten pro Leistung, Anrufe gemessen.",
     heroLine: "Oben stehen, bevor Wiesbaden und Frankfurt mitbieten.",
     heroText:
-      "Mainz gehört zu den teuersten Werbemärkten in Rheinland-Pfalz, weil Anbieter aus Wiesbaden, Frankfurt und ganz Rhein-Main auf dieselben Begriffe bieten. Google Ads bringen deinen Betrieb genau in dem Moment nach oben, in dem jemand in Gonsenheim, Hechtsheim oder Ingelheim nach deiner Leistung sucht, und zwar mit dem Vorteil, dass du wirklich in Mainz bist. Aufbau und Betreuung übernehmen wir, besprochen wird monatlich per Video-Call.",
+      "Mainz gehört zu den teuersten Werbemärkten in Rheinland-Pfalz, weil Anbieter aus Wiesbaden, Frankfurt und ganz Rhein-Main auf dieselben Begriffe bieten. Google Ads, früher AdWords, bringen deinen Betrieb genau in dem Moment nach oben, in dem jemand in Gonsenheim, Hechtsheim oder Ingelheim nach deiner Leistung sucht, und zwar mit dem Vorteil, dass du wirklich in Mainz bist. Aufbau und Betreuung übernehmen wir, besprochen wird monatlich per Video-Call.",
     proof: ["Zielgebiet Mainz und Mainz-Bingen", "Kampagne je Leistung", "Anrufe und Termine gemessen", "Konto gehört dir"],
     ort: {
       tag: "Suchen rund um Mainz",
@@ -185,6 +185,11 @@ export const mainz: StadtTexte = {
       note: "Eine Meta-Kampagne für ein Bildungsangebot, Reels aus der Gastronomie und ein Projekt aus dem Rhein-Main-Gebiet: drei Formate, die in Mainz funktionieren.",
     },
     stimmen: ["stark-ins-neue", "lernforum-obertshausen"],
+    querverweis: {
+      text: "Du suchst eine Agentur für Anzeigen in der Google-Suche, früher AdWords? Dafür gibt es eine eigene Seite mit Suchbegriffen, Zielseiten und Anruf-Messung für Mainz und Rheinhessen.",
+      href: "/locations/mainz-google-ads",
+      label: "Google Ads Agentur in Mainz",
+    },
     faqs: [
       { q: "Instagram oder Facebook für Mainz?", a: "Studierende, Jüngere und viele Angestellte eher Instagram, Familien, Hausbesitzer und Fachkräfte in Rheinhessen eher Facebook. Meist laufen beide Kanäle an, und nach den ersten Wochen wandert das Budget dorthin, wo tatsächlich Anfragen entstehen." },
       { q: "Können wir Ingelheim, Nieder-Olm und Bingen mit bewerben?", a: "Ja. Wir legen das Zielgebiet über Orte und Postleitzahlen fest, nicht über einen Kilometerradius. Rheinhessen ist dann drin, Wiesbaden und Frankfurt bleiben draußen, solange du es so willst." },

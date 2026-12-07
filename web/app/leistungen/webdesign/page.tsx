@@ -32,10 +32,10 @@ import { googleAnzahlLautProfil, googleBewertungLautProfil } from "@/lib/google-
 export const metadata: Metadata = {
   title: "Webdesign Agentur: Websites, die Anfragen bringen",
   description:
-    "Individuelle Websites für Unternehmen in Koblenz und deutschlandweit: klare Struktur, Texte mit Suchintention, schnelle Technik, Relaunch ohne Verlust.",
+    "Individuelle Websites für kleine und mittelständische Unternehmen, deutschlandweit: klare Struktur, Texte mit Suchintention, schnelle Technik, Relaunch ohne Verlust.",
   alternates: { canonical: serviceRoutes.webdesign },
   openGraph: {
-    title: "Webdesign Agentur Koblenz: Websites, die Anfragen bringen | Pixel56",
+    title: "Webdesign Agentur: Websites, die Anfragen bringen | Pixel56",
     description:
       "Websites für kleine und mittelständische Unternehmen, die Vertrauen aufbauen und Aufträge bringen. Pixel56 aus Koblenz, deutschlandweit und in der DACH-Region.",
     url: serviceRoutes.webdesign,
@@ -432,7 +432,7 @@ export default function WebdesignPage() {
         <section className="band theme-light" id="koblenz">
           <div className="split2">
             <div className="reveal">
-              <span className="band-tag">05 — Webdesign Agentur Koblenz</span>
+              <span className="band-tag">05 — Aus der Region Koblenz</span>
               <h2 className="band-title">
                 Aus Koblenz. <em>Deutschlandweit und DACH.</em>
               </h2>
@@ -449,6 +449,9 @@ export default function WebdesignPage() {
                   Für Betriebe aus der Stadt: <Link href="/locations/koblenz">Webdesign in Koblenz</Link>, mit Projekt aus Koblenz und Antworten auf die Fragen vor dem ersten Gespräch.
                 </li>
               </ul>
+              <Link className="body-link" href="/locations/koblenz" style={{ marginRight: 28 }}>
+                Webdesign Agentur in Koblenz <ArrowIcon />
+              </Link>{" "}
               <Link className="body-link" href={routes.contact}>
                 Projekt besprechen <ArrowIcon />
               </Link>

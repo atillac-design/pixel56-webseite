@@ -251,7 +251,7 @@ export const bendorf: StadtTexte = {
 
   "bendorf-social-media": {
     title: "Social Media Bendorf: Nachbarschaft digital",
-    meta: "Social-Media-Betreuung für Betriebe in Bendorf, Sayn und Mülhofen: Drehtage vor Ort, Reels, Redaktionsplan, Community-Management..",
+    meta: "Social-Media-Betreuung für Betriebe in Bendorf, Sayn und Mülhofen: Drehtage vor Ort, Reels, Redaktionsplan, Community-Management.",
     heroLine: "Was in Sayn passiert, soll Neuwied sehen.",
     heroText:
       "Bendorfer Betriebe haben täglich Inhalte: die Werkstatt in Mülhofen, der Stand beim Fest in Sayn, die Baustelle mit Blick auf den Rhein, der neue Azubi. Wir machen daraus Kanäle, die regelmäßig laufen: Strategie, Dreh bei dir, Schnitt, Veröffentlichung und Antworten auf Nachrichten. Kurzfristig und ohne Anfahrt, weil wir um die Ecke sind.",

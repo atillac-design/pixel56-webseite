@@ -253,7 +253,7 @@ export const mayen: StadtTexte = {
 
   "mayen-social-media": {
     title: "Social Media Mayen: Eifel-Betrieb im Feed",
-    meta: "Social-Media-Betreuung für Betriebe in Mayen: Drehtage in Werkstatt, Steinbruch und Betrieb, Reels, Redaktionsplan, Community-Management..",
+    meta: "Social-Media-Betreuung für Betriebe in Mayen: Drehtage in Werkstatt, Steinbruch und Betrieb, Reels, Redaktionsplan, Community-Management.",
     heroLine: "Stein, Handwerk, Stadt.",
     heroText:
       "Mayen hat Inhalte, die anderswo inszeniert werden müssen: Basalt und Schiefer, Werkstätten mit Geschichte, Baustellen mit Eifelblick, der Lukasmarkt, die Burg. Mayener Betriebe können das täglich nutzen, und die meisten tun es nicht. Wir übernehmen alles rund um die Kanäle: Strategie, Dreh vor Ort, Schnitt, Veröffentlichung und Nachrichten.",

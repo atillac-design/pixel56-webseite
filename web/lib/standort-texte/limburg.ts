@@ -3,7 +3,7 @@ import type { StadtTexte } from "./typen";
 export const limburg: StadtTexte = {
   limburg: {
     title: "Webdesign Limburg: Websites für die Domstadt",
-    meta: "Webdesign in Limburg an der Lahn für Kanzleien, Praxen, Handwerk und Handel: klare Struktur, schnelle Technik, Texte für Google..",
+    meta: "Webdesign in Limburg an der Lahn für Kanzleien, Praxen, Handwerk und Handel: klare Struktur, schnelle Technik, Texte für Google.",
     heroLine: "Zwischen Westerwald und Taunus vorn.",
     heroText:
       "Limburg ist Kreisstadt, ICE-Halt und Einkaufsstadt für den ganzen Raum zwischen Westerwald, Taunus und Lahn, und mit Diez direkt nebenan ein Markt über die Landesgrenze hinweg. Wir bauen Websites für Limburger Unternehmen, die in diesem Umfeld gefunden und angefragt werden: klar strukturiert, schnell, mit Texten, die Google versteht. Die Zusammenarbeit läuft meist per Video-Call, Termine vor Ort nach Absprache.",
@@ -189,7 +189,7 @@ export const limburg: StadtTexte = {
 
   "limburg-seo": {
     title: "SEO Limburg: Gefunden an der Landesgrenze",
-    meta: "SEO für Betriebe in Limburg: Leistungsseiten für Kreisstadt, Diez und Landkreis, Google-Unternehmensprofil, Technik, Bewertungen..",
+    meta: "SEO für Betriebe in Limburg: Leistungsseiten für Kreisstadt, Diez und Landkreis, Google-Unternehmensprofil, Technik, Bewertungen.",
     heroLine: "Zwei Bundesländer, eine Suche.",
     heroText:
       "Limburg wird aus Hessen und Rheinland-Pfalz gesucht, und die ersten Plätze gehören heute Portalen und Anbietern aus Wiesbaden, Koblenz und Gießen mit Ortsseiten. Wir sorgen mit Suchmaschinenoptimierung dafür, dass Limburger Betriebe für ihre Leistungen, ihre Stadtteile und Diez dauerhaft vorn stehen, mit Technik, Inhalten und gepflegtem Unternehmensprofil. Die Abstimmung läuft per Video-Call.",

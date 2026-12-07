@@ -70,7 +70,7 @@ export const bonn: StadtTexte = {
   },
 
   "bonn-google-ads": {
-    title: "Google Ads Bonn: Anfragen aus Stadt und Kreis",
+    title: "Google Ads Agentur Bonn: Anfragen aus der Region",
     meta: "Google Ads für Betriebe in Bonn: Kampagnen für Stadtbezirke und Rhein-Sieg-Kreis, Zielseiten pro Leistung, Anrufe und Termine gemessen.",
     heroLine: "Oben stehen, bevor Köln mitbietet.",
     heroText:
