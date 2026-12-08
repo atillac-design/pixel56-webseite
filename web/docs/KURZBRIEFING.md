@@ -468,7 +468,7 @@ dafür noch die Meta-Ads-Seite. Wenn es am 14.12. nicht dreht: auf
 `/locations/mainz-google-ads` setzen.
 
 **Koblenz- und Mainz-Korrektur (7.12., Auftrag des Inhabers „veränder
-erstmal alles“, lokal):** Live geprüft: `/locations/koblenz` liefert 200,
+erstmal alles“, gepusht 8.12. mit 471fe05):** Live geprüft: `/locations/koblenz` liefert 200,
 ohne noindex, Canonical auf sich selbst, steht in der Sitemap. Technisch also
 in Ordnung; Google nimmt sie trotzdem nicht. Befund: „webdesign koblenz“
 stand im Webflow-Zeitraum im Schnitt auf 33, seit dem Relaunch um 50; drei
