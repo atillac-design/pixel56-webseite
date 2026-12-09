@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d14}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig,sans-serif}
+.L{position:absolute;inset:0;overflow:hidden;opacity:0}
+.dk{color:#f5f4f2;background:radial-gradient(90% 55% at 100% 100%,#4a1830 0%,rgba(74,24,48,0) 60%),radial-gradient(90% 50% at 0% 0%,#1c2550 0%,rgba(28,37,80,0) 62%),#0d0d14}
+.lt{color:#151319;background:radial-gradient(80% 45% at 100% 0%,rgba(255,57,81,.10) 0%,rgba(255,57,81,0) 60%),radial-gradient(80% 45% at 0% 100%,rgba(60,80,170,.08) 0%,rgba(60,80,170,0) 60%),#f3f0e9}
+.noise{position:absolute;inset:0;background:url(noise.png);opacity:.35;mix-blend-mode:overlay;pointer-events:none;z-index:30}
+.kk{font-size:27px;font-weight:800;letter-spacing:.17em;color:#ff3951;display:flex;align-items:center;gap:14px}
+.kk:before{content:"";width:46px;height:5px;background:#ff3951}
+h1,h2{font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:.93}
+h1 i,h2 i{font-family:Ser;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.015em}
+.hd{position:absolute;left:72px;right:60px;top:230px;z-index:10}
+.hd h2{font-size:92px;margin-top:22px}.hd h2 i{font-size:96px}
+.hd .s{font-size:36px;font-weight:500;line-height:1.3;margin-top:30px}
+.dk .s{color:#d9d6de}.lt .s{color:#3a3640}
+.s b{font-weight:800}.dk .s b{color:#fff}.lt .s b{color:#151319}
+.ft{position:absolute;left:72px;right:72px;top:1616px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:20}
+.ft img{height:38px}
+.pill{font-size:20px;font-weight:800;letter-spacing:.14em;padding:8px 16px;border-radius:999px;display:inline-block}
+.dk .pill{border:2px solid rgba(245,244,242,.4);color:#d9d6de}
+.lt .pill{border:2px solid rgba(21,19,25,.3);color:#55505c}
+
+#cov{opacity:1;background:url(img/cover-physio.jpg) center/cover}
+.ph{position:absolute;left:330px;top:720px;width:420px;height:850px;border-radius:62px;background:#151319;padding:14px;box-shadow:0 60px 120px rgba(0,0,0,.4)}
+.dk .ph{box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)}
+.sc{width:100%;height:100%;border-radius:50px;background:#fbfaf7;overflow:hidden;position:relative;color:#151319}
+.scr{position:absolute;inset:0;opacity:0}
+.sc .nb{height:96px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 14px;border-bottom:1px solid #ece7de}
+.lg{font-size:28px;font-weight:900;letter-spacing:-.03em;color:#1f4d47}.lg small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:#6b8f89;text-transform:uppercase}
+.mn{width:34px;height:20px;border-top:3px solid #1f4d47;border-bottom:3px solid #1f4d47;position:relative}.mn:after{content:"";position:absolute;left:0;right:0;top:5.5px;height:3px;background:#1f4d47}
+.in{padding:24px 26px}
+.stp{font-size:15px;font-weight:800;letter-spacing:.14em;color:#6b8f89}
+.tt{font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:6px;color:#151319}
+.vf{margin-top:18px;height:300px;border-radius:24px;background:#2a2d30;position:relative;overflow:hidden}
+.vf .mini{position:absolute;left:58px;top:36px;width:230px;height:225px;background:#fbe1e7;border-radius:6px;transform:rotate(-3deg);padding:16px}
+.vf .mini i{display:block;height:12px;border-radius:3px;background:#e6a1b1;margin-bottom:12px}
+.vf .mini i:nth-child(1){width:60%;background:#c9405b}
+.vf .cn{position:absolute;width:44px;height:44px;border:5px solid #fff}
+.vf .a{left:30px;top:22px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.vf .b{right:30px;top:22px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.vf .c2{left:30px;bottom:22px;border-right:0;border-top:0;border-radius:0 0 0 12px}.vf .d{right:30px;bottom:22px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.ok{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#1f8a5b;color:#fff;font-size:17px;font-weight:800;padding:9px 16px 9px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ok:before{content:"";width:20px;height:20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f8a5b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.q{font-size:19px;font-weight:800;margin-top:22px}
+.ch{display:flex;gap:8px;margin-top:10px}.ch span{flex:1;text-align:center;font-size:16px;font-weight:700;padding:12px 0;border-radius:12px;border:2px solid #e2ddd3;color:#3a3640}
+.ch span.on{border-color:#1f4d47;background:#e7f0ee;color:#1f4d47}
+.btn{margin-top:18px;background:#1f4d47;color:#fff;text-align:center;font-size:21px;font-weight:800;padding:18px 0;border-radius:16px}
+.hint{font-size:14.5px;color:#6b6570;text-align:center;margin-top:10px;font-weight:500}
+
+.hero{padding:30px 26px}
+.hero .eb{font-size:14px;font-weight:800;letter-spacing:.14em;color:#6b8f89}
+.hero h3{font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-top:10px;color:#1f4d47}
+.hero p{font-size:17px;color:#55505c;margin-top:12px;line-height:1.35;font-weight:500}
+.hero .img{height:250px;border-radius:24px;margin-top:20px;background:linear-gradient(135deg,#dfe9e6,#c8dad5);position:relative;overflow:hidden}
+.hero .img:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#b5ccc6;right:-60px;bottom:-90px}
+.hero .img:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#e9f0ee;left:30px;top:30px}
+.hero .chipz{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;z-index:2}
+.hero .chipz span{background:#fff;font-size:14px;font-weight:800;padding:8px 12px;border-radius:999px;color:#1f4d47}
+.bt2{display:block;margin-top:14px;text-align:center;font-size:20px;font-weight:800;padding:17px 0;border-radius:16px;border:2px solid #1f4d47;color:#1f4d47}
+.bt2.f{background:#1f4d47;color:#fff}
+.scan{position:absolute;left:30px;right:30px;height:4px;background:#5fe3a5;box-shadow:0 0 18px #5fe3a5;top:30px;opacity:0}
+.done{padding:70px 30px;text-align:center}
+.done .ring{width:120px;height:120px;border-radius:50%;margin:0 auto;background:#1f8a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80px no-repeat}
+.done h4{font-size:32px;font-weight:900;margin-top:30px;letter-spacing:-.02em}
+.done p{font-size:19px;color:#55505c;margin-top:14px;line-height:1.4;font-weight:500}
+.done .box{margin-top:26px;background:#e7f0ee;border-radius:18px;padding:18px;font-size:19px;font-weight:800;color:#1f4d47}
+/* Lockscreen */
+.lock{position:absolute;inset:0;background:linear-gradient(170deg,#2b3350,#141522);color:#fff;text-align:center;padding-top:80px}
+.lock .tm{font-size:96px;font-weight:700;letter-spacing:-.03em}
+.lock .dt{font-size:20px;font-weight:600;opacity:.8}
+.nt{margin:16px 16px 0;background:rgba(255,255,255,.14);border-radius:22px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:center;opacity:0}
+.nt .ic{width:42px;height:42px;border-radius:12px;background:#ff3951;flex:none;position:relative}
+.nt .ic:after{content:"";position:absolute;inset:11px;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.nt b{display:block;font-size:18px}.nt span{font-size:16px;opacity:.75}
+/* Hausbesuch */
+.inp{margin-top:18px;height:70px;border-radius:16px;border:2px solid #1f4d47;display:flex;align-items:center;padding:0 20px;font-size:28px;font-weight:700;letter-spacing:.06em}
+.inp .cr{width:3px;height:32px;background:#1f4d47;margin-left:3px}
+.res{margin-top:18px;border-radius:18px;padding:20px;background:#e8f5ee;opacity:0}
+.res b{display:block;font-size:22px;color:#1f8a5b}.res span{display:block;font-size:17px;color:#3a3640;margin-top:6px;line-height:1.35;font-weight:500}
+.map{margin-top:16px;height:250px;border-radius:20px;background:#e9ece6;position:relative;overflow:hidden}
+.map i{position:absolute;background:#fff;border-radius:6px}
+.map .zone{position:absolute;left:70px;top:40px;width:230px;height:170px;border-radius:50%;background:rgba(31,77,71,.16);border:3px dashed #1f4d47;opacity:0}
+.map .pin{position:absolute;left:170px;top:92px;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff3951;opacity:0}
+/* Kurse */
+.kc{margin-top:16px;border-radius:20px;border:2px solid #ece7de;padding:18px;background:#fff}
+.kc .tp{display:flex;justify-content:space-between;align-items:center}
+.kc b{font-size:23px;font-weight:900}.kc .fr{font-size:14px;font-weight:800;color:#1f8a5b;background:#e8f5ee;padding:6px 10px;border-radius:999px}
+.kc .mt{font-size:16px;color:#6b6570;margin-top:6px;font-weight:500}
+.kc .bk{margin-top:12px;text-align:center;font-size:18px;font-weight:800;padding:13px 0;border-radius:12px;background:#1f4d47;color:#fff}
+.kc .bk.ok2{background:#1f8a5b}
+.cap{position:absolute;left:72px;right:72px;top:1600px;text-align:center;font-size:30px;font-weight:800;opacity:0}
+#E{text-align:center}
+#E .pf{width:420px;height:420px;border-radius:50%;margin:300px auto 0;overflow:hidden;box-shadow:0 0 0 8px #0d0d14,0 0 0 12px #ff3951,0 40px 90px rgba(0,0,0,.5)}
+#E .pf img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+#E .kk{justify-content:center;margin-top:60px}
+#E h2{font-size:84px;margin-top:26px}#E h2 i{font-size:88px}
+#E p{font-size:36px;color:#d9d6de;margin-top:28px;font-weight:500;line-height:1.3}
+#E .btn2{display:inline-block;margin-top:46px;background:#ff3951;color:#fff;font-weight:900;font-size:44px;padding:30px 60px;border-radius:999px;box-shadow:0 24px 60px rgba(255,57,81,.4)}
+.pl{position:absolute;right:120px;top:690px;z-index:5}
+.lt .pl{background:#f3f0e9}.dk .pl{background:#0d0d14}
+</style></head><body><div id="st">
+<div class="L" id="cov"></div>
+
+<div class="L dk" id="A">
+ <div class="hd"><div class="kk">DAS PROBLEM</div><h2>Hände am Patienten. <i>Anruf verpasst.</i></h2>
+ <div class="s">Wer nicht durchkommt,<br><b>ruft die nächste Praxis an.</b></div></div>
+ <div class="ph"><div class="sc"><div class="lock"><div class="tm">10:07</div><div class="dt">Mittwoch</div>
+  <div style="height:40px"></div>
+  <div class="nt" id="n1"><div class="ic"></div><div><b>Verpasster Anruf</b><span>Mobil · 09:12</span></div></div>
+  <div class="nt" id="n2"><div class="ic"></div><div><b>Verpasster Anruf</b><span>Unbekannt · 09:41</span></div></div>
+  <div class="nt" id="n3"><div class="ic"></div><div><b>Verpasster Anruf</b><span>Mobil · 10:05</span></div></div>
+ </div></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div>
+</div>
+
+<div class="L lt" id="B">
+ <div class="hd"><div class="kk">1 / 3 · REZEPT</div><h2>Rezept rein. <i>Rückruf geplant.</i></h2>
+ <div class="s">Foto machen, Wunschzeit wählen.<br><b>Die Praxis ruft in der Pause zurück.</b></div></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div class="ph"><div class="sc">
+  <div class="scr" id="b1"><div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div><div class="hero"><div class="eb">PHYSIOTHERAPIE · HAUSBESUCHE · KURSE</div><h3>Wieder schmerzfrei bewegen.</h3><p>Rezept hochladen, wir melden uns mit einem Termin. Ohne Warteschleife.</p>
+   <div class="img"><div class="chipz"><span>Alle Kassen</span><span>Privat</span></div></div>
+   <div class="bt2 f" id="bh">Rezept hochladen</div><div class="bt2">Hausbesuch prüfen</div></div></div>
+  <div class="scr" id="b2"><div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div><div class="in"><div class="stp">SCHRITT 1 VON 2</div><div class="tt">Rezept hochladen</div>
+   <div class="vf"><div class="mini"><i></i><i></i><i style="width:80%"></i><i></i><i style="width:70%"></i><i></i></div>
+   <div class="cn a"></div><div class="cn b"></div><div class="cn c2"></div><div class="cn d"></div><div class="scan" id="scan"></div><div class="ok" id="ok">Rezept erkannt</div></div>
+   <div class="q">Wann passt es dir?</div>
+   <div class="ch"><span id="vm">Vormittag</span><span>Mittag</span><span>Abend</span></div>
+   <div class="btn" id="ta">Termin anfragen</div><div class="hint">Rückruf in der nächsten Behandlungspause</div></div></div>
+  <div class="scr" id="b3"><div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div><div class="done"><div class="ring"></div><h4>Danke, Anna!</h4><p>Dein Rezept ist da. Wir rufen dich in unserer nächsten Pause zurück.</p><div class="box">Heute, 12:00–13:00 Uhr</div></div></div>
+ </div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="L dk" id="C">
+ <div class="hd"><div class="kk">2 / 3 · HAUSBESUCH</div><h2>Kommt ihr <i>auch zu mir?</i></h2>
+ <div class="s">Postleitzahl eingeben.<br><b>Antwort sofort, ohne Anruf.</b></div></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div class="ph"><div class="sc"><div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div><div class="in"><div class="stp">HAUSBESUCHE</div><div class="tt">Kommen wir zu dir?</div>
+  <div class="inp"><span id="plz"></span><span class="cr" id="cr"></span></div>
+  <div class="map"><i style="left:-20px;top:120px;width:460px;height:14px;transform:rotate(-8deg)"></i><i style="left:150px;top:-20px;width:14px;height:300px;transform:rotate(12deg)"></i><i style="left:-20px;top:40px;width:300px;height:10px;transform:rotate(20deg)"></i><div class="zone" id="zone"></div><div class="pin" id="pin"></div></div>
+  <div class="res" id="res"><b>Ja, wir kommen zu dir.</b><span>Hausbesuche dienstags und donnerstags. Rezept mit „Hausbesuch: ja“ genügt.</span></div>
+ </div></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div>
+</div>
+
+<div class="L lt" id="D">
+ <div class="hd"><div class="kk">3 / 3 · KURSE</div><h2>Rückenschule <i>direkt buchen.</i></h2>
+ <div class="s">Freie Plätze sehen, online buchen.<br><b>Ohne Telefon, ohne Liste an der Theke.</b></div></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div class="ph"><div class="sc"><div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div><div class="in"><div class="stp">KURSE FÜR SELBSTZAHLER</div><div class="tt">Kurse buchen</div>
+  <div class="kc" id="k1"><div class="tp"><b>Rückenschule</b><span class="fr" id="fr1">3 Plätze frei</span></div><div class="mt">Dienstag · 18:00 · 8 Termine</div><div class="bk" id="bk1">Platz buchen</div></div>
+  <div class="kc"><div class="tp"><b>Pilates</b><span class="fr">5 Plätze frei</span></div><div class="mt">Donnerstag · 19:00 · 10 Termine</div><div class="bk">Platz buchen</div></div>
+  <div class="kc"><div class="tp"><b>Faszientraining</b><span class="fr">2 Plätze frei</span></div><div class="mt">Samstag · 10:00 · 6 Termine</div><div class="bk">Platz buchen</div></div>
+ </div></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="L dk" id="E"><div class="pf"><img src="team-atilla.webp"></div><div class="kk">ATILLA · PIXEL56</div>
+ <h2>So eine Seite <i>für deine Praxis?</i></h2><p>In 15 Minuten schauen wir,<br>was deine Website abnehmen kann.</p><div class="btn2">Kostenloses Erstgespräch</div>
+ <p style="font-size:28px;margin-top:22px;color:#a9a4b0">15 Minuten · unverbindlich</p>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div>
+</div>
+<div id="tap"></div>
+</div><script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=26;
+window.ready=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));return true};
+const SC=[['A',2.7,7.0],['B',6.6,13.6],['C',13.2,18.4],['D',18.0,22.6],['E',22.2,99]];
+function hd(id,t,a){const h=document.querySelector('#'+id+' .hd');if(!h)return;const k=eo(p(t,a+.15,a+.75));h.style.opacity=k;h.style.transform=`translateY(${(1-k)*40}px)`}
+function ph(id,t,a){const e=document.querySelector('#'+id+' .ph');const k=eo(p(t,a+.2,a+.9));e.style.transform=`translateY(${(1-k)*180}px)`}
+function tapAt(el,t,t0){const k=p(t,t0,t0+.5);if(k<=0||k>=1)return;const b=$(el).getBoundingClientRect();const e=$('tap');e.style.left=(b.left+b.width/2)+'px';e.style.top=(b.top+b.height/2)+'px';e.style.opacity=1-k;e.style.transform=`scale(${.5+k*.9})`}
+function show(ids,t,ts){ids.forEach((id,i)=>{const a=ts[i],b=ts[i+1]??999;$(id).style.opacity=eio(p(t,a,a+.3))*(1-eio(p(t,b,b+.3)));})}
+window.render=t=>{
+  $('tap').style.opacity=0;
+  const co=eio(p(t,2.7,3.2));$('cov').style.opacity=1-co;$('cov').style.transform=`scale(${1+.03*Math.min(t,3.2)/3.2})`;
+  for(const [id,a,b] of SC){const i=eio(p(t,a,a+.5)),o=eio(p(t,b-.4,b));$(id).style.opacity=i*(1-o);hd(id,t,a);if(id!=='E')ph(id,t,a)}
+  // A: verpasste Anrufe
+  [['n1',3.8],['n2',4.6],['n3',5.4]].forEach(([id,a])=>{const k=eo(p(t,a,a+.4));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*-30}px) scale(${.95+.05*k})`});
+  // B: Startseite -> Scan -> Bestätigung
+  show(['b1','b2','b3'],t,[6.6,8.4,12.0]);
+  tapAt('bh',t,8.0);
+  const sk=p(t,8.8,10.0);$('scan').style.opacity=sk>0&&sk<1?1:0;$('scan').style.top=(30+sk*230)+'px';
+  $('ok').style.opacity=eo(p(t,10.0,10.3));
+  if(t>10.8){$('vm').className='on'}else{$('vm').className=''}
+  tapAt('vm',t,10.6);tapAt('ta',t,11.5);
+  // C: PLZ
+  const z='50667';$('plz').textContent=z.slice(0,Math.round(z.length*p(t,14.2,15.2)));
+  $('cr').style.opacity=t<15.4?(Math.floor(t*3)%2?0:1):0;
+  $('zone').style.opacity=eo(p(t,15.4,15.8));$('pin').style.opacity=eo(p(t,15.6,15.9));
+  const rk=eo(p(t,15.9,16.4));$('res').style.opacity=rk;$('res').style.transform=`translateY(${(1-rk)*20}px)`;
+  // D: Kurs buchen
+  tapAt('bk1',t,20.2);
+  if(t>=20.5){$('bk1').textContent='Platz reserviert';$('bk1').className='bk ok2';$('fr1').textContent='2 Plätze frei'}else{$('bk1').textContent='Platz buchen';$('bk1').className='bk';$('fr1').textContent='3 Plätze frei'}
+  // E
+  document.querySelector('#E .pf').style.transform=`translateY(${(1-eo(p(t,22.2,23.2)))*70}px)`;
+  document.querySelector('#E .btn2').style.transform=`scale(${eo(p(t,22.8,23.4))*(1+.025*Math.sin(Math.max(0,t-23.6)*4))})`;
+};
+</script></body></html>

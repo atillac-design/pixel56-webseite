@@ -1,0 +1,81 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig;color:#151319;
+ background:radial-gradient(70% 40% at 100% 8%,rgba(255,57,81,.13) 0%,rgba(255,57,81,0) 70%),radial-gradient(80% 45% at 0% 95%,rgba(60,80,170,.12) 0%,rgba(60,80,170,0) 70%),linear-gradient(180deg,#f3f0e9,#ebe5d9)}
+.kk{position:absolute;left:72px;top:290px;font-size:27px;font-weight:800;letter-spacing:.17em;color:#ff3951;display:flex;align-items:center;gap:14px}
+.kk:before{content:"";width:46px;height:5px;background:#ff3951}
+h1{position:absolute;left:72px;right:60px;top:346px;font-size:110px;font-weight:900;line-height:.93;letter-spacing:-.04em;text-transform:uppercase}
+h1 i{display:block;margin-top:14px;font-family:Ser;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.02em;font-size:84px}
+.sub{position:absolute;left:72px;top:600px;font-size:38px;font-weight:500;color:#3a3640;line-height:1.25}
+.sub b{font-weight:800;color:#151319}
+/* Rezept */
+.rz{position:absolute;left:60px;top:800px;width:540px;height:720px;background:#fbe1e7;border-radius:10px;transform:rotate(-8deg);box-shadow:0 40px 80px rgba(21,19,25,.18),0 2px 0 rgba(0,0,0,.04);padding:34px 34px;color:#b8324d;font-size:17px;font-weight:700;letter-spacing:.02em}
+.rz .t{font-size:30px;font-weight:900;color:#a3243f;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:flex-end}
+.rz .t span{font-size:44px;border:3px solid #c9405b;border-radius:8px;padding:0 12px;line-height:1.1}
+.rz .bx{border:2px solid #d9607a;border-radius:6px;padding:10px 12px;margin-top:14px}
+.rz .bx b{display:block;color:#2c2a33;font-family:'Courier New',monospace;font-size:24px;font-weight:700;margin-top:6px;letter-spacing:0}
+.rz .row{display:flex;gap:14px}.rz .row .bx{flex:1}
+.rz .st{position:absolute;left:40px;bottom:46px;width:190px;height:110px;border:4px solid rgba(60,80,170,.55);border-radius:10px;color:rgba(60,80,170,.7);font-size:17px;font-weight:800;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(-6deg);text-align:center;line-height:1.3}
+/* Phone */
+.ph{position:absolute;left:530px;top:730px;width:420px;height:830px;border-radius:64px;background:#151319;padding:14px;transform:rotate(4deg);box-shadow:0 60px 120px rgba(21,19,25,.35)}
+.sc{width:100%;height:100%;border-radius:52px;background:#fbfaf7;overflow:hidden;position:relative}
+.sc .nb{height:96px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 14px;border-bottom:1px solid #ece7de}
+.lg{font-size:28px;font-weight:900;letter-spacing:-.03em;color:#1f4d47}.lg small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:#6b8f89;text-transform:uppercase}
+.mn{width:34px;height:20px;border-top:3px solid #1f4d47;border-bottom:3px solid #1f4d47;position:relative}.mn:after{content:"";position:absolute;left:0;right:0;top:5.5px;height:3px;background:#1f4d47}
+.in{padding:24px 26px}
+.stp{font-size:15px;font-weight:800;letter-spacing:.14em;color:#6b8f89}
+.tt{font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:6px;color:#151319}
+.vf{margin-top:18px;height:300px;border-radius:24px;background:#2a2d30;position:relative;overflow:hidden}
+.vf .mini{position:absolute;left:58px;top:36px;width:230px;height:225px;background:#fbe1e7;border-radius:6px;transform:rotate(-3deg);padding:16px}
+.vf .mini i{display:block;height:12px;border-radius:3px;background:#e6a1b1;margin-bottom:12px}
+.vf .mini i:nth-child(1){width:60%;background:#c9405b}
+.vf .cn{position:absolute;width:44px;height:44px;border:5px solid #fff}
+.vf .a{left:30px;top:22px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.vf .b{right:30px;top:22px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.vf .c2{left:30px;bottom:22px;border-right:0;border-top:0;border-radius:0 0 0 12px}.vf .d{right:30px;bottom:22px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.ok{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#1f8a5b;color:#fff;font-size:17px;font-weight:800;padding:9px 16px 9px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ok:before{content:"";width:20px;height:20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f8a5b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.q{font-size:19px;font-weight:800;margin-top:22px}
+.ch{display:flex;gap:8px;margin-top:10px}.ch span{flex:1;text-align:center;font-size:16px;font-weight:700;padding:12px 0;border-radius:12px;border:2px solid #e2ddd3;color:#3a3640}
+.ch span.on{border-color:#1f4d47;background:#e7f0ee;color:#1f4d47}
+.btn{margin-top:18px;background:#1f4d47;color:#fff;text-align:center;font-size:21px;font-weight:800;padding:18px 0;border-radius:16px}
+.hint{font-size:14.5px;color:#6b6570;text-align:center;margin-top:10px;font-weight:500}
+.pill{position:absolute;left:860px;top:705px;transform:rotate(4deg);font-size:20px;font-weight:800;letter-spacing:.14em;padding:8px 16px;border-radius:999px;border:2px solid rgba(21,19,25,.3);color:#55505c;background:#f3f0e9}
+.ft{position:absolute;left:72px;right:72px;top:1616px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:5}
+.ft img{height:38px}
+</style></head><body><div id="c">
+<div class="kk">WEBSITE-IDEE · PHYSIOTHERAPIE</div>
+<h1>Du behandelst. <i>Das Telefon klingelt.</i></h1>
+<div class="sub">So nimmt deine Website Rezepte an,<br><b>während du arbeitest.</b></div>
+
+<div class="rz">
+ <div class="t">Heilmittelverordnung<span>13</span></div>
+ <div class="bx">Krankenkasse bzw. Kostenträger<b>BKK Muster</b></div>
+ <div class="bx">Name, Vorname des Versicherten<b>Muster, Anna</b></div>
+ <div class="row"><div class="bx">Heilmittel<b>KG</b></div><div class="bx">Einheiten<b>6</b></div></div>
+ <div class="row"><div class="bx">Frequenz<b>1–2 × wö.</b></div><div class="bx">ICD-10<b>M54.5</b></div></div>
+ <div class="bx">Behandlungsrelevante Diagnose<b>Rückenschmerz</b></div>
+ <div class="st">PRAXIS<br>DR. MED. BEISPIEL</div>
+</div>
+
+<div class="ph"><div class="sc">
+ <div class="nb"><div class="lg">kernform<small>Physiotherapie</small></div><div class="mn"></div></div>
+ <div class="in">
+  <div class="stp">SCHRITT 1 VON 2</div>
+  <div class="tt">Rezept hochladen</div>
+  <div class="vf"><div class="mini"><i></i><i></i><i style="width:80%"></i><i></i><i style="width:70%"></i><i></i></div>
+   <div class="cn a"></div><div class="cn b"></div><div class="cn c2"></div><div class="cn d"></div><div class="ok">Rezept erkannt</div></div>
+  <div class="q">Wann passt es dir?</div>
+  <div class="ch"><span class="on">Vormittag</span><span>Mittag</span><span>Abend</span></div>
+  <div class="btn">Termin anfragen</div>
+  <div class="hint">Rückruf in der nächsten Behandlungspause</div>
+ </div>
+</div></div>
+<div class="pill">BEISPIEL</div>
+<div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56-dunkel.webp"></div>
+</div></body></html>
