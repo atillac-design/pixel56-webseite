@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+@font-face{font-family:Ser;font-style:italic;font-weight:500;src:url(/node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0d14}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig,sans-serif}
+.L{position:absolute;inset:0;overflow:hidden;opacity:0}
+.dk{color:#f5f4f2;background:radial-gradient(90% 55% at 100% 100%,#4a1830 0%,rgba(74,24,48,0) 60%),radial-gradient(90% 50% at 0% 0%,#1c2550 0%,rgba(28,37,80,0) 62%),#0d0d14}
+.lt{color:#151319;background:radial-gradient(80% 45% at 100% 0%,rgba(255,57,81,.10) 0%,rgba(255,57,81,0) 60%),radial-gradient(80% 45% at 0% 100%,rgba(60,80,170,.08) 0%,rgba(60,80,170,0) 60%),#f3f0e9}
+.noise{position:absolute;inset:0;background:url(noise.png);opacity:.35;mix-blend-mode:overlay;pointer-events:none;z-index:30}
+.kk{font-size:27px;font-weight:800;letter-spacing:.17em;color:#ff3951;display:flex;align-items:center;gap:14px}
+.kk:before{content:"";width:46px;height:5px;background:#ff3951}
+h1,h2{font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:.93}
+h1 i,h2 i{font-family:Ser;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.015em}
+.hd{position:absolute;left:72px;right:60px;top:230px;z-index:10}
+.hd h2{font-size:92px;margin-top:22px}.hd h2 i{font-size:96px}
+.hd .s{font-size:36px;font-weight:500;line-height:1.3;margin-top:30px}
+.dk .s{color:#d9d6de}.lt .s{color:#3a3640}
+.s b{font-weight:800}.dk .s b{color:#fff}.lt .s b{color:#151319}
+.ft{position:absolute;left:72px;right:72px;top:1616px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:20}
+.ft img{height:38px}
+.pill{font-size:20px;font-weight:800;letter-spacing:.14em;padding:8px 16px;border-radius:999px;display:inline-block}
+.dk .pill{border:2px solid rgba(245,244,242,.4);color:#d9d6de}
+.lt .pill{border:2px solid rgba(21,19,25,.3);color:#55505c}
+
+#cov{opacity:1;background:url(img/cover-check.jpg) center/cover}
+.br{position:absolute;left:50px;top:760px;width:980px;height:720px;border-radius:28px;background:#fff;box-shadow:0 50px 110px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;color:#151319}
+.lt .br{box-shadow:0 50px 110px rgba(21,19,25,.22),0 0 0 1px rgba(21,19,25,.06)}
+.bar{height:56px;background:#efece6;display:flex;align-items:center;gap:10px;padding:0 22px}
+.bar i{width:14px;height:14px;border-radius:50%;background:#d6d1c8}
+.url{margin-left:16px;flex:1;height:34px;border-radius:10px;background:#fff;font-size:17px;color:#7a7480;display:flex;align-items:center;padding:0 16px;font-weight:600}
+.pg{position:absolute;left:0;right:0;top:56px;bottom:0;overflow:hidden}
+/* alt */
+.old .snav{display:flex;justify-content:space-between;align-items:center;padding:20px 36px;border-bottom:1px solid #eee}
+.old .slogo{font-family:Georgia,serif;font-size:26px;color:#355e9c;font-weight:700}
+.old .smenu{display:flex;gap:22px;font-size:16px;color:#556;font-weight:600}
+.old .shero{display:flex;gap:30px;padding:36px}
+.old .stxt{flex:1}
+.old h3{font-family:Georgia,serif;font-size:42px;color:#355e9c;font-weight:400;line-height:1.15;position:relative}
+.old p{font-size:17px;color:#666;line-height:1.55;margin-top:16px}
+.old .stock{width:360px;height:270px;border-radius:6px;background:linear-gradient(135deg,#b9cbe6,#8fa9d4);position:relative}
+.old .stock:after{content:'';position:absolute;z-index:1;left:120px;top:90px;width:120px;height:90px;border:6px solid rgba(255,255,255,.8);border-radius:10px}
+.old .sfoot{position:absolute;left:36px;top:600px;font-size:15px;color:#999}
+/* neu */
+.new{background:#fbfaf7}
+.new .nnav{display:flex;justify-content:space-between;align-items:center;padding:18px 36px}
+.new .nlogo{font-size:26px;font-weight:900;letter-spacing:-.03em;color:#1e3a5f}.new .nlogo span{color:#e0a43a}
+.new .nmenu{display:flex;gap:22px;font-size:15px;color:#3a3640;font-weight:700;align-items:center}
+.new .nbtn{background:#1e3a5f;color:#fff;padding:12px 18px;border-radius:12px}
+.new .nhero{display:flex;gap:28px;padding:22px 36px}
+.new .ntxt{flex:1;padding-top:16px}
+.new .ek{font-size:14px;font-weight:800;letter-spacing:.14em;color:#e0a43a}
+.new h4{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-top:10px;color:#1e3a5f}
+.new .np{font-size:17px;color:#55505c;margin-top:14px;line-height:1.4;font-weight:500}
+.new .cta{display:flex;gap:10px;margin-top:20px}.new .cta span{font-size:17px;font-weight:800;padding:15px 20px;border-radius:14px;border:2px solid #1e3a5f;color:#1e3a5f}
+.new .cta span.f{background:#e0a43a;border-color:#e0a43a;color:#1e3a5f}
+.new .trust{display:flex;gap:18px;margin-top:18px;font-size:14px;font-weight:700;color:#55505c}
+.new .foto{width:400px;height:430px;border-radius:24px;background:url(img/maler-foto.jpg) 52% 55%/cover;flex:none}
+.new .nstrip{display:flex;gap:14px;padding:6px 36px}.new .nstrip div{flex:1;height:120px;border-radius:16px;background:#ece7de;font-size:15px;font-weight:800;color:#1e3a5f;padding:16px}
+/* Animations-Elemente */
+.strike{position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:#ff3951;border-radius:3px;transform-origin:0 50%;transform:scaleX(0)}
+.swap{position:absolute;inset:0;opacity:0}
+.wipe{position:absolute;inset:0;z-index:2;background:url(img/maler-foto.jpg) 52% 55%/cover;clip-path:inset(0 100% 0 0)}
+.mk{position:absolute;border:5px solid #ff3951;border-radius:50%;opacity:0}
+.tag2{position:absolute;font-size:22px;font-weight:900;letter-spacing:.14em;padding:8px 16px;border-radius:999px;z-index:5}
+.tag2.v{background:#151319;color:#fff}.tag2.n{background:#ff3951;color:#fff}
+.slid{position:absolute;top:0;bottom:0;width:6px;background:#ff3951;box-shadow:0 0 20px rgba(255,57,81,.6);z-index:4}
+.slid:after{content:"";position:absolute;left:-27px;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:#ff3951;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+/* Handy */
+.ph{position:absolute;left:330px;top:720px;width:420px;height:840px;border-radius:60px;background:#000;padding:13px;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.14)}
+.sc{width:100%;height:100%;border-radius:48px;background:#fbfaf7;overflow:hidden;position:relative}
+.m .nnav{display:flex;justify-content:space-between;align-items:center;padding:56px 22px 12px}
+.m .nlogo{font-size:22px;font-weight:900;color:#1e3a5f}.m .nlogo span{color:#e0a43a}
+.m .ek{font-size:12px;font-weight:800;letter-spacing:.14em;color:#e0a43a;padding:0 22px;margin-top:8px}
+.m h4{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:#1e3a5f;padding:0 22px;margin-top:6px}
+.m .foto{height:250px;margin:16px 22px 0;border-radius:18px;background:url(img/maler-foto.jpg) 52% 55%/cover}
+.m .tiny{position:absolute;left:22px;bottom:30px;font-size:12px;color:#999}
+.m .bigbtn{margin:16px 22px 0;background:#e0a43a;color:#1e3a5f;text-align:center;font-size:19px;font-weight:900;padding:16px 0;border-radius:14px;opacity:0}
+.sticky{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 16px 26px;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.1);transform:translateY(120%)}
+.sticky span{flex:1;text-align:center;font-size:17px;font-weight:900;padding:15px 0;border-radius:14px;background:#1e3a5f;color:#fff}
+.sticky span.w{background:#25a85a}
+#E{text-align:center}
+#E .pf{width:420px;height:420px;border-radius:50%;margin:300px auto 0;overflow:hidden;box-shadow:0 0 0 8px #0d0d14,0 0 0 12px #ff3951,0 40px 90px rgba(0,0,0,.5)}
+#E .pf img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+#E .kk{justify-content:center;margin-top:60px}
+#E h2{font-size:84px;margin-top:26px}#E h2 i{font-size:88px}
+#E p{font-size:36px;color:#d9d6de;margin-top:28px;font-weight:500;line-height:1.3}
+#E p b{color:#fff}
+#E .btn2{display:inline-block;margin-top:40px;background:#ff3951;color:#fff;font-weight:900;font-size:44px;padding:30px 60px;border-radius:999px;box-shadow:0 24px 60px rgba(255,57,81,.4)}
+.pl{position:absolute;right:60px;top:700px;z-index:5}.lt .pl{background:#f3f0e9}.dk .pl{background:#0d0d14}
+</style></head><body><div id="st"><div class="L" id="cov"></div>
+<div class="L dk" id="A">
+ <div class="hd"><div class="kk">ÄNDERUNG 1 · ÜBERSCHRIFT</div><h2>Sag, was du machst. <i>Nicht „Hallo“.</i></h2>
+ <div class="s">Der Besucher entscheidet in Sekunden, ob er bleibt.<br><b>„Herzlich willkommen“ sagt ihm nichts.</b></div></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div id="Ab"><div class="br"><div class="bar"><i></i><i></i><i></i><div class="url">www.malerbetrieb-beispiel.de</div></div><div class="pg"><div class="old"><div class="snav"><div class="slogo">Malerbetrieb Muster</div><div class="smenu"><span>Home</span><span>Über uns</span><span>Leistungen</span><span>Kontakt</span></div></div>
+<div class="shero"><div class="stxt"><h3 id="h3a">Herzlich willkommen auf unserer Homepage!<div class="strike" id="sk"></div></h3><p>Wir sind ein traditionsreicher Familienbetrieb und freuen uns, dass Sie den Weg zu uns gefunden haben. Gerne stehen wir Ihnen für Fragen zur Verfügung.</p></div><div class="stock"></div></div>
+<div class="sfoot">Tel. 0123 / 456789 · Impressum · Datenschutz</div></div></div></div></div>
+ <div id="An" style="opacity:0"><div class="br"><div class="bar"><i></i><i></i><i></i><div class="url">www.malerbetrieb-beispiel.de</div></div><div class="pg"><div class="new" style="padding:40px 36px"><div class="ek" style="font-size:16px">MALERARBEITEN · INNEN & AUSSEN</div><h4 style="font-size:64px;margin-top:14px">Frische Wände.<br>Sauber übergeben.</h4><div class="np" style="font-size:22px;margin-top:20px">Festpreis-Angebot in 48 Stunden.<br>Wir decken ab, streichen und räumen wieder auf.</div></div></div></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div></div>
+<div class="L lt" id="B">
+ <div class="hd"><div class="kk">ÄNDERUNG 2 · FOTO</div><h2>Zeig deine Arbeit. <i>Kein Platzhalter.</i></h2>
+ <div class="s">Ein echtes Foto vom letzten Auftrag<br><b>sagt mehr als jeder Text.</b></div></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div class="br"><div class="bar"><i></i><i></i><i></i><div class="url">www.malerbetrieb-beispiel.de</div></div><div class="pg"><div class="old"><div class="snav"><div class="slogo">Malerbetrieb Muster</div><div class="smenu"><span>Home</span><span>Über uns</span><span>Leistungen</span><span>Kontakt</span></div></div>
+<div class="shero"><div class="stxt"><h3>Herzlich willkommen auf unserer Homepage!</h3><p>Wir sind ein traditionsreicher Familienbetrieb und freuen uns, dass Sie den Weg zu uns gefunden haben. Gerne stehen wir Ihnen für Fragen zur Verfügung.</p></div><div class="stock" id="stk"><div class="wipe" id="wp"></div></div></div>
+<div class="sfoot">Tel. 0123 / 456789 · Impressum · Datenschutz</div></div></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56-dunkel.webp"></div></div>
+<div class="L dk" id="C">
+ <div class="hd"><div class="kk">ÄNDERUNG 3 · BUTTON</div><h2>Anfrage mit einem Tipp. <i>Oben, nicht unten.</i></h2></div>
+ <div class="pill pl">BEISPIEL</div>
+ <div class="ph"><div class="sc m"><div class="nnav"><div class="nlogo">Muster<span>.</span>Maler</div></div><div class="ek">MALERARBEITEN</div><h4>Frische Wände. Sauber übergeben.</h4><div class="foto"></div><div class="bigbtn" id="bb">Angebot anfragen</div><div class="tiny" id="tn">Tel. 0123 / 456789 · Impressum</div>
+  <div class="sticky" id="stc"><span>Anrufen</span><span class="w">WhatsApp</span></div></div></div>
+ <div class="mk" id="mk3" style="left:340px;top:1480px;width:260px;height:70px"></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div></div>
+<div class="L lt" id="D">
+ <div class="hd"><div class="kk">VORHER / NACHHER</div><h2>Gleicher Betrieb. <i>Andere Wirkung.</i></h2></div>
+ <div class="br" style="padding:0"><div class="bar"><i></i><i></i><i></i><div class="url">www.malerbetrieb-beispiel.de</div></div>
+  <div class="pg"><div class="new"><div class="nnav"><div class="nlogo">Muster<span>.</span>Malerbetrieb</div><div class="nmenu"><span>Leistungen</span><span>Projekte</span><span>Team</span><span class="nbtn">Angebot anfragen</span></div></div>
+<div class="nhero"><div class="ntxt"><div class="ek">MALERARBEITEN · INNEN & AUSSEN</div><h4>Frische Wände. Sauber übergeben.</h4><div class="np">Festpreis-Angebot in 48 Stunden. Wir decken ab, streichen und räumen wieder auf.</div>
+<div class="cta"><span class="f">Angebot anfragen</span><span>Anrufen</span></div><div class="trust"><span>Meisterbetrieb</span><span>Festpreis</span><span>Termintreue</span></div></div><div class="foto"></div></div>
+<div class="nstrip"><div>Innenanstrich</div><div>Fassade</div><div>Tapeten</div></div></div></div><div class="pg" id="oldov" style="background:#fff"><div class="old"><div class="snav"><div class="slogo">Malerbetrieb Muster</div><div class="smenu"><span>Home</span><span>Über uns</span><span>Leistungen</span><span>Kontakt</span></div></div>
+<div class="shero"><div class="stxt"><h3>Herzlich willkommen auf unserer Homepage!</h3><p>Wir sind ein traditionsreicher Familienbetrieb und freuen uns, dass Sie den Weg zu uns gefunden haben. Gerne stehen wir Ihnen für Fragen zur Verfügung.</p></div><div class="stock"></div></div>
+<div class="sfoot">Tel. 0123 / 456789 · Impressum · Datenschutz</div></div></div><div class="slid" id="sld"></div>
+  <div class="tag2 v" style="left:20px;top:76px">VORHER</div><div class="tag2 n" style="right:20px;top:76px">NACHHER</div></div>
+ <div class="pill pl" style="top:690px">BEISPIEL</div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56-dunkel.webp"></div></div>
+<div class="L dk" id="E"><div class="pf"><img src="team-atilla.webp"></div><div class="kk">ATILLA · PIXEL56</div>
+ <h2>Soll ich mir <i>deine anschauen?</i></h2><p>Kommentiere <b>„CHECK“</b>.<br>Du bekommst 3 konkrete Änderungen.</p><div class="btn2">Oder: Kostenloses Erstgespräch</div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="logo-pixel56.webp"></div><div class="noise"></div></div>
+<div id="tap"></div></div><script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.DURATION=25;
+window.ready=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));for(const s of ['img/cover-check.jpg','img/maler-foto.jpg']){const i=new Image();i.src=s;await i.decode().catch(()=>0)}return true};
+const SC=[['A',2.7,7.4],['B',7.0,11.6],['C',11.2,15.8],['D',15.4,20.2],['E',19.8,99]];
+function hd(id,t,a){const h=document.querySelector('#'+id+' .hd');if(!h)return;const k=eo(p(t,a+.15,a+.75));h.style.opacity=k;h.style.transform=`translateY(${(1-k)*40}px)`}
+function tapAt(el,t,t0){const k=p(t,t0,t0+.5);if(k<=0||k>=1)return;const b=$(el).getBoundingClientRect();const e=$('tap');e.style.left=(b.left+b.width/2)+'px';e.style.top=(b.top+b.height/2)+'px';e.style.opacity=1-k;e.style.transform=`scale(${.5+k*.9})`}
+window.render=t=>{
+  $('tap').style.opacity=0;
+  const co=eio(p(t,2.7,3.2));$('cov').style.opacity=1-co;$('cov').style.transform=`scale(${1+.03*Math.min(t,3.2)/3.2})`;
+  for(const [id,a,b] of SC){const i=eio(p(t,a,a+.5)),o=eio(p(t,b-.4,b));$(id).style.opacity=i*(1-o);hd(id,t,a)}
+  // A
+  const ka=eo(p(t,2.9,3.6));$('Ab').style.transform=`translateY(${(1-ka)*160}px)`;
+  $('sk').style.transform=`scaleX(${eo(p(t,4.0,4.6))})`;
+  const sw=eio(p(t,5.2,5.7));$('Ab').style.opacity=1-sw;$('An').style.opacity=sw;$('An').style.transform=`translateY(${(1-sw)*20}px)`;
+  // B
+  const kb=eo(p(t,7.2,7.9));document.querySelector('#B .br').style.transform=`translateY(${(1-kb)*160}px)`;
+  const w=eio(p(t,8.8,9.8));$('wp').style.clipPath=`inset(0 ${100-w*100}% 0 0)`;
+  // C
+  const kc=eo(p(t,11.4,12.1));document.querySelector('#C .ph').style.transform=`translateY(${(1-kc)*160}px)`;
+  $('mk3').style.opacity=eo(p(t,12.4,12.7))*(1-eio(p(t,13.3,13.6)));
+  $('tn').style.opacity=1-eio(p(t,13.3,13.6));
+  const bb=eo(p(t,13.4,13.9));$('bb').style.opacity=bb;$('bb').style.transform=`scale(${.9+.1*bb})`;
+  $('stc').style.transform=`translateY(${(1-eo(p(t,13.8,14.4)))*120}%)`;
+  tapAt('bb',t,14.8);
+  // D: Schieberegler
+  const kd=eo(p(t,15.6,16.3));document.querySelector('#D .br').style.transform=`translateY(${(1-kd)*160}px)`;
+  const s=eio(p(t,16.8,18.8));const x=980*(1-s)+60*s;$('oldov').style.clipPath=`inset(0 ${980-x}px 0 0)`;$('sld').style.left=(x-3)+'px';
+  // E
+  document.querySelector('#E .pf').style.transform=`translateY(${(1-eo(p(t,19.8,20.8)))*70}px)`;
+  document.querySelector('#E .btn2').style.transform=`scale(${eo(p(t,20.4,21.0))})`;
+};
+</script></body></html>
