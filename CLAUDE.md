@@ -59,7 +59,7 @@ harmlos; Server als eigenen Hintergrundbefehl starten.
 ## Wo was liegt (`web/`)
 
 - `app/` Seiten: `/` Start, `/leistungen/*` (8 Leistungen), `/projekte/[slug]`
-  (17 Fallstudien), `/standorte/*` (13 indexierbar, Rest noindex), `/blog`,
+  (18 Fallstudien), `/standorte/*` (15 Städte indexierbar, Rest noindex), `/blog`,
   `/ressourcen`, `/kontakt`, `/ueber-uns`, `/karriere`, `/website-check`.
 - `lib/projekte.ts` Fallstudien (Felder u. a. `website`, `galerieAnzeigen`),
   `lib/google-bewertungen.ts` (`googleAuswahl`, `holeGoogleStand()`),

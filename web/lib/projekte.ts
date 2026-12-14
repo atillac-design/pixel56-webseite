@@ -98,6 +98,49 @@ export const fallstudien: Fallstudie[] = [
     },
   },
   {
+    slug: "main-sprache",
+    kunde: "Main-Sprache",
+    branche: "Bildung & Sprache",
+    jahr: "2026",
+    tags: ["Webdesign", "Logo", "Landingpage", "Domain & Hosting"],
+    website: "https://main-sprache.de",
+    bild: "/bilder/projekt-main-sprache.webp",
+    galerie: ["/bilder/projekt-main-sprache-2.webp", "/bilder/projekt-main-sprache-3.webp", "/bilder/projekt-main-sprache-4.webp"],
+    galerieAlt: [
+      "Leistungsbereich von main-sprache.de mit sechs Karten von Deutsch als Fremdsprache bis Inklusion",
+      "Sprachniveau zum Antippen auf main-sprache.de, von der Alphabetisierung über A1 bis C2",
+      "Drei Handy-Ansichten von main-sprache.de: Startseite, Leistungen und häufige Fragen",
+    ],
+    variant: "ic-1",
+    titel: "Eine klare Richtung für Sprachunterricht in Frankfurt",
+    teaser:
+      "Logo, Domain, Hosting und eine komplette One-Page-Website für eine Sprachlehrerin und Lernberaterin in Frankfurt am Main: sechs Angebote klar sortiert, Sprachniveau zum Antippen und eine Anfrage für das kostenlose Erstgespräch.",
+    problem: {
+      titel: "Viel Angebot, noch kein Auftritt",
+      text: "Deutsch als Fremd- und Zweitsprache, Kurse bis C2, Alphabetisierung, Nachhilfe, Lern- und Entwicklungsberatung und Inklusion, für Kinder, Jugendliche und Erwachsene: Das Angebot von Main-Sprache ist breit. Gebraucht wurde ein Auftritt, der das in Sekunden verständlich macht und Interessenten direkt zum kostenlosen Erstgespräch führt, dazu ein Logo, eine eigene Domain und eine Technik, um die sich die Inhaberin nicht kümmern muss.",
+      punkte: [
+        "Sechs Leistungen für drei Altersgruppen, ohne dass es unübersichtlich wird",
+        "Logo, Domain und Website mussten neu entstehen",
+        "Ein Weg zum Erstgespräch, der auch auf dem Handy funktioniert",
+      ],
+    },
+    loesung: {
+      titel: "Logo, Website und Technik aus einer Hand",
+      text: "Logo, Design, Texte und Technik sind gemeinsam mit der Inhaberin entstanden, Domain und Hosting haben wir eingerichtet. Die Seite führt in einer festen Reihenfolge durch das Angebot: Leistungen, Methode, Sprachniveau, für wen, Ablauf, über mich, häufige Fragen und Kontakt.",
+      punkte: [
+        "Logo mit Kompass: Sprache öffnet Wege, die Lehrerin zeigt die Richtung",
+        "Sechs Leistungen als Karten mit kurzer Erklärung und Stichworten",
+        "Sprachniveau zum Antippen, von der Alphabetisierung über A1 bis C2, jede Stufe in einem Satz erklärt",
+        "Ablauf in vier Schritten vom kostenlosen Erstgespräch bis zur laufenden Begleitung",
+        "Anfrageformular mit Thema, Zielgruppe und Format, damit das Erstgespräch vorbereitet ist",
+        "Domain, Hosting und Technik eingerichtet, die Inhaberin muss sich um nichts kümmern",
+      ],
+    },
+    ergebnis: {
+      text: "Seit November 2026 online: ein ruhiger, klarer Auftritt, der ein breites Angebot verständlich macht und auf jedem Gerät zum Erstgespräch führt.",
+    },
+  },
+  {
     slug: "ma-transporte",
     vorherArt: "veraltet",
     kunde: "M&A Transporte GmbH",

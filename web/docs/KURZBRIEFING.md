@@ -323,8 +323,8 @@ Lauf 9/10, dann umformuliert). Nächste Woche: neu „Auf Google-Bewertungen
 antworten: Vorlagen für Betriebe“, alt die Google-Rezensionen-Zwillinge
 (`mehr-google-rezensionen` in `lib/blog.ts`, 180 Impressionen auf 53, und
 `mehr-google-rezensionen-handwerksbetrieb` aus Webflow) zusammenlegen; beide
-Themen passen zusammen, Verlinkung untereinander. **Blog-Woche 6 (14.12., lokal
-committet, Push offen):** neu `auf-google-bewertungen-antworten` (10/10,
+Themen passen zusammen, Verlinkung untereinander. **Blog-Woche 6 (14.12., gepusht
+am selben Tag mit dem Projekt Main-Sprache):** neu `auf-google-bewertungen-antworten` (10/10,
 1.500 Wörter, Art Anleitung, acht Antwortvorlagen in du-Form, Grafik
 `bewertung-antwort`, Titelbild Stockfoto Laptop, Quellen Google-Hilfe
 „Auf Rezensionen antworten“ und „Lokales Ranking“), alt
@@ -481,6 +481,25 @@ Mainz: Google-Ads-Begriffe weiter gerutscht (15 → 17 bis 18), Google zeigt
 dafür noch die Meta-Ads-Seite. Wenn es am 14.12. nicht dreht: auf
 `/locations/mainz-meta-ads` einen deutlichen Link „Google Ads in Mainz“ auf
 `/locations/mainz-google-ads` setzen.
+
+**Neues Projekt Main-Sprache (14.12., Auftrag des Inhabers, gepusht mit
+Blog-Woche 6):** `main-sprache` in `lib/projekte.ts` (direkt nach Stark ins
+Neue), Website main-sprache.de, Inhaberin Zeynep Bozdag-Ciftcioglu, Frankfurt
+am Main, DaF/DaZ, Kurse bis C2, Alphabetisierung, Nachhilfe, Lernberatung,
+Inklusion. Laut Inhaber: Logo, Domain, Hosting, Technik, Texte, Design und
+Anfrageformular von Pixel56, gemeinsam mit der Inhaberin, fertig Ende
+November 2026; Google-Unternehmensprofil noch nicht (Wunsch der Inhaberin).
+Einverständnis für Name und Link liegt vor. Keine Kundenstimme: die
+Rückmeldung war nur sinngemäß („kann nicht aufhören, drauf zu gucken“);
+wörtlich erst, wenn sie schriftlich vorliegt, am besten als Google-Bewertung
+für Pixel56. Bilder `projekt-main-sprache(-2,-3,-4).webp` als echte
+Screenshots der Live-Seite (Startansicht, Leistungen, Sprachniveau,
+Handy-Collage). Dazu drei Projektfragen in `lib/projekt-fragen.ts`,
+„Main-Sprache“ im Kundenlaufband (`lib/site.ts`), Referenzkarte auf
+`/landingpages-funnels`. Jetzt 18 Fallstudien. Auf main-sprache.de gesehen:
+Fußlink zu pixel56.de vorhanden (guter Link von außen); beim
+Einwilligungstext im Formular steht „Datenschutzerklärung .“ abgesetzt
+rechts, kleiner Layoutfehler auf der Kundenseite.
 
 **Koblenz- und Mainz-Korrektur (7.12., Auftrag des Inhabers „veränder
 erstmal alles“, gepusht 8.12. mit 471fe05):** Live geprüft: `/locations/koblenz` liefert 200,

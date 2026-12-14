@@ -1,5 +1,5 @@
 /**
- * Fragen und Antworten je Projektseite. Vorher hatten alle 17 Projektseiten
+ * Fragen und Antworten je Projektseite. Vorher hatten alle damals 17 Projektseiten
  * dieselben drei Fragen; jetzt bezieht sich jede Frage auf das konkrete
  * Projekt. Keine Zahlen, keine Ergebnisse, die der Kunde nicht freigegeben hat.
  */
@@ -7,6 +7,11 @@
 export type ProjektFrage = { q: string; a: string };
 
 export const projektFragen: Record<string, ProjektFrage[]> = {
+  "main-sprache": [
+    { q: "Warum eine einzige Seite statt vieler Unterseiten?", a: "Weil Interessenten vor allem zwei Dinge wissen wollen: ob das Angebot zu ihnen passt und wie sie ein Erstgespräch bekommen. Eine Seite mit klarer Reihenfolge beantwortet das schneller als ein Menü mit vielen Punkten. Wächst das Angebot, kann jede Leistung später eine eigene Seite bekommen." },
+    { q: "Was macht die Sprachniveau-Auswahl?", a: "Besucher tippen auf ihre Stufe, von der Alphabetisierung bis C2, und lesen in einem Satz, was sie auf diesem Niveau können. So erkennen sie sich wieder, bevor sie anfragen, und das Erstgespräch beginnt mit einem gemeinsamen Bild." },
+    { q: "Kann ich die Website live ansehen?", a: "Ja, der Link steht oben auf dieser Seite. Logo, Domain, Hosting, Design, Texte und das Anfrageformular kommen von Pixel56, die Seite ist seit November 2026 online." },
+  ],
   "stark-ins-neue": [
     { q: "Warum eine eigene Landingpage statt der bestehenden Website?", a: "Weil eine Anzeige ein Versprechen macht und die Seite dahinter genau dieses Versprechen einlösen muss. Auf der normalen Website konkurrierte die Kursanmeldung mit allem anderen. Die Landingpage hat ein Ziel und sonst nichts." },
     { q: "Wie wurden Meta Ads und Landingpage aufeinander abgestimmt?", a: "Motiv, Text und Zielgruppe der Anzeige greifen das Kursangebot auf, die Seite führt es weiter: gleiche Sprache, gleiches Bild, Anmeldung ohne Umweg. Das Tracking zeigt, welche Anzeige zu welcher Anmeldung geführt hat." },

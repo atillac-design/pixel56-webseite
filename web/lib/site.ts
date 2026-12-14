@@ -36,6 +36,7 @@ export const clients = [
   "Van den Berg Gruppe",
   "Lernforum Obertshausen",
   "CurlyAnn Soulcare & Art",
+  "Main-Sprache",
   "Cavar Home",
   "DiscountHaus Holding",
   "Schlüsselfertig-Immobilien",

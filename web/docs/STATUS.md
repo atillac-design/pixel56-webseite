@@ -1264,6 +1264,16 @@ woff2-Anfrage mehr, Überschrift mit und ohne gedrosselter Schrift gleich
 hoch, Build 748 Seiten, Hintergrund dunkel ab dem ersten Frame.
 Nicht gepusht, wartet auf „push“ des Inhabers.
 
+## 14.12.2026: Neues Projekt Main-Sprache
+
+- Fallstudie `main-sprache` (Bildung & Sprache, 2026, Tags Webdesign, Logo,
+  Landingpage, Domain & Hosting, Link main-sprache.de), Inhalte nur aus der
+  Live-Seite und den Angaben des Inhabers. Bilder per Playwright von der
+  Live-Seite, mit Pillow zu WebP (je 1600 × 1000, 54 bis 98 KB). Projektfragen,
+  Kundenlaufband, Referenzkarte Landingpages. Build 760 Seiten, `tsc` ohne
+  Fehler, `seo:check:strict` ohne Befund, Projektseite und Übersicht ohne
+  Skriptfehler. `CLAUDE.md` auf 18 Fallstudien und 15 Städte aktualisiert.
+
 ## 14.12.2026 (lokal): Blog-Woche 6, Bewertungen
 
 - Neu: `auf-google-bewertungen-antworten` (Kategorie Lokal, Art Anleitung).
