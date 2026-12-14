@@ -392,7 +392,68 @@ function BudgetLernphase() {
   );
 }
 
+function BewertungAntwort() {
+  // Drei Bausteine einer Antwort: oben Lob, unten Kritik.
+  const reihen = [
+    { y: 44, titel: "Bei Lob", farbe: "bgba-lob", teile: ["Dank mit Bezug", "ein konkreter Satz", "nächster Anlass"] },
+    { y: 164, titel: "Bei Kritik", farbe: "bgba-kritik", teile: ["Verständnis zeigen", "sachlich einordnen", "persönlich klären"] },
+  ];
+  return (
+    <svg className="bg-bewertung-antwort" viewBox="0 0 720 280" role="img" aria-label="Aufbau einer Antwort auf eine Bewertung: Bei Lob Dank mit Bezug, ein konkreter Satz und ein nächster Anlass. Bei Kritik Verständnis zeigen, sachlich einordnen und anbieten, es persönlich zu klären.">
+      {reihen.map((r) => (
+        <g key={r.titel}>
+          <text x="20" y={r.y + 36} className="bgka-t1">{r.titel}</text>
+          {r.teile.map((t, i) => (
+            <g key={t} className="bgba-teil" style={{ animationDelay: `${(r.y > 100 ? 1.4 : 0) + i * 0.45}s` }}>
+              <rect x={140 + i * 196} y={r.y} width="176" height="58" rx="12" className={`bgba-box ${r.farbe}`} />
+              <text x={140 + i * 196 + 16} y={r.y + 24} className="bgba-nr">{i + 1}</text>
+              <text x={140 + i * 196 + 16} y={r.y + 44} className="bgka-t2">{t}</text>
+              {i < 2 && <path className="bgba-pfeil" d={`M${140 + i * 196 + 178} ${r.y + 29} L${140 + i * 196 + 194} ${r.y + 29}`} />}
+            </g>
+          ))}
+        </g>
+      ))}
+      <text x="360" y="140" textAnchor="middle" className="bgka-t3">zwei bis vier Sätze, im Ton deines Betriebs</text>
+      <text x="360" y="262" textAnchor="middle" className="bgka-t2">Nie: private Daten, Details aus dem Auftrag, Gegenleistung für Änderung</text>
+    </svg>
+  );
+}
+
+function BewertungWeg() {
+  const schritte = [
+    { x: 10, t1: "Auftrag fertig", t2: "Abnahme, Übergabe" },
+    { x: 188, t1: "Persönlich fragen", t2: "ein Satz, vor Ort" },
+    { x: 366, t1: "Link aufs Handy", t2: "WhatsApp, noch heute" },
+    { x: 544, t1: "Bewertung da", t2: "und beantworten" },
+  ];
+  return (
+    <svg className="bg-bewertung-weg" viewBox="0 0 720 200" role="img" aria-label="Vier Schritte zur Bewertung: Auftrag fertig, persönlich fragen, Link aufs Handy schicken, Bewertung beantworten.">
+      <text x="360" y="30" textAnchor="middle" className="bgka-t2">Je weniger der Kunde selbst tun muss, desto öfter bewertet er</text>
+      {schritte.map((s, i) => (
+        <g key={s.t1}>
+          <rect x={s.x} y="62" width="166" height="70" rx="14" className={i === 3 ? "bgbw-box bgbw-wichtig" : "bgbw-box"} />
+          <text x={s.x + 16} y="90" className="bgka-t1">{s.t1}</text>
+          <text x={s.x + 16} y="112" className="bgka-t2">{s.t2}</text>
+          {i < 3 && <path className="bgbw-pfeil" d={`M${s.x + 168} 97 L${s.x + 186} 97`} />}
+        </g>
+      ))}
+      <g className="bgbwg-sterne">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i} transform={`translate(${574 + i * 22} 152)`}>
+            <path className="bgbwg-stern" style={{ animationDelay: `${2 + i * 0.25}s` }} d="M8 0l2.4 5 5.6.8-4 3.9 1 5.5L8 12.6 3 15.2l1-5.5-4-3.9 5.6-.8z" />
+          </g>
+        ))}
+      </g>
+      <circle className="bgka-punkt" r="6">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M20 97 L 700 97" />
+      </circle>
+    </svg>
+  );
+}
+
 const grafiken: Record<string, () => React.JSX.Element> = {
+  "bewertung-antwort": BewertungAntwort,
+  "bewertung-weg": BewertungWeg,
   "landingpage-website": LandingpageWebsite,
   "budget-lernphase": BudgetLernphase,
   "relaunch-weiterleitung": RelaunchWeiterleitung,

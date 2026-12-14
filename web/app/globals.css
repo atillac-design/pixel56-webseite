@@ -3625,6 +3625,14 @@ body { overflow-x: clip; }
 .article-grafik .bgbl-achse { stroke: var(--line-strong); stroke-width: 1.2; }
 .article-grafik .bgbl-pause { font: 600 11.5px var(--sans); fill: var(--ink-faint); }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bglw-zeile { opacity: 1; } .article-grafik .bgbl-kurve { stroke-dasharray: none; stroke-dashoffset: 0; } }
+.article-grafik .bgba-box { fill: rgba(255,255,255,0.02); stroke-width: 1.5; }
+.article-grafik .bgba-lob { stroke: #22c55e; }
+.article-grafik .bgba-kritik { stroke: var(--accent); }
+.article-grafik .bgba-nr { font: 700 11px var(--mono); fill: var(--ink-faint); }
+.article-grafik .bgba-pfeil { fill: none; stroke: var(--ink-dim); stroke-width: 1.6; }
+.article-grafik .bgba-teil { opacity: 0; animation: bgkr-ein 0.6s ease-out forwards; }
+.article-grafik .bgbwg-stern { fill: #facc15; opacity: 0; animation: bgkr-ein 0.5s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .article-grafik .bgba-teil, .article-grafik .bgbwg-stern { opacity: 1; } }
 @keyframes bgkr-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bgkr-teil, .article-grafik .bgkw-zeile { opacity: 1; } }
 @keyframes bgsz-zeichnen { to { stroke-dashoffset: 0; } }

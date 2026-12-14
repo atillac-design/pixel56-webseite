@@ -32,7 +32,10 @@ import n8 from "./meta-ads-mehr-kunden-fur-handwerker-kmu";
 import n9 from "./landingpage-oder-website";
 // Neu geschrieben unter altem Webflow-Slug, Zwilling meta-ads-budget-realistisch leitet hierher.
 import n10 from "./meta-ads-budget-handwerksbetrieb";
+import n11 from "./auf-google-bewertungen-antworten";
+// Neu geschrieben unter altem Webflow-Slug, Zwilling mehr-google-rezensionen leitet hierher.
+import n12 from "./mehr-google-rezensionen-handwerksbetrieb";
 
-const dateien: Artikel[] = [n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16];
+const dateien: Artikel[] = [n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16];
 
 export const ueberarbeiteteArtikel: Artikel[] = dateien;

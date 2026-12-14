@@ -97,33 +97,6 @@ const neueArtikel: Artikel[] = [
       { typ: "p", text: "Bilder in moderne Formate umwandeln und passend verkleinern, unnötigen Ballast weglassen und die Seite technisch schlank bauen. Eine gut gebaute Website lädt fast sofort — und genau das merkt der Besucher, ohne es benennen zu können: Sie fühlt sich professionell an." },
     ],
   },
-  {
-    slug: "mehr-google-rezensionen",
-    cover: "c3",
-    kategorie: "Lokal",
-    titel: "Mehr Google-Rezensionen bekommen — systematisch statt zufällig",
-    teaser:
-      "Warum Bewertungen mehr Kunden bringen als Werbung — und wie du planbar mehr davon bekommst.",
-    lesezeit: 5,
-    datum: "2026-05-30",
-    intro:
-      "Bevor jemand bei dir anruft, liest er, was andere über dich sagen. Bewertungen sind das digitale Wort-zu-Wort — und wer viele gute hat, gewinnt Vertrauen, bevor das erste Gespräch beginnt.",
-    body: [
-      { typ: "h2", text: "Bewertungen wirken doppelt" },
-      { typ: "p", text: "Erstens überzeugen sie Interessenten: Eine gute Sterne-Bewertung mit vielen Stimmen nimmt die Unsicherheit. Zweitens verbessern sie deine Platzierung in der lokalen Suche — Google wertet Menge und Aktualität als Vertrauenssignal." },
-      { typ: "h2", text: "Warum die meisten zu wenige haben" },
-      { typ: "p", text: "Nicht, weil die Kunden unzufrieden wären — sondern weil niemand fragt. Zufriedene Kunden denken selten von allein an eine Bewertung. Unzufriedene dagegen schon. Wer nicht aktiv nachfragt, bekommt ein verzerrtes Bild." },
-      { typ: "h2", text: "So bekommst du systematisch mehr" },
-      { typ: "ul", items: [
-        "Direkt nach einem erfolgreichen Auftrag fragen — da ist die Zufriedenheit am höchsten.",
-        "Es so einfach wie möglich machen: ein kurzer Link oder QR-Code, der direkt zum Bewertungsfenster führt.",
-        "Freundlich und persönlich fragen, nicht automatisiert-anonym.",
-        "Auf Bewertungen antworten — das zeigt, dass dahinter ein echter Betrieb steht.",
-      ] },
-      { typ: "h2", text: "Was du nicht tun solltest" },
-      { typ: "p", text: "Keine Bewertungen kaufen und keine Anreize dafür bieten — das verstößt gegen Googles Richtlinien und fliegt auf. Echte Bewertungen von echten Kunden sind nicht nur erlaubt, sondern wirken auch glaubwürdiger." },
-    ],
-  },
 ];
 
 const migrierteArtikel = legacyBlog as Artikel[];

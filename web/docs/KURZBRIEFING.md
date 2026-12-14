@@ -323,7 +323,22 @@ Lauf 9/10, dann umformuliert). Nächste Woche: neu „Auf Google-Bewertungen
 antworten: Vorlagen für Betriebe“, alt die Google-Rezensionen-Zwillinge
 (`mehr-google-rezensionen` in `lib/blog.ts`, 180 Impressionen auf 53, und
 `mehr-google-rezensionen-handwerksbetrieb` aus Webflow) zusammenlegen; beide
-Themen passen zusammen, Verlinkung untereinander. Nebenbei: Alt-Text des Bildes
+Themen passen zusammen, Verlinkung untereinander. **Blog-Woche 6 (14.12., lokal
+committet, Push offen):** neu `auf-google-bewertungen-antworten` (10/10,
+1.500 Wörter, Art Anleitung, acht Antwortvorlagen in du-Form, Grafik
+`bewertung-antwort`, Titelbild Stockfoto Laptop, Quellen Google-Hilfe
+„Auf Rezensionen antworten“ und „Lokales Ranking“), alt
+`mehr-google-rezensionen-handwerksbetrieb` neu geschrieben und mit
+`mehr-google-rezensionen` zusammengelegt (aus `lib/blog.ts` entfernt,
+dauerhafte Weiterleitung, lokal 308 geprüft; 10/10, Grafik `bewertung-weg`,
+Titelbild GM-Dachdecker). Beide Artikel verlinken sich gegenseitig. Die
+Rohfassung nannte „ab 15 bis 20 Bewertungen“ ohne Beleg, gestrichen.
+Lernpunkt Grafiken: CSS-Animation mit `transform` überschreibt das
+SVG-Attribut `transform`; Position immer auf ein umschließendes `<g>` legen.
+Nächste Woche: neu „WhatsApp als Kundenkanal: Einrichtung, Regeln,
+Datenschutz“, alt die Zwillinge zur langsamen Website
+(`langsame-website-kostet-kunden` in `lib/blog.ts` und
+`warum-langsame-website-kunden-kostet` aus Webflow) zusammenlegen. Nebenbei: Alt-Text des Bildes
 `ki-projekt-pixel56-website.webp` auf der KI-Seite korrigiert (zeigt den
 Website-Check, nicht die Standortkarte). Grafiken jetzt zehn. Nächste
 Woche: neu „Landingpage oder Website: wann lohnt sich was?“, alt die
@@ -546,8 +561,10 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
 - [x] Meta-Ads-Budget-Zwillinge (7.12.): zusammengelegt in
   `meta-ads-budget-handwerksbetrieb`, `meta-ads-budget-realistisch` leitet
   dauerhaft weiter, 10/10.
-- [ ] Google-Rezensionen-Zwillinge zusammenlegen (nächste Woche, zusammen mit
-  dem neuen Artikel zu Bewertungsantworten).
+- [x] Google-Rezensionen-Zwillinge (14.12.): zusammengelegt in
+  `mehr-google-rezensionen-handwerksbetrieb`, `mehr-google-rezensionen` leitet
+  dauerhaft weiter, 10/10.
+- [ ] Langsame-Website-Zwillinge zusammenlegen (nächste Woche).
 - [ ] Tagesplaner-Seite: Titel und Beschreibung auf „Tagesplaner Vorlage
   kostenlos als PDF“ schärfen, kurzer Fragen-Block; Position 8 → 3 ist
   der schnellste Klick-Gewinn der Seite.
@@ -569,7 +586,8 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
   Grafik `relaunch-weiterleitung`, CTA SEO-Checkliste)
 - [x] Landingpage oder Website: wann lohnt sich was? (7.12.,
   `landingpage-oder-website`, 10/10, CTA Landingpages & Funnels)
-- [ ] Auf Google-Bewertungen antworten: Vorlagen für Betriebe
+- [x] Auf Google-Bewertungen antworten: Vorlagen für Betriebe (14.12.,
+  `auf-google-bewertungen-antworten`, 10/10, CTA SEO-Checkliste)
 - [ ] WhatsApp als Kundenkanal: Einrichtung, Regeln, Datenschutz
 - [ ] Lokales SEO für Dienstleister, nicht nur Handwerk
 - [ ] Was ein KI-Agent im Betrieb wirklich übernimmt, und was nicht

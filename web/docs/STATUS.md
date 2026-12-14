@@ -1264,6 +1264,26 @@ woff2-Anfrage mehr, Überschrift mit und ohne gedrosselter Schrift gleich
 hoch, Build 748 Seiten, Hintergrund dunkel ab dem ersten Frame.
 Nicht gepusht, wartet auf „push“ des Inhabers.
 
+## 14.12.2026 (lokal): Blog-Woche 6, Bewertungen
+
+- Neu: `auf-google-bewertungen-antworten` (Kategorie Lokal, Art Anleitung).
+  Inhalt: warum antworten (Leser, Google-Empfehlung, lokales Ranking),
+  Aufbau in drei Bausteinen, Vorlagen 1 bis 3 für Lob, 4 bis 6 für Kritik,
+  7 und 8 für unfaire oder fremde Bewertungen, keine privaten Daten,
+  Schweigepflicht bei Praxen und Kanzleien, keine Gegenleistung für
+  Änderungen, Wochenroutine, KI-Entwurf mit Freigabe. Grafik
+  `bewertung-antwort`, Titelbild `foto-abend-laptop.webp` als Stockfoto.
+- Alt neu und zusammengelegt: `mehr-google-rezensionen-handwerksbetrieb`
+  (Webflow-Slug) mit `mehr-google-rezensionen` (`lib/blog.ts`, Export 7.12.:
+  180 Impressionen auf 53). Inhalt: warum zu wenige, richtiger Moment,
+  direkter Link und QR-Code, alle fragen statt aussieben, Erlaubt/Verboten
+  nach Google-Hilfe, Gewohnheit im Ablauf, Automatisierung mit Freigabe.
+  Grafik `bewertung-weg` (Sterne lagen zuerst übereinander oben links, weil
+  die Einblend-Animation das SVG-`transform` überschrieb; Position auf ein
+  `<g>` verlegt). Titelbild `gm-dachdecker-bewertung.webp`.
+- Build 759 Seiten, `blog:check` beide 10/10, `seo:check:strict` ohne
+  Befund, Weiterleitung lokal 308, Playwright Desktop und Handy ohne Fehler.
+
 ## 7.12.2026 (lokal): Blog-Woche 5, zwei Artikel, ein Zwilling weniger
 
 - Neu: `landingpage-oder-website` (Kategorie Website, Art Strategie). Titel
