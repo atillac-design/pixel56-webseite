@@ -1,4 +1,4 @@
-# Kurzbriefing — Stand 30.11.2026
+# Kurzbriefing — Stand 14.12.2026
 
 Einstieg für jede neue Sitzung. Kurz halten (unter 150 Zeilen), nach jedem
 Arbeitsschritt aktualisieren. Details und Begründungen stehen im Protokoll
@@ -267,6 +267,19 @@ Artikel:** `art` setzen und, wenn das erste Bild nicht als Titelbild taugt,
 `titelbild` eigens angeben. Offen beim Inhaber: Farben und Begriffe der
 fünf Arten abnehmen, „Meistgelesen“ alle zwei Wochen mit dem Export
 nachziehen.
+
+**LinkedIn über Make (14.12., Auftrag des Inhabers):** Szenario „Pixel56
+LinkedIn – Blogartikel teilen (nur nach Atillas OK)“, ID 10340443, Team
+1589004, auf Abruf (on-demand), Eingaben `text`, `url`, `titel`, Modul
+`linkedin:CreatePost` als Artikel-Beitrag auf dem persönlichen Profil,
+öffentlich. Stand: angelegt, **noch ohne Verbindung und inaktiv**. Der
+Inhaber muss LinkedIn einmal über die Make-Anfrage „Pixel56: LinkedIn für
+Blog-Beiträge verbinden“ autorisieren (Link im Chat vom 14.12.; die Anfrage
+deckt Profil und Firmenseite ab). Danach: Verbindung (`__IMTCONN__`) im
+Szenario setzen, aktivieren, einen ersten Beitrag nur nach seinem OK
+veröffentlichen. Der Blog-Termin fragt nach jedem Push, ob der LinkedIn-Text
+raus soll, und startet das Szenario nur nach ausdrücklichem Ja. Für die
+Firmenseite käme `linkedin:CreateTextShare` mit Organisations-ID dazu.
 
 **Technik (3.11. gebaut):** Blocktypen `bild`, `grafik`, `faq`, `cta` in
 `lib/blog-typen.ts`, Darstellung in `app/blog/[slug]/page.tsx` (FAQ auch
