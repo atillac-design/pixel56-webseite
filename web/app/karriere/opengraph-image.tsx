@@ -8,7 +8,7 @@ export default function Image() {
   return ogBild({
     kicker: "Karriere",
     titel: "Jobs bei Pixel56, remote und in Koblenz",
-    text: "Jobs bei Pixel56 in Webdesign, Online-Marketing und Content für KMU-Projekte, remote mit Treffen in der Region Koblenz. Unkompliziert bewerben.",
+    text: "Pixel56 sucht Vertriebsprofis und Google- und Meta-Ads-Profis, die Kunden gewinnen. Remote oder Region Koblenz, Bewerbung per E-Mail ohne Anschreiben.",
     motiv: "soziale-medien",
   });
 }

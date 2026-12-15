@@ -264,8 +264,8 @@ Standardfoto der Kategorie. „Neu“ automatisch bei Datum jünger als 21 Tage
 Themenseiten. Gilt überall: Blog-Übersicht, Themenseiten, Startseite,
 Artikelkopf (Cover mit Marken), „Weitere Artikel“. **Für jeden neuen
 Artikel:** `art` setzen und, wenn das erste Bild nicht als Titelbild taugt,
-`titelbild` eigens angeben. Offen beim Inhaber: Farben und Begriffe der
-fünf Arten abnehmen, „Meistgelesen“ alle zwei Wochen mit dem Export
+`titelbild` eigens angeben. Farben und Begriffe der fünf Arten vom
+Inhaber am 15.12. abgenommen („passt so“). „Meistgelesen“ alle zwei Wochen mit dem Export
 nachziehen.
 
 **LinkedIn über Make (14.12., Auftrag des Inhabers):** Szenario „Pixel56
@@ -520,6 +520,20 @@ Impressionen (395 → 512): Google tauscht die Seite für diese Begriffe gerade
 aus, Querverweis ist seit 8.12. live. Entscheidung: diese Woche nichts an
 Koblenz/Mainz ändern (Wirkung braucht zwei bis vier Wochen), nächster Export
 um den 29.12.
+
+**Karriere umgestellt (15.12., Auftrag des Inhabers):** Er bekommt viele
+Bewerbungen von Webdesignern, braucht aber keine. Gesucht sind Leute, die
+Kunden gewinnen: Vertrieb und Google-/Meta-Ads-Profis. `/karriere`: Meta,
+Social-Text und OG-Bild ohne „Webdesign“, Hero-Satz „Gerade suchen wir
+Menschen, die Kunden gewinnen …“, Bereiche „Vertrieb, Google Ads, Meta Ads“,
+Abschnitt 03 mit vier Karten (Vertriebsprofi, neu Ads-Profi, Partnerprogramm,
+Initiativbewerbung nur für Vertrieb/Kampagnen/Kundenbetreuung), dazu FAQ
+„Sucht ihr Webdesigner oder Entwickler?“ → Nein, besetzt. Neue Stelle
+`/stellenangebote/google-ads-meta-ads-profi` (Kampagnen aufsetzen und
+betreuen, Kunden gewinnen, Modell nach Absprache, Beteiligung über das
+Partnerprogramm), in Sitemap und Schnellsuche. Kein JobPosting-Schema, weil
+Umfang und Modell offen sind. Sanity-CMS hat keine Stellen (geprüft).
+Lokal committet, Push auf Freigabe.
 
 **Neues Projekt Main-Sprache (14.12., Auftrag des Inhabers, gepusht mit
 Blog-Woche 6):** `main-sprache` in `lib/projekte.ts` (direkt nach Stark ins

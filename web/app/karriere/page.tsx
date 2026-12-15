@@ -16,16 +16,17 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Karriere: Jobs bei Pixel56, remote und in Koblenz",
   description:
-    "Jobs bei Pixel56 in Webdesign, Online-Marketing und Content für KMU-Projekte, remote mit Treffen in der Region Koblenz. Unkompliziert bewerben.",
+    "Pixel56 sucht Vertriebsprofis und Google- und Meta-Ads-Profis, die Kunden gewinnen. Remote oder Region Koblenz, Bewerbung per E-Mail ohne Anschreiben.",
   alternates: { canonical: routes.careers },
   openGraph: {
-    title: "Karriere bei Pixel56: Arbeit, die live geht",
-    description: "Websites, Kampagnen und Content für echte Betriebe. Kurze Wege, echte Verantwortung, Bewerbung ohne Umwege.",
+    title: "Karriere bei Pixel56: Vertrieb und Ads-Profis gesucht",
+    description: "Wir suchen Menschen, die Kunden gewinnen: im Vertrieb und in Google Ads und Meta Ads. Kurze Wege, Bewerbung ohne Umwege.",
     url: routes.careers,
   },
 };
 
 const vertriebsStelle = "/stellenangebote/pixel56-marketing-agentur-in-koblenz-sucht-vertriebsprofi-in";
+const adsStelle = "/stellenangebote/google-ads-meta-ads-profi";
 
 const gruende = [
   { tag: "Grund 01", title: "Deine Arbeit geht live", text: "Websites, Kampagnen und Content für echte Kunden. Was du baust, wird veröffentlicht, gemessen und von Betrieben benutzt, nicht in einem Konzept-Ordner abgelegt." },
@@ -48,7 +49,8 @@ const bewerbung = [
 ];
 
 const faqs = [
-  { q: "Kann ich komplett remote arbeiten?", a: "Je nach Rolle ja. Content-Produktion braucht Vor-Ort-Termine in der Region Koblenz, Entwicklung, Kampagnen und Vertrieb funktionieren auch komplett remote." },
+  { q: "Sucht ihr Webdesigner oder Entwickler?", a: "Nein. Webdesign, Entwicklung und Grafik sind bei uns besetzt, Bewerbungen dafür können wir aktuell nicht berücksichtigen. Gesucht sind Menschen, die Kunden gewinnen: im Vertrieb und in Google Ads und Meta Ads." },
+  { q: "Kann ich komplett remote arbeiten?", a: "Ja, Kampagnenarbeit und Vertrieb funktionieren auch komplett remote. Wer in der Region Koblenz wohnt, kann Kunden zusätzlich vor Ort treffen." },
   { q: "Brauche ich ein klassisches Anschreiben?", a: "Nein. Lebenslauf plus Arbeitsproben sagen mehr als jede Floskel-Seite. Wenn du uns etwas mitgeben willst, reichen drei ehrliche Sätze." },
   { q: "Wie schnell bekomme ich eine Antwort?", a: "Wir melden uns nach Sichtung deiner Nachricht bei dir. Schreib uns gern direkt, wenn du eine zeitkritische Frage hast." },
   { q: "Nehmt ihr auch Quereinsteiger?", a: "Wenn die Arbeitsproben überzeugen, ja. Was du kannst, zählt mehr als wo du es gelernt hast." },
@@ -90,7 +92,9 @@ export default async function KarrierePage() {
                 Bei Pixel56 landet deine Arbeit nicht im Konzept-Ordner. Sie geht
                 online, wird gemessen und macht für echte Betriebe einen
                 Unterschied: Websites, Kampagnen, Content und KI-Prozesse für
-                Handwerker, Dienstleister und Vereine.
+                Handwerker, Dienstleister und Vereine. Gerade suchen wir
+                Menschen, die Kunden gewinnen: im Vertrieb und in Google Ads
+                und Meta Ads.
               </p>
               <div className="premium-actions">
                 <Link className="btn-primary" href="#stellen">
@@ -135,7 +139,7 @@ export default async function KarrierePage() {
           </div>
           <div>
             <span>Bereiche</span>
-            <strong>Webdesign, Kampagnen, Content, Vertrieb</strong>
+            <strong>Vertrieb, Google Ads, Meta Ads</strong>
           </div>
           <div>
             <span>Kunden</span>
@@ -219,7 +223,7 @@ export default async function KarrierePage() {
               </h2>
             </div>
             <p className="band-note">
-              {stellen.length ? "Aktuelle Positionen, remote mit Treffen in der Region Koblenz." : "Aktuell ist keine feste Stelle ausgeschrieben. Im Vertrieb arbeiten wir über das Partnerprogramm, und Initiativbewerbungen sind ausdrücklich willkommen."}
+              {stellen.length ? "Aktuelle Positionen, remote mit Treffen in der Region Koblenz." : "Wir suchen Menschen, die Kunden gewinnen: im Vertrieb und in Google Ads und Meta Ads. Webdesign und Entwicklung sind besetzt."}
             </p>
           </div>
           {stellen.length > 0 ? (
@@ -242,13 +246,18 @@ export default async function KarrierePage() {
               <Link className="body-link" href={vertriebsStelle}>Zur Stellenbeschreibung <ArrowIcon /></Link>
             </div>
             <div>
+              <b>Google Ads &amp; Meta Ads Profi (m/w/d)</b>
+              <small>Du hast Kampagnen schon selbst verantwortet, gewinnst gern Kunden und denkst in Anfragen statt in Klicks. Remote oder Region Koblenz, Modell nach Absprache.</small>
+              <Link className="body-link" href={adsStelle}>Zur Stellenbeschreibung <ArrowIcon /></Link>
+            </div>
+            <div>
               <b>Partnerprogramm: Empfehlungs-, Vertriebs- und Gebietspartner</b>
               <small>Pixel56 wächst mit freiberuflichen Partnern statt mit einer Vertriebsabteilung. Du bringst dein Netzwerk, wir die Umsetzung, beteiligt am Auftrag.</small>
               <Link className="body-link" href="/partner">Zum Partnerprogramm <ArrowIcon /></Link>
             </div>
             <div>
               <b>Initiativbewerbung</b>
-              <small>Webdesign, Kampagnen, Content, Videoschnitt oder Entwicklung: Wenn du gut bist in dem, was du tust, finden wir heraus, ob es passt.</small>
+              <small>Nur für Vertrieb, Kampagnen und Kundenbetreuung. Webdesign, Entwicklung und Grafik sind besetzt, Bewerbungen dafür können wir aktuell nicht berücksichtigen.</small>
               <a className="body-link" href={bewerbungEmail}>Bewerbung per E-Mail <ArrowIcon /></a>
             </div>
           </div>
