@@ -504,6 +504,23 @@ dafür noch die Meta-Ads-Seite. Wenn es am 14.12. nicht dreht: auf
 `/locations/mainz-meta-ads` einen deutlichen Link „Google Ads in Mainz“ auf
 `/locations/mainz-google-ads` setzen.
 
+**Sechster Export (15.12., Daten bis 13.12.):** 123 Klicks, 57.900
+Impressionen. Woche 7.12. Rekord: 6.112 Impressionen (vorher 5.671), 9
+Klicks (7), Durchschnittsposition 31,8 (35,3), beste Woche seit Mitte
+November. Neu im Index: `/locations/koblenz-seo` mit 261 Impressionen auf
+14,6 in der ersten Woche; Koblenz-SEO-Begriffe ziehen an („seo koblenz“
+62 → 56,5, „koblenz seo“ 61 → 51, „seo agentur koblenz“ 58 → 54, jeweils
+3-Monats-Schnitt). Blog weiter nach vorn: `ki-agenten` 14,6 (16,1),
+`seo-dauer` 22,2 (24,0), Relaunch 15,1 bei doppelter Reichweite,
+`landingpage-oder-website` nach einer Woche auf 13,4. „facebook ads agentur“
+80 → 53. Unverändert: „webdesign koblenz“ um 49, `/locations/koblenz` weiter
+nicht im Export (Indexierung für Koblenz, Koblenz-, Mainz- und Bonn-Google-Ads vom Inhaber am 15.12. beantragt). Mainz Google Ads
+weiter leicht gerutscht (18 → 20), `mainz-google-ads` gewinnt aber
+Impressionen (395 → 512): Google tauscht die Seite für diese Begriffe gerade
+aus, Querverweis ist seit 8.12. live. Entscheidung: diese Woche nichts an
+Koblenz/Mainz ändern (Wirkung braucht zwei bis vier Wochen), nächster Export
+um den 29.12.
+
 **Neues Projekt Main-Sprache (14.12., Auftrag des Inhabers, gepusht mit
 Blog-Woche 6):** `main-sprache` in `lib/projekte.ts` (direkt nach Stark ins
 Neue), Website main-sprache.de, Inhaberin Zeynep Bozdag-Ciftcioglu, Frankfurt
@@ -543,7 +560,7 @@ Abschnitt 02 (Stil `.standort-querverweis`); eingesetzt auf
 `mainz-meta-ads` → `mainz-google-ads`. Nebenbei sechs Meta-Beschreibungen mit
 „..“ am Ende korrigiert (Andernach, Bendorf und Mayen Social Media, Limburg,
 Limburg SEO, Montabaur SEO); `standort:check` jetzt 73 Seiten ohne Befund.
-**Beim Inhaber:** Search Console → URL-Prüfung → `/locations/koblenz`,
+**Erledigt 15.12. (Inhaber):** Search Console → URL-Prüfung → `/locations/koblenz`,
 `/locations/mainz-google-ads`, `/locations/koblenz-google-ads`,
 `/locations/bonn-google-ads` → „Live-URL testen“ → „Indexierung beantragen“.
 Wirkung frühestens zwei bis vier Wochen nach dem Push, Kontrolle mit dem
