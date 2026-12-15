@@ -276,9 +276,19 @@ LinkedIn – Blogartikel teilen (nur nach Atillas OK)“, ID 10340443, Team
 Make-Anfrage autorisiert, Verbindung „Pixel56 LinkedIn“ (ID 14795509, Konto
 Atilla Ciftcioglu, Rechte für Profil und Firmenseite, gültig bis Dezember
 2027) im Szenario gesetzt, Modul geprüft, Szenario aktiviert. Noch nichts
-gepostet; erster Beitrag (Bewertungs-Artikel) wartet auf sein Ja. Der Blog-Termin fragt nach jedem Push, ob der LinkedIn-Text
-raus soll, und startet das Szenario nur nach ausdrücklichem Ja. Für die
-Firmenseite käme `linkedin:CreateTextShare` mit Organisations-ID dazu.
+gepostet. Für die Firmenseite käme `linkedin:CreateTextShare` mit
+Organisations-ID dazu.
+
+**Eigene LinkedIn-Sitzung (15.12., Auftrag des Inhabers):** „Pixel56
+LinkedIn“, session_0113S7MZHZzHrTQYzhxzGbwT, Repo nur lesend. Sie kümmert
+sich um alle LinkedIn-Beiträge: Blogartikel, dazu passende Instagram-/
+Facebook-Beiträge und Reels (ausgelesen mit Make-Szenario 10258897). Sie
+baut eigene Make-Szenarien für Bild- und Videobeiträge, führt die Liste
+„Gepostet auf LinkedIn“ und postet **nur nach Atillas ausdrücklichem Ja**.
+Den wartenden Bewertungs-Beitrag hat sie übernommen. Diese Sitzung postet
+nicht mehr selbst: Der Blog-Termin (trig_018sFUYqPmQpkTZYzma9T7nz, Schritt 5)
+schickt nach Push und Netlify-Build Titel, Link und LinkedIn-Text per
+`send_message` an die LinkedIn-Sitzung.
 
 **Technik (3.11. gebaut):** Blocktypen `bild`, `grafik`, `faq`, `cta` in
 `lib/blog-typen.ts`, Darstellung in `app/blog/[slug]/page.tsx` (FAQ auch
