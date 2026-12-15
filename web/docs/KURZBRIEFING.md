@@ -272,12 +272,11 @@ nachziehen.
 LinkedIn – Blogartikel teilen (nur nach Atillas OK)“, ID 10340443, Team
 1589004, auf Abruf (on-demand), Eingaben `text`, `url`, `titel`, Modul
 `linkedin:CreatePost` als Artikel-Beitrag auf dem persönlichen Profil,
-öffentlich. Stand: angelegt, **noch ohne Verbindung und inaktiv**. Der
-Inhaber muss LinkedIn einmal über die Make-Anfrage „Pixel56: LinkedIn für
-Blog-Beiträge verbinden“ autorisieren (Link im Chat vom 14.12.; die Anfrage
-deckt Profil und Firmenseite ab). Danach: Verbindung (`__IMTCONN__`) im
-Szenario setzen, aktivieren, einen ersten Beitrag nur nach seinem OK
-veröffentlichen. Der Blog-Termin fragt nach jedem Push, ob der LinkedIn-Text
+öffentlich. Stand 15.12.: **verbunden und aktiv.** Der Inhaber hat die
+Make-Anfrage autorisiert, Verbindung „Pixel56 LinkedIn“ (ID 14795509, Konto
+Atilla Ciftcioglu, Rechte für Profil und Firmenseite, gültig bis Dezember
+2027) im Szenario gesetzt, Modul geprüft, Szenario aktiviert. Noch nichts
+gepostet; erster Beitrag (Bewertungs-Artikel) wartet auf sein Ja. Der Blog-Termin fragt nach jedem Push, ob der LinkedIn-Text
 raus soll, und startet das Szenario nur nach ausdrücklichem Ja. Für die
 Firmenseite käme `linkedin:CreateTextShare` mit Organisations-ID dazu.
 
