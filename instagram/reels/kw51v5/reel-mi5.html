@@ -1,0 +1,288 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig}
+.S{position:absolute;inset:0;opacity:0;visibility:hidden}
+.N{background:linear-gradient(180deg,#070a16 0%,#0f1630 38%,#1d2b5c 78%,#2a3d7a 100%);color:#f5f4f1}
+.L{background:radial-gradient(80% 50% at 50% 55%,#faf8f3,#f1ede4 70%,#e9e3d7);color:#14161f}
+.glow{position:absolute;left:50%;top:1050px;width:1200px;height:1000px;transform:translate(-50%,-50%);filter:blur(30px)}
+.N .glow{background:radial-gradient(closest-side,rgba(196,97,58,.32),transparent)}
+.L .glow{background:radial-gradient(closest-side,rgba(196,97,58,.16),transparent)}
+#bar{position:absolute;left:72px;right:72px;top:240px;display:flex;gap:12px;z-index:20;opacity:0}
+#bar span{flex:1;text-align:center;padding:14px 0;border-radius:40px;font-size:19px;white-space:nowrap;font-weight:800;letter-spacing:.08em;border:2px solid currentColor;opacity:.4}
+#bar span.on{opacity:1}
+.hd{position:absolute;left:72px;right:72px;top:345px;z-index:5}
+.hd .l{font-size:60px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.hd .b{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.98;margin-top:6px}
+.hd .b em{font-style:normal;color:#ff4f63}.L .hd .b em{color:#e23a52}
+.cap{position:absolute;left:72px;right:72px;top:1470px;font-size:46px;font-weight:800;letter-spacing:-.025em;line-height:1.18;z-index:6}
+.cap w{opacity:.16;display:inline-block}.cap w.k{color:#ff4f63}.L .cap w.k{color:#e23a52}
+.ft{position:absolute;left:72px;right:72px;top:1626px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:6}
+.ft img{height:36px}
+/* Cover */
+#A{background:linear-gradient(180deg,#070a16 0%,#0f1630 38%,#1d2b5c 78%,#2a3d7a 100%);color:#f5f4f1}
+#A .giant em{color:#ff4f63}#A .sub{background:linear-gradient(transparent 72%,#ff4f6355 72%)}
+.meta{position:absolute;left:72px;top:272px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:600;opacity:.85}
+.meta i{width:2px;height:36px;background:currentColor;opacity:.55}
+.logo{position:absolute;right:72px;top:274px;height:34px}
+.tx{position:absolute;left:72px;right:72px;top:360px}
+.lead{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.giant{display:inline-block;font-weight:900;letter-spacing:-.06em;line-height:.88;white-space:nowrap;margin:14px 0 18px -6px;font-size:200px}
+.giant em{font-style:normal;color:#e23a52}
+.sub{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.1;display:inline;background:linear-gradient(transparent 72%,#e23a5255 72%)}
+/* Laptop */
+.lap{position:absolute;left:50%;width:960px;margin-left:-480px;z-index:4}
+.lap .scr{position:relative;background:#0c0d11;border-radius:26px 26px 0 0;padding:18px 18px 22px;box-shadow:0 60px 120px rgba(0,0,0,.45)}
+.lap .vp{width:924px;height:578px;overflow:hidden;border-radius:6px;position:relative;background:#f7f3ee}
+.lap iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform:scale(.6417);transform-origin:0 0}
+.lap .base{height:30px;background:linear-gradient(#cfd2d8,#9fa3ab);border-radius:0 0 30px 30px;margin:0 -60px;position:relative}
+.lap .base:after{content:"";position:absolute;left:50%;top:0;width:180px;height:12px;margin-left:-90px;background:#8a8e96;border-radius:0 0 14px 14px}
+/* Handy */
+.ph2{position:absolute;left:50%;width:500px;height:1032px;margin-left:-250px;border-radius:76px;background:#0b0d14;padding:16px;box-shadow:0 0 0 3px #2b2f3d,0 0 0 6px #0b0d14,0 80px 160px rgba(0,0,0,.45);z-index:4}
+.ph2 .vp{width:468px;height:1000px;border-radius:60px;overflow:hidden;position:relative;background:#f7f3ee}
+.ph2 iframe{position:absolute;left:0;top:58px;width:390px;height:785px;border:0;transform:scale(1.2);transform-origin:0 0}
+.ph2 .isl{position:absolute;left:50%;top:30px;width:140px;height:40px;margin-left:-70px;border-radius:30px;background:#0b0d14;z-index:3}
+.tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(226,58,82,.35);border:4px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9;opacity:0;pointer-events:none}
+.lbl{position:absolute;background:#14161f;color:#fff;font-size:30px;font-weight:800;padding:18px 30px;border-radius:40px;white-space:nowrap;z-index:8;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lbl b{color:#ff4f63}
+.N .lbl{background:#fff;color:#14161f}
+/* Team */
+.tmc{position:absolute;top:720px;width:300px;border-radius:30px;overflow:hidden;background:#fff;color:#14161f;box-shadow:0 60px 120px rgba(0,0,0,.5);z-index:4;opacity:0}
+.tmc img{width:100%;height:300px;object-fit:cover;display:block}
+.tmc div{padding:20px 22px 24px}
+.tmc h3{font-size:36px;font-weight:900;letter-spacing:-.03em}
+.tmc span{display:block;font-size:22px;color:#6b6874;font-weight:600}
+.tmc b{display:inline-block;margin-top:14px;background:#14161f;color:#fff;font-size:20px;font-weight:800;padding:12px 18px;border-radius:30px}
+/* Summary */
+.sol{position:absolute;left:90px;right:90px;height:112px;border-radius:30px;display:flex;align-items:center;gap:26px;padding:0 34px;font-size:36px;font-weight:800;opacity:0}
+.sol:nth-child(odd){background:#fff;color:#14161f}.sol:nth-child(even){background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.18)}
+.sol .ok{flex:none;width:58px;height:58px;border-radius:50%;background:#ff4f63;color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* Ende */
+#H .pf{position:absolute;left:50%;top:430px;width:440px;height:440px;margin-left:-220px;border-radius:50%;padding:10px;background:conic-gradient(from 200deg,#e23a52,#b8203c 40%,rgba(226,58,82,.2) 70%,#e23a52)}
+#H .pf div{width:100%;height:100%;border-radius:50%;background:url(../img/kw51/atilla-rund.jpg) 50% 30%/cover;border:10px solid #f1ede4}
+#H .who{position:absolute;left:0;right:0;top:920px;text-align:center;font-size:26px;font-weight:800;letter-spacing:.2em;color:#e23a52}
+#H h2{position:absolute;left:60px;right:60px;top:975px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:1}
+#H h2 span{display:block;font-weight:500;font-size:62px;letter-spacing:-.035em;color:#6b6874;margin-bottom:10px}
+#H p{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:38px;font-weight:600;color:#4a4652;line-height:1.35}
+#H .btn{position:absolute;left:50%;top:1340px;transform:translateX(-50%);background:#14161f;color:#fff;font-size:38px;font-weight:800;padding:30px 56px;border-radius:60px;white-space:nowrap}
+#bar{gap:10px}
+.dev{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:4;pointer-events:none}
+.dev .lap{left:40px;margin-left:0;top:0}
+.dev .ph2{left:0;top:0;margin-left:0;transform-origin:0 0}
+.lap .vp{background:#F7F3EC}.ph2 .vp{background:#F7F3EC}
+.cap{right:360px}
+
+/* Premium-Geräte */
+.dev{transform-origin:50% 40%}
+.lap .scr{background:linear-gradient(180deg,#2c2d31,#18191c);border-radius:30px 30px 6px 6px;padding:16px 16px 26px;box-shadow:inset 0 0 0 1.5px #5b5d63,inset 0 0 0 3px #0a0a0c,0 70px 140px rgba(0,0,0,.5)}
+.lap .vp{border-radius:10px 10px 3px 3px}
+.lap .scr:before{content:"";position:absolute;left:50%;top:16px;width:118px;height:17px;margin-left:-59px;background:#0a0a0c;border-radius:0 0 11px 11px;z-index:6}
+.lap .scr:after{content:"";position:absolute;left:16px;right:16px;top:16px;bottom:26px;border-radius:10px 10px 3px 3px;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 42%);pointer-events:none;z-index:7}
+.lap .base{height:26px;margin:0 -72px;background:linear-gradient(180deg,#f2f3f5 0%,#d3d5da 30%,#a7aab1 75%,#80838a 100%);border-radius:3px 3px 44px 44px/3px 3px 26px 26px;box-shadow:0 34px 60px rgba(0,0,0,.5)}
+.lap .base:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.9);border-radius:3px}
+.lap .base:after{width:210px;height:9px;margin-left:-105px;background:linear-gradient(180deg,#9b9ea5,#c6c9ce);border-radius:0 0 12px 12px}
+.lap:after{content:"";position:absolute;left:-60px;right:-60px;bottom:-46px;height:70px;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);filter:blur(8px);z-index:-1}
+.ph2{border-radius:80px;background:#0f1012;padding:14px;box-shadow:0 0 0 2px #8a8d94,0 0 0 4px #4b4d53,0 0 0 7px #1b1c1f,0 90px 170px rgba(0,0,0,.6)}
+.ph2:before{content:"";position:absolute;left:-12px;top:230px;width:6px;height:72px;background:linear-gradient(90deg,#3e4045,#77797f);border-radius:3px 0 0 3px;box-shadow:0 100px 0 #5a5c61}
+.ph2:after{content:"";position:absolute;right:-12px;top:300px;width:6px;height:120px;background:linear-gradient(270deg,#3e4045,#77797f);border-radius:0 3px 3px 0}
+.ph2 .vp{width:472px;height:1004px;border-radius:66px}
+.ph2 .vp:after{content:"";position:absolute;inset:0;background:linear-gradient(122deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 40%);pointer-events:none;z-index:5}
+.ph2 .isl{top:24px;width:128px;height:38px;margin-left:-64px;background:#050506}
+
+.desk{position:absolute;left:0;width:1080px;height:1100px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 84%,transparent 100%);z-index:3}
+.cam{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0}
+.dimg{position:absolute;left:0;top:0;width:1672px;height:941px}
+.scr3d,.glr{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:matrix3d(0.5140797992,0.02569849446,0,9.173818142e-05,0.01366479513,0.4268727911,0,-1.274689108e-05,0,0,1,0,479,203,0,1)}
+.glr{pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 45%),radial-gradient(120% 120% at 50% 50%,transparent 70%,rgba(0,0,0,.18) 100%)}
+.dev .ph2{z-index:6}
+.desk:after{content:"";position:absolute;left:0;right:0;bottom:0;height:400px;background:linear-gradient(180deg,rgba(8,12,28,0),rgba(8,12,28,.92) 48%)}
+</style></head><body><div id="c">
+
+<div class="S" id="A"><div class="glow" style="top:1300px;background:radial-gradient(closest-side,rgba(196,97,58,.38),transparent)"></div>
+ <div class="meta"><span>03</span><i></i><span>Projekt</span></div><img class="logo" src="../../img/logo-pixel56.webp">
+ <div class="tx"><div class="lead">Keine Website. Bis jetzt:</div><div><div class="giant">main-sprache<em>.de</em></div></div><div class="sub">Unser neues Projekt, live.</div></div>
+ <div class="dev" id="dvA" style="top:800px"><div class="desk" id="dkA" style="top:-180px"><div class="cam" id="cmA"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LA" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PAw" style="left:22px;top:300px;transform:scale(0.64)"><div class="vp"><div class="isl"></div><iframe id="PA" src="msr/reel.html"></iframe></div></div></div>
+</div>
+
+<div class="S N" id="B"><div class="glow"></div>
+ <div class="hd"><div class="l">Der erste Eindruck:</div><div class="b">Ein <em>Kompass.</em></div></div>
+ <div class="dev" id="dvB" style="top:650px"><div class="desk" id="dkB" style="top:-90px"><div class="cam" id="cmB"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LB" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PBw" style="left:752px;top:330px;transform:scale(0.56)"><div class="vp"><div class="isl"></div><iframe id="PB" src="msr/reel.html"></iframe></div></div></div>
+ <div class="lbl" id="lB1" style="left:60px;top:1360px">Die Nadel <b>pendelt ein</b></div>
+ <div class="lbl" id="lB2" style="left:60px;top:1360px">Ein Klick zum <b>Erstgespräch</b></div>
+ <div class="cap" id="capB"></div>
+ <div class="ft"><span>MAIN-SPRACHE.DE · PROJEKT</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="C"><div class="glow"></div>
+ <div class="hd"><div class="l">Das ganze Angebot.</div><div class="b">Mit <em>echten</em> Fotos.</div></div>
+ <div class="dev" id="dvC" style="top:650px"><div class="desk" id="dkC" style="top:-90px"><div class="cam" id="cmC"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LC" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PCw" style="left:752px;top:330px;transform:scale(0.56)"><div class="vp"><div class="isl"></div><iframe id="PC" src="msr/reel.html"></iframe></div></div></div>
+ <div class="lbl" id="lC1" style="left:60px;top:1360px">6 Leistungen, <b>klar erklärt</b></div>
+ <div class="lbl" id="lC2" style="left:60px;top:1360px">Fotos aus dem <b>Unterricht</b></div>
+ <div class="cap" id="capC"></div>
+ <div class="ft"><span>MAIN-SPRACHE.DE · PROJEKT</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="D"><div class="glow"></div>
+ <div class="hd"><div class="l">Besucher tippen</div><div class="b">ihr <em>Niveau.</em></div></div>
+ <div class="dev" id="dvD" style="top:650px"><div class="desk" id="dkD" style="top:-90px"><div class="cam" id="cmD"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LD" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PDw" style="left:36px;top:330px;transform:scale(0.56)"><div class="vp"><div class="isl"></div><iframe id="PD" src="msr/reel.html"></iframe></div></div></div>
+ <div class="tap" id="tapD"></div>
+ <div class="lbl" id="lD1" style="right:60px;top:1360px">Antippen und <b>verstehen</b></div>
+ <div class="cap" id="capD" style="left:360px;right:72px"></div>
+ <div class="ft"><span>MAIN-SPRACHE.DE · PROJEKT</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="E"><div class="glow"></div>
+ <div class="hd"><div class="l">Klarer Weg.</div><div class="b">In <em>vier</em> Schritten.</div></div>
+ <div class="dev" id="dvE" style="top:650px"><div class="desk" id="dkE" style="top:-90px"><div class="cam" id="cmE"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LE" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PEw" style="left:752px;top:330px;transform:scale(0.56)"><div class="vp"><div class="isl"></div><iframe id="PE" src="msr/reel.html"></iframe></div></div></div>
+ <div class="lbl" id="lE1" style="left:60px;top:1360px">Für jedes <b>Alter</b></div>
+ <div class="lbl" id="lE2" style="left:60px;top:1360px">Ablauf <b>auf einen Blick</b></div>
+ <div class="cap" id="capE"></div>
+ <div class="ft"><span>MAIN-SPRACHE.DE · PROJEKT</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="F"><div class="glow"></div>
+ <div class="hd"><div class="l">Anfrage in</div><div class="b"><em>wenigen Klicks.</em></div></div>
+ <div class="dev" id="dvF" style="top:650px"><div class="desk" id="dkF" style="top:-90px"><div class="cam" id="cmF"><img class="dimg" src="../img/kw51/desk.png"><iframe id="LF" class="scr3d" src="msr/reel.html"></iframe><div class="glr"></div></div></div>
+ <div class="ph2" id="PFw" style="left:752px;top:330px;transform:scale(0.56)"><div class="vp"><div class="isl"></div><iframe id="PF" src="msr/reel.html"></iframe></div></div></div>
+ <div class="tap" id="tapF"></div>
+ <div class="lbl" id="lF1" style="left:60px;top:1360px">Auf <b>jedem Gerät</b></div>
+ <div class="cap" id="capF"></div>
+ <div class="ft"><span>MAIN-SPRACHE.DE · PROJEKT</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="G"><div class="glow"></div>
+ <div class="hd"><div class="l">Das steckt drin.</div><div class="b"><em>Speicher</em> dir das.</div></div>
+ <div id="sols">
+  <div class="sol" style="top:690px"><div class="ok">✓</div>Kompass-Animation als Marke</div>
+  <div class="sol" style="top:820px"><div class="ok">✓</div>Jede Leistung klar erklärt</div>
+  <div class="sol" style="top:950px"><div class="ok">✓</div>Echte Fotos statt Stockbilder</div>
+  <div class="sol" style="top:1080px"><div class="ok">✓</div>Niveau-Auswahl Alpha bis C2</div>
+  <div class="sol" style="top:1210px"><div class="ok">✓</div>Laptop und Handy, ein Design</div>
+ </div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="H"><div class="glow"></div>
+ <div class="pf"><div></div></div><div class="who">ATILLA · PIXEL56</div>
+ <h2><span>Noch keine Website?</span>Wir bauen sie dir.</h2>
+ <p>In 15 Minuten schauen wir,<br>was du brauchst.</p>
+ <div class="btn">Kostenloses Erstgespräch</div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div id="bar"><span>01 START</span><span>02 ANGEBOT</span><span>03 NIVEAU</span><span>04 ABLAUF</span><span>05 KONTAKT</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.DURATION=58;
+const SC=[['A',0,3.4],['B',3.2,13.2],['C',13,23.2],['D',23,32.2],['E',32,40.2],['F',40,49.2],['G',49,53.2],['H',53,99]];
+const BAR={B:0,C:1,D:2,E:3,F:4};
+const DARK={A:1,B:1,C:1,D:1,E:1,F:1,G:1,H:0};
+const LV=[['Alphabetisierung · Der allererste Schritt','Lesen und Schreiben lernen','Für Menschen, die das Lesen und Schreiben – auch in lateinischer Schrift – neu erlernen. Wir beginnen bei den Buchstaben und bauen Schritt für Schritt Sicherheit auf.'],
+['Niveau A1 · Elementare Sprachverwendung','Der Einstieg in die Sprache','Sie verstehen vertraute, alltägliche Ausdrücke, können sich vorstellen und einfache Fragen stellen und beantworten.'],
+['Niveau A2 · Elementare Sprachverwendung','Sicher in vertrauten Situationen','Sie verständigen sich in einfachen Routinesituationen – beim Einkaufen, beim Arzt oder im Gespräch über Familie und Arbeit.'],
+['Niveau B1 · Selbstständige Sprachverwendung','Im Alltag und Beruf zurechtkommen','Sie verstehen das Wichtigste, wenn es um vertraute Themen geht, können Erfahrungen und Pläne schildern und die meisten Alltagssituationen sprachlich meistern.'],
+['Niveau B2 · Selbstständige Sprachverwendung','Fließend und spontan kommunizieren','Sie verstehen auch komplexere Texte, unterhalten sich spontan und fließend und können Ihren Standpunkt klar begründen – häufig eine wichtige Voraussetzung für Ausbildung und Studium.'],
+['Niveau C1 · Kompetente Sprachverwendung','Souverän in Studium und Beruf','Sie verstehen anspruchsvolle, längere Texte, drücken sich flexibel und präzise aus und nutzen die Sprache wirkungsvoll im beruflichen und akademischen Umfeld.'],
+['Niveau C2 · Kompetente Sprachverwendung','Nahezu muttersprachliche Sicherheit','Sie verstehen praktisch alles mühelos, fassen Informationen aus verschiedenen Quellen zusammen und drücken auch feine Bedeutungsnuancen genau aus.']];
+function mkcap(id,txt,keys){const e=$(id);e.innerHTML=txt.split(' ').map(w=>`<w class="${keys.some(k=>w.replace(/[.,?!]/g,'')===k)?'k':''}">${w}</w>`).join(' ')}
+mkcap('capB','Die Nadel aus dem Logo pendelt sich beim Laden ein.',['Nadel','Logo']);
+mkcap('capC','Sechs Leistungen und Fotos aus dem echten Unterricht.',['Leistungen','Fotos']);
+mkcap('capD','Jede Stufe erklärt, was man dort lernt.',['Stufe']);
+mkcap('capE','Drei Zielgruppen. Vier klare Schritte.',['Zielgruppen.','Schritte.','Zielgruppen','Schritte']);
+mkcap('capF','Ausfüllen, abschicken, fertig.',['abschicken,','abschicken']);
+function cap(id,t,a,rate=.22){document.querySelectorAll('#'+id+' w').forEach((w,i)=>{const k=eo(p(t,a+i*rate,a+i*rate+.18));w.style.opacity=.16+.84*k;w.style.transform=`translateY(${(1-k)*14}px)`})}
+function hd(id,t,a){const h=document.querySelector('#'+id+' .hd');[...h.children].forEach((c,i)=>{const k=eo(p(t,a+.1+i*.18,a+.7+i*.18));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*50}px)`})}
+function lbl(id,t,a,b){const e=$(id);const k=Math.min(eob(p(t,a,a+.4)),1-p(t,b-.3,b));e.style.opacity=cl(Math.min(p(t,a,a+.25),1-p(t,b-.3,b)));e.style.transform=`scale(${.7+.3*cl(k,0,1.2)})`}
+function devin(k,t,a,dl=.6){const ph=$('P'+k+'w');const k2=eob(p(t,a+dl,a+dl+.8));ph.style.transform=`translateY(${(1-k2)*500}px) scale(.58)`;ph.style.opacity=p(t,a+dl,a+dl+.15);$('dk'+k).style.opacity=p(t,a-.2,a+.3)}
+function zm(k,t,a,b,fx,fy,z){const q=eio(p(t,a,a+1))-eio(p(t,b,b+.8));const zz=1+(z-1)*q;$('L'+k).style.transform=`translate(${(1-zz)*fx}px,${(1-zz)*fy}px) scale(${.6417*zz})`}
+const off=e=>{let y=0,n=e;while(n){y+=n.offsetTop;n=n.offsetParent}return y};
+const W=id=>$(id).contentWindow,Dc=id=>$(id).contentDocument;
+const VH=id=>id[0]=='L'?900:785;
+// Scroll-Plan pro Szene: [t0,t1,selector,offsetLaptop,offsetPhone]
+const PLAN={A:[[0,0,null,0,0]],
+ B:[[0,0,null,0,0],[10.4,11.8,'#leistungen',-250,-260]],
+ C:[[0,0,'#leistungen',-60,-60],[16.4,17.6,'#leistungen',330,700],[18.2,19.6,'#methode',-70,-40]],
+ D:[[0,0,'.levels',-250,-300]],
+ E:[[0,0,'#fuer-wen',-50,-40],[36,37.4,'#ablauf',-40,-30]],
+ F:[[0,0,'#form',-60,-90],[45.3,46.1,'#f-consent',-560,-470],[47.6,47.6,'#form',-260,-260]]};
+const T0={A:-20,B:4.2,C:3,D:13,E:23,F:30};
+let RV={},POS={};
+window.ready=async()=>{await document.fonts.ready;
+ const ids=[];for(const k of 'ABCDEF')ids.push('L'+k,'P'+k);
+ await Promise.all(ids.map(id=>new Promise(r=>{const f=$(id);if(f.contentDocument&&f.contentDocument.readyState=='complete')r();else f.onload=r})));
+ for(const id of ids){const d=Dc(id);await d.fonts.ready;await Promise.all([...d.images].map(i=>i.decode().catch(()=>0)));
+  d.querySelectorAll('.reveal').forEach(e=>{e.style.transition='none'});
+  RV[id]=[...d.querySelectorAll('.reveal')].map(e=>({e,top:off(e),h:e.offsetHeight,dl:e.classList.contains('d3')?.3:e.classList.contains('d2')?.2:e.classList.contains('d1')?.1:0}));
+  const k=id[1];POS[id]=PLAN[k].map(([a,b,s,ol,op])=>[a,b,s?off(d.querySelector(s))+(id[0]=='L'?ol:op):0])}
+ await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+ {const i=new Image();i.src='../img/kw51/atilla-rund.jpg';await i.decode().catch(()=>0)}
+ const g=document.querySelector('#A .giant');let lo=80,hi=360;while(hi-lo>1){const m=(lo+hi)>>1;g.style.fontSize=m+'px';if(g.getBoundingClientRect().width<=930)lo=m;else hi=m}g.style.fontSize=lo+'px';
+ return true};
+function scr(id,t){const P=POS[id];let y=P[0][2];for(let i=1;i<P.length;i++){const [a,b,v]=P[i];if(t>=a)y=y+(v-y)*(b>a?eio(p(t,a,b)):1)}return Math.max(0,y)}
+function drive(id,t){const w=W(id),d=Dc(id);if(!w||!RV[id])return;const y=scr(id,t);w.scrollTo(0,y);const k=id[1],s0=T0[k],vh=VH(id);
+ for(const r of RV[id]){let tr=null;if(k=='A')tr=-99;else{for(let tt=Math.max(s0,t-12);tt<=t;tt+=1/30){const yy=scr(id,tt);if(yy+vh-40>r.top+r.h*.12&&yy<r.top+r.h){tr=tt;break}}}
+  const pr=tr===null?0:eo(p(t,tr+r.dl,tr+r.dl+.9));r.e.style.opacity=pr;r.e.style.transform=pr>=1?'none':`translateY(${(1-pr)*28}px)`}
+ d.getAnimations().forEach(a=>{try{a.pause();a.currentTime=Math.max(0,(t-s0)*1000)}catch(e){}})}
+function tapPos(fid,el){const f=$(fid);const fr=f.getBoundingClientRect();if(!el)return null;const sc=fr.width/390;const r=el.getBoundingClientRect();return {x:fr.left+(r.left+r.width/2)*sc,y:fr.top+(r.top+r.height/2)*sc}}
+function taps(tid,fid,TAPS,t){let tp=null;for(const x of TAPS){if(t>=x[0]-.5&&t<x[0]+.35)tp=x}
+ const tap=$(tid);if(tp){const pos=tapPos(fid,tp[1]());if(pos){const q=p(t,tp[0]-.5,tp[0]),pr=p(t,tp[0],tp[0]+.35);tap.style.left=pos.x+'px';tap.style.top=pos.y+'px';tap.style.opacity=Math.min(q*2,1-pr);tap.style.transform=`scale(${(1.3-.4*eo(q)+.4*pr)*.7})`}}else tap.style.opacity=0}
+function level(id,t){const d=Dc(id);if(!d||!RV[id])return;const btns=d.querySelectorAll('.lv');const TP=[[25.6,1],[27.4,4],[29.2,6]];
+ let L=3,tl=-9,prevL=3;for(const [ts,i] of TP){if(t>=ts){prevL=L;L=i;tl=ts}}
+ btns.forEach((b,j)=>{b.style.transition='none';b.classList.toggle('active',j==L)});
+ const box=d.getElementById('lvContent');if(box.dataset.l!=String(L)){box.innerHTML='<span class="tag">'+LV[L][0]+'</span><h3>'+LV[L][1]+'</h3><p>'+LV[L][2]+'</p>';box.dataset.l=L}
+ box.classList.remove('fade-swap');const fk=eo(p(t,tl,tl+.45));box.style.opacity=fk;box.style.transform=`translateY(${(1-fk)*8}px)`;
+ const bw=i=>Math.round((i+1)/7*100);const bk=eo(p(t,tl,tl+.6));const bb=d.getElementById('lvBar');bb.style.transition='none';bb.style.width=(bw(prevL)+(bw(L)-bw(prevL))*bk)+'%';return btns}
+function form(id,t){const d=Dc(id);if(!d||!RV[id])return;const N='Max Mustermann',M='max@beispiel.de';
+ d.getElementById('f-name').value=N.slice(0,Math.floor(N.length*p(t,42.2,43.2)));d.getElementById('f-mail').value=M.slice(0,Math.floor(M.length*p(t,43.6,44.6)));
+ d.querySelectorAll('.chips input').forEach((c,j)=>c.checked=(j==0&&t>=44.9));
+ d.getElementById('f-consent').checked=t>=46.6;d.getElementById('form').classList.toggle('sent',t>=47.6);
+ d.querySelectorAll('input,textarea,select,.chips span').forEach(e=>e.style.transition='none')}
+function cam(k,t,a,b){const d=$('dv'+k);const q=eio(p(t,a,b));d.style.transform=`perspective(2800px) rotateX(${3.5-1.5*q}deg) rotateY(${-6+5*q}deg)`}
+const CEN=[806,390],COMP=[934.2, 359.4],PHOT=[920.6, 395.4];
+function camset(k,sc,cx,cy){$('cm'+k).style.transform=`translate(${540-sc*cx}px,${550-sc*cy}px) scale(${sc})`}
+function lerp3(a,b,q){return a.map((v,i)=>v+(b[i]-v)*q)}
+function camK(k,t,keys){let v=keys[0].slice(1);for(let i=1;i<keys.length;i++){const [t0,t1]=[keys[i-1][0],keys[i][0]];if(t>=t0)v=lerp3(keys[i-1].slice(1),keys[i].slice(1),eio(p(t,t0,t1)))}camset(k,...v)}
+function render(t){
+ for(const [id,a,b] of SC){const e=$(id);let k=id=='A'?(1-p(t,b-.45,b)):Math.min(p(t,a,a+.45),1-p(t,b-.45,b));e.style.opacity=k;e.style.visibility=k>0?'visible':'hidden'}
+ let cur=-1,dark=1;for(const [id,a,b] of SC){if(t>=a+.2&&t<b-.2){if(id in BAR)cur=BAR[id];dark=DARK[id]}}
+ const bar=$('bar');bar.style.opacity=(t>3.4&&t<49)?Math.min(p(t,3.4,3.9),1-p(t,48.6,49)):0;bar.style.color=dark?'#f5f4f1':'#14161f';
+ [...bar.children].forEach((s,i)=>{s.className=i==cur?'on':'';s.style.background=i==cur?(dark?'#f5f4f1':'#14161f'):'transparent';s.style.color=i==cur?(dark?'#14161f':'#fff'):''});
+ // A Cover
+ drive('LA',t);drive('PA',t);camset('A',1.22+.05*p(t,0,3.4),800,430);
+ // B
+ hd('B',t,3.3);camK('B',t,[[3.2,1.08,790,470],[4.6,1.08,790,470],[6.4,1.68,806,390],[7.0,1.68,806,390],[8.0,2.7,COMP[0],COMP[1]],[9.6,2.7,COMP[0],COMP[1]],[10.4,1.68,806,390]]);devin('B',t,3.5,2.9);drive('LB',t);drive('PB',t);lbl('lB1',t,6.6,9.6);lbl('lB2',t,10.4,13.2);cap('capB',t,4.6,.26);
+ // C
+ hd('C',t,13.1);camK('C',t,[[13,1.45,806,410],[14.6,1.68,806,390],[20.1,1.68,806,390],[21.0,2.4,PHOT[0],PHOT[1]],[22.6,2.4,PHOT[0],PHOT[1]]]);devin('C',t,13.3);drive('LC',t);drive('PC',t);lbl('lC1',t,15.2,18.2);lbl('lC2',t,20,23.2);cap('capC',t,14.4,.24);
+ // D
+ hd('D',t,23.1);camK('D',t,[[23,1.5,806,410],[24.6,1.68,806,390]]);devin('D',t,23.3);drive('LD',t);drive('PD',t);level('LD',t);const bt=level('PD',t);
+ if(bt)taps('tapD','PD',[[25.6,1],[27.4,4],[29.2,6]].map(([ts,i])=>[ts,()=>bt[i]]),t);
+ lbl('lD1',t,29.8,32.2);cap('capD',t,24.4,.26);
+ // E
+ hd('E',t,32.1);camK('E',t,[[32,1.45,806,410],[33.6,1.68,806,390],[40,1.75,806,390]]);devin('E',t,32.3);drive('LE',t);drive('PE',t);lbl('lE1',t,33.8,36);lbl('lE2',t,37.6,40.2);cap('capE',t,33.4,.26);
+ // F
+ hd('F',t,40.1);camK('F',t,[[40,1.5,806,410],[41.6,1.68,806,390]]);devin('F',t,40.3);drive('LF',t);drive('PF',t);form('LF',t);form('PF',t);
+ {const d=Dc('PF');if(d&&RV.PF)taps('tapF','PF',[[42,()=>d.getElementById('f-name')],[43.4,()=>d.getElementById('f-mail')],[44.9,()=>d.querySelectorAll('.chips span')[0]],[46.6,()=>d.getElementById('f-consent')],[47.3,()=>d.querySelector('#form button')]],t)}
+ lbl('lF1',t,47.9,49.2);cap('capF',t,41.4,.3);
+ // G
+ hd('G',t,49.1);document.querySelectorAll('.sol').forEach((e,i)=>{const k=eob(p(t,49.5+i*.4,50.1+i*.4));e.style.opacity=p(t,49.5+i*.4,49.8+i*.4);e.style.transform=`translateY(${(1-k)*90}px) scale(${.92+.08*k})`});
+ // H
+ const gk=eob(p(t,53.3,54.1));document.querySelector('#H .pf').style.transform=`scale(${.7+.3*gk})`;
+ ['#H .who','#H h2','#H p','#H .btn'].forEach((s,i)=>{const e=document.querySelector(s);const k=eo(p(t,53.7+i*.25,54.3+i*.25));e.style.opacity=k;e.style.marginTop=(1-k)*40+'px'});
+}
+</script></body></html>

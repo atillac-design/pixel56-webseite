@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Lumen – Haar & Farbe (Beispiel)</title>
+<style>
+@font-face{font-family:Fr;font-weight:400;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:Fr;font-weight:500;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2)}
+@font-face{font-family:Fr;font-weight:600;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:DM;font-weight:400;src:url(/node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:500;src:url(/node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(/node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+:root{--bg:#f7f3ee;--bg2:#efe8df;--ink:#1d1b1f;--mu:#6f6870;--ac:#a8834f;--ac2:#8d6c3d;--line:#e2d9cd}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:DM,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:Fr,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.eye{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ac2);display:flex;align-items:center;gap:12px}
+.eye:before{content:"";width:32px;height:1.5px;background:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:40px;padding:16px 28px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}
+.btn.l{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.g{background:var(--ac);color:#fff}
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,238,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:Fr;font-size:26px;font-weight:500;letter-spacing:-.01em}
+.logo small{display:block;font-family:DM;font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--mu);margin-top:-2px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
+nav .btn{padding:12px 22px;font-size:14px}
+.burger{display:none;width:26px;height:16px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative}
+.burger:after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--ink)}
+/* Hero */
+.hero{padding:56px 0 40px}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:70px;margin:22px 0 22px}
+.hero h1 em{font-style:normal;color:var(--ac2)}
+.hero p{font-size:19px;color:var(--mu);max-width:470px}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.trust{display:flex;gap:34px;margin-top:40px;font-size:14px;color:var(--mu)}
+.trust b{display:block;font-family:Fr;font-size:30px;font-weight:500;color:var(--ink)}
+.hero .pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1.05}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.chip{position:absolute;left:22px;bottom:22px;background:rgba(255,255,255,.94);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.chip i{width:10px;height:10px;border-radius:50%;background:#3aa76d;box-shadow:0 0 0 5px rgba(58,167,109,.18)}
+.chip b{display:block}
+/* Leistungen */
+section{padding:90px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.sh h2{font-size:54px;margin-top:14px;max-width:620px}
+.sh p{color:var(--mu);max-width:380px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.svc .r{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc .r h3{font-size:25px}
+.svc .r span{display:block;font-size:14px;color:var(--mu);margin-top:4px}
+.svc .r b{font-family:Fr;font-size:24px;font-weight:500;white-space:nowrap}
+/* Termin */
+.book{background:var(--ink);color:#fff;border-radius:34px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;overflow:hidden;position:relative}
+.book h2{font-size:52px;margin-top:14px}.book .eye{color:#d7b98a}
+.book p{color:#b9b2b9;margin-top:16px;max-width:380px}
+.bimg{margin-top:34px;border-radius:22px;overflow:hidden;aspect-ratio:1.6}
+.bimg img{width:100%;height:100%;object-fit:cover}
+.wid{background:#fff;color:var(--ink);border-radius:26px;padding:30px}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps span{flex:1;height:5px;border-radius:5px;background:#ece5da}
+.steps span.on{background:var(--ac)}
+.wid h4{font-family:Fr;font-size:24px;font-weight:500;margin-bottom:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:10px;font-weight:500;font-size:16px}
+.opt small{color:var(--mu);font-weight:400}
+.opt.on{border-color:var(--ink);background:#faf7f2;box-shadow:inset 0 0 0 1px var(--ink)}
+.sty{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sty div{border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-size:14px;font-weight:700}
+.sty div img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 8px}
+.sty div.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.days div{border:1.5px solid var(--line);border-radius:14px;padding:10px 0;text-align:center;font-size:13px;color:var(--mu)}
+.days div b{display:block;font-size:19px;color:var(--ink)}
+.days div.on{background:var(--ink);border-color:var(--ink);color:#cfc8cf}.days div.on b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times div{border:1.5px solid var(--line);border-radius:12px;padding:11px 0;text-align:center;font-weight:700;font-size:15px}
+.times div.x{color:#c9c2b8;text-decoration:line-through}
+.times div.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.wid .go{width:100%;justify-content:center;margin-top:18px}
+.pane{display:none}.pane.on{display:block}
+.done{text-align:center;padding:24px 0}
+.done .ok{width:74px;height:74px;border-radius:50%;background:#3aa76d;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.done p{color:var(--mu);margin-top:8px}
+/* Team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tm{background:#fff;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.tm img{width:100%;aspect-ratio:1;object-fit:cover}
+.tm .i{padding:22px 24px 26px}
+.tm h3{font-size:28px}.tm span{color:var(--mu);font-size:15px}
+.tm .btn{margin-top:16px;padding:12px 20px;font-size:14px}
+/* Ergebnisse */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gal figure{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:.8}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:30px;padding:8px 16px;font-size:14px;font-weight:700}
+/* Stimmen */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.st{color:var(--ac);letter-spacing:3px;font-size:18px}
+.rv p{font-family:Fr;font-size:21px;line-height:1.35;margin:14px 0 18px}
+.rv span{font-size:14px;color:var(--mu)}
+/* Karriere */
+.job{background:var(--bg2);border-radius:34px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.job .t{padding:56px}
+.job h2{font-size:48px;margin:14px 0 16px}
+.job ul{list-style:none;margin:22px 0 28px}
+.job li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
+.job li:before{content:"✓";color:var(--ac2);font-weight:700;margin-right:12px}
+.job .im{height:520px}.job .im img{width:100%;height:100%;object-fit:cover}
+/* Kontakt */
+.kt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.kt div{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.kt h3{font-size:24px;margin-bottom:10px}
+.kt p{color:var(--mu);font-size:16px}
+footer{padding:40px 0 60px;text-align:center;color:var(--mu);font-size:13px}
+.wa{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(37,211,102,.45);z-index:60}
+.wa svg{width:32px;height:32px}
+.demo{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.2em;padding:6px 14px;border-radius:20px;z-index:70;opacity:.85}
+@media(max-width:700px){
+ .w{padding:0 20px}
+ nav .w{height:64px} nav ul,nav .btn{display:none}.burger{display:block}
+ .logo{font-size:22px}
+ .hero{padding:22px 0 10px}.hero .w{grid-template-columns:1fr;gap:26px}
+ .hero h1{font-size:44px;margin:14px 0}.hero p{font-size:16px}
+ .hero .cta{margin-top:22px}.hero .btn{padding:14px 22px;font-size:15px}
+ .trust{gap:22px;margin-top:24px}.trust b{font-size:24px}
+ .hero .pic{aspect-ratio:1.1;order:-1}
+ section{padding:56px 0}
+ .sh{display:block;margin-bottom:26px}.sh h2{font-size:36px}.sh p{margin-top:10px;font-size:15px}
+ .svc{grid-template-columns:1fr}.svc .r h3{font-size:20px}.svc .r b{font-size:19px}
+ .book{grid-template-columns:1fr;padding:26px;gap:24px;border-radius:26px}.book h2{font-size:34px}.bimg{display:none}
+ .wid{padding:20px}.opt small{font-size:12px;white-space:nowrap;margin-left:8px}.sty div img{width:52px;height:52px}
+ .team,.gal,.rev,.kt{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr 1fr;gap:8px}.gal figcaption{display:none}
+ .job{grid-template-columns:1fr}.job .t{padding:28px}.job h2{font-size:32px}.job .im{height:240px}
+ .demo{top:72px}
+}
+</style></head><body>
+<nav><div class="w"><div class="logo">Atelier Lumen<small>HAAR & FARBE</small></div>
+<ul><li>Leistungen</li><li>Team</li><li>Ergebnisse</li><li>Karriere</li><li>Kontakt</li></ul>
+<a class="btn" href="#termin">Termin buchen</a><div class="burger"></div></div></nav>
+<div class="demo">BEISPIEL-WEBSITE</div>
+
+<header class="hero" id="top"><div class="w">
+ <div><div class="eye">Friseur in deiner Stadt</div>
+ <h1>Dein Lieblingslook. <em>Online gebucht.</em></h1>
+ <p>Schnitt, Farbe, Balayage. Wähl deine Leistung, deine Stylistin und deine Uhrzeit. In 30 Sekunden, auch um 23 Uhr.</p>
+ <div class="cta"><a class="btn" href="#termin">Termin buchen →</a><a class="btn l" href="#leistungen">Preise ansehen</a></div>
+ <div class="trust"><div><b>4,9 ★</b>Google-Bewertungen</div><div><b>3</b>Stylisten</div><div><b>Mo–Sa</b>auch abends</div></div></div>
+ <div class="pic"><img src="img/hero.jpg"><div class="chip"><i></i><div><b>Heute noch frei</b>16:30 · 18:00</div></div></div>
+</div></header>
+
+<section id="leistungen"><div class="w">
+ <div class="sh"><div><div class="eye">Leistungen & Preise</div><h2>Du weißt vorher, was es kostet.</h2></div><p>Keine Überraschung an der Kasse. Alle Preise inklusive Waschen und Styling.</p></div>
+ <div class="svc">
+  <div class="r"><div><h3>Damenhaarschnitt</h3><span>Beratung, Waschen, Schnitt, Föhnen</span></div><b>ab 49 €</b></div>
+  <div class="r"><div><h3>Balayage</h3><span>Natürliche Farbverläufe, inkl. Pflege</span></div><b>ab 149 €</b></div>
+  <div class="r"><div><h3>Herrenhaarschnitt</h3><span>Schnitt, Konturen, Styling</span></div><b>ab 29 €</b></div>
+  <div class="r"><div><h3>Färben</h3><span>Ansatz oder komplett</span></div><b>ab 69 €</b></div>
+  <div class="r"><div><h3>Bart</h3><span>Trimmen, Konturen, heißes Tuch</span></div><b>ab 19 €</b></div>
+  <div class="r"><div><h3>Hochsteckfrisur</h3><span>Für Hochzeit und Anlass</span></div><b>ab 59 €</b></div>
+ </div></div></section>
+
+<section id="termin" style="padding-top:20px"><div class="w"><div class="book">
+ <div><div class="eye">Online-Termin</div><h2>In 3 Schritten zu deinem Termin.</h2><p>Kein Anruf, keine Warteschleife. Du bekommst sofort eine Bestätigung und am Vortag eine Erinnerung.</p><div class="bimg"><img src="img/detail.jpg"></div></div>
+ <div class="wid" id="wid">
+  <div class="steps"><span class="on"></span><span></span><span></span></div>
+  <div class="pane on" id="p1"><h4>1. Was dürfen wir machen?</h4>
+   <div class="opt">Damenhaarschnitt<small>60 Min · ab 49 €</small></div><div class="opt">Balayage<small>150 Min · ab 149 €</small></div><div class="opt">Herrenhaarschnitt<small>30 Min · ab 29 €</small></div><div class="opt">Färben<small>90 Min · ab 69 €</small></div></div>
+  <div class="pane" id="p2"><h4>2. Bei wem?</h4>
+   <div class="sty"><div><img src="img/mara.jpg">Mara</div><div><img src="img/sabine.jpg">Sabine</div><div><img src="img/deniz.jpg">Deniz</div></div></div>
+  <div class="pane" id="p3"><h4>3. Wann passt es dir?</h4>
+   <div class="days"><div>Mo<b>14</b></div><div>Di<b>15</b></div><div>Mi<b>16</b></div><div>Do<b>17</b></div><div>Fr<b>18</b></div></div>
+   <div class="times"><div class="x">09:00</div><div>10:30</div><div class="x">12:00</div><div>14:00</div><div>15:30</div><div class="x">16:30</div><div>18:00</div><div>19:00</div></div>
+   <a class="btn go">Termin bestätigen</a></div>
+  <div class="pane" id="p4"><div class="done"><div class="ok">✓</div><h4>Gebucht!</h4><p id="sum">Balayage bei Sabine<br>Mi, 16.12. · 14:00 Uhr</p><p>Bestätigung kommt per Mail und WhatsApp.</p></div></div>
+ </div></div></div></section>
+
+<section id="team"><div class="w">
+ <div class="sh"><div><div class="eye">Unser Team</div><h2>Such dir aus, wer dir die Haare macht.</h2></div><p>Jede Stylistin hat ihren eigenen Kalender. Du buchst direkt bei ihr.</p></div>
+ <div class="team">
+  <div class="tm"><img src="img/mara.jpg"><div class="i"><h3>Mara</h3><span>Kurzhaar & Schnitte</span><br><a class="btn">Bei Mara buchen</a></div></div>
+  <div class="tm"><img src="img/sabine.jpg"><div class="i"><h3>Sabine</h3><span>Balayage & Farbe</span><br><a class="btn">Bei Sabine buchen</a></div></div>
+  <div class="tm"><img src="img/deniz.jpg"><div class="i"><h3>Deniz</h3><span>Herren & Bart</span><br><a class="btn">Bei Deniz buchen</a></div></div>
+ </div></div></section>
+
+<section id="ergebnisse" style="padding-top:20px"><div class="w">
+ <div class="sh"><div><div class="eye">Ergebnisse</div><h2>So gehen unsere Kundinnen raus.</h2></div></div>
+ <div class="gal"><figure><img src="img/bob.jpg"><figcaption>Bob, glatt</figcaption></figure><figure><img src="img/locken.jpg"><figcaption>Locken & Balayage</figcaption></figure><figure><img src="img/balayage.jpg"><figcaption>Blond-Balayage</figcaption></figure></div>
+</div></section>
+
+<section id="stimmen" style="padding-top:20px"><div class="w">
+ <div class="sh"><div><div class="eye">Bewertungen</div><h2>Was Kundinnen sagen.</h2></div><p>Beispieltexte für diese Beispiel-Website.</p></div>
+ <div class="rev">
+  <div class="rv"><div class="st">★★★★★</div><p>„Abends um elf gebucht, am nächsten Tag drangekommen. Und die Farbe ist ein Traum.“</p><span>Beispiel-Bewertung</span></div>
+  <div class="rv"><div class="st">★★★★★</div><p>„Endlich wusste ich vorher, was es kostet. Kein Herumdrucksen an der Kasse.“</p><span>Beispiel-Bewertung</span></div>
+  <div class="rv"><div class="st">★★★★★</div><p>„Ich buche immer direkt bei Mara. Zwei Klicks, fertig.“</p><span>Beispiel-Bewertung</span></div>
+ </div></div></section>
+
+<section id="karriere" style="padding-top:20px"><div class="w"><div class="job">
+ <div class="t"><div class="eye">Karriere</div><h2>Komm ins Team. Bewerbung in 60 Sekunden.</h2><p style="color:var(--mu)">Kein Anschreiben, kein Lebenslauf nötig. Drei Fragen beantworten, wir melden uns.</p>
+ <ul><li>Feste Stammkundschaft vom ersten Tag</li><li>Weiterbildung in Farbe & Balayage</li><li>Kein Sonntag, planbare Schichten</li></ul><a class="btn g">Jetzt in 60 Sekunden bewerben</a></div>
+ <div class="im"><img src="img/lea.jpg" style="object-position:50% 40%"></div></div></div></section>
+
+<section id="kontakt" style="padding-top:20px"><div class="w"><div class="kt">
+ <div><h3>Öffnungszeiten</h3><p>Mo–Fr 9–20 Uhr<br>Sa 9–16 Uhr</p></div>
+ <div><h3>Anfahrt</h3><p>Musterstraße 12<br>Parken direkt vor der Tür</p></div>
+ <div><h3>Fragen?</h3><p>Schreib uns auf WhatsApp.<br>Wir antworten meist innerhalb einer Stunde.</p></div>
+</div></div></section>
+<footer>Atelier Lumen ist ein erfundener Salon. Beispiel-Website von Pixel56.</footer>
+<a class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+<script>
+// Steuerung für das Reel
+const W=document.getElementById('wid');
+window.bk={
+ step(n){W.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==n-1));W.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<Math.min(n,3)))},
+ pick(pane,sel,i){const els=W.querySelectorAll('#p'+pane+' '+sel);els.forEach((e,j)=>e.classList.toggle('on',j===i))},
+ reset(){this.step(1);W.querySelectorAll('.on').forEach(e=>{if(!e.classList.contains('pane'))e.classList.remove('on')});this.step(1)}
+};
+</script>
+</body></html>

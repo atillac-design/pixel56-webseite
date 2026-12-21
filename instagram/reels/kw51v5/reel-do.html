@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig}
+.S{position:absolute;inset:0;opacity:0;visibility:hidden}
+.N{background:linear-gradient(180deg,#070a16 0%,#0f1630 38%,#1d2b5c 78%,#2a3d7a 100%);color:#f5f4f1}
+.L{background:#f1ede4;color:#14161f}
+.bg{position:absolute;inset:-20px;background-repeat:no-repeat;background-size:1130px auto;background-position:50% 0}
+.shN{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,16,.7) 0%,rgba(5,7,16,.25) 28%,rgba(5,7,16,.15) 50%,rgba(5,7,16,.55) 75%,rgba(5,7,16,.9) 92%)}
+.shL{position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,237,228,.92) 0%,rgba(241,237,228,.55) 26%,rgba(241,237,228,.1) 45%,rgba(241,237,228,.15) 70%,rgba(241,237,228,.85) 90%)}
+#bar{position:absolute;left:72px;right:72px;top:240px;display:flex;gap:12px;z-index:20;opacity:0}
+#bar span{flex:1;text-align:center;padding:14px 0;border-radius:40px;font-size:22px;font-weight:800;letter-spacing:.08em;border:2px solid currentColor;opacity:.4;backdrop-filter:blur(6px)}
+#bar span.on{opacity:1}
+.hd{position:absolute;left:72px;right:72px;top:345px;z-index:5}
+.hd .l{font-size:60px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.hd .b{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.98;margin-top:6px}
+.hd .b em{font-style:normal;color:#ff4f63}.L .hd .b em{color:#e23a52}
+.N .hd{text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.ft{position:absolute;left:72px;right:72px;top:1626px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:6}
+.ft img{height:36px}
+/* Prompt-Karte */
+.pc{position:absolute;left:72px;right:72px;border-radius:34px;background:#fff;color:#14161f;padding:40px 44px 44px;z-index:6;box-shadow:0 60px 120px rgba(0,0,0,.4)}
+.L .pc{box-shadow:0 50px 110px rgba(20,22,31,.22)}
+.pc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.pc .h span{font-size:24px;font-weight:800;letter-spacing:.14em;color:#e23a52;display:flex;align-items:center;gap:14px}
+.pc .h span i{width:14px;height:14px;border-radius:50%;background:#e23a52}
+.pc .h b{font-size:24px;font-weight:800;background:#14161f;color:#fff;padding:8px 16px;border-radius:20px}
+.pc .t{font-size:38px;font-weight:600;line-height:1.36;color:#24262f;min-height:300px}
+.pc .t b{font-weight:800;color:#14161f;background:linear-gradient(transparent 60%,rgba(226,58,82,.25) 60%)}
+.caret{display:inline-block;width:4px;height:42px;background:#e23a52;vertical-align:-8px;margin-left:3px}
+/* Tabelle */
+#tab{position:absolute;left:72px;right:72px;top:980px;border-radius:30px;background:#14161f;color:#fff;padding:30px 36px;z-index:7;opacity:0;box-shadow:0 50px 110px rgba(20,22,31,.35)}
+#tab .tt{font-size:22px;font-weight:800;letter-spacing:.14em;color:#ff4f63;margin-bottom:12px}
+#tab .r{display:grid;grid-template-columns:90px 1fr 250px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.12);font-size:30px;font-weight:700;opacity:0}
+#tab .r b{font-size:30px;font-weight:900;color:#ff4f63}
+#tab .r span{text-align:right;color:#cfd3e0;font-weight:600;font-size:26px}
+/* Summary */
+.sol{position:absolute;left:72px;right:72px;height:120px;border-radius:30px;display:flex;align-items:center;gap:26px;padding:0 32px;font-size:34px;font-weight:800;opacity:0}
+.sol:nth-child(odd){background:#fff;color:#14161f}.sol:nth-child(even){background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.18)}
+.sol .n{flex:none;width:64px;height:64px;border-radius:18px;background:#ff4f63;color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.sol small{display:block;font-size:24px;font-weight:600;opacity:.65;margin-top:2px}
+/* Cover */
+.meta{position:absolute;left:72px;top:272px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:600;opacity:.85}
+.meta i{width:2px;height:36px;background:currentColor;opacity:.55}
+.logo{position:absolute;right:72px;top:274px;height:34px}
+.tx{position:absolute;left:72px;right:72px;top:360px}
+.lead{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.giant{display:inline-block;font-weight:900;letter-spacing:-.06em;line-height:.88;white-space:nowrap;margin:14px 0 18px -6px;font-size:200px}
+.giant em{font-style:normal;color:#e23a52}
+.sub{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.1;display:inline;background:linear-gradient(transparent 72%,#e23a5255 72%)}
+/* Ende */
+#G .pf{position:absolute;left:50%;top:430px;width:440px;height:440px;margin-left:-220px;border-radius:50%;padding:10px;background:conic-gradient(from 200deg,#e23a52,#b8203c 40%,rgba(226,58,82,.2) 70%,#e23a52)}
+#G .pf div{width:100%;height:100%;border-radius:50%;background:url(../img/kw51/atilla-rund.jpg) 50% 30%/cover;border:10px solid #f1ede4}
+#G .who{position:absolute;left:0;right:0;top:920px;text-align:center;font-size:26px;font-weight:800;letter-spacing:.2em;color:#e23a52}
+#G h2{position:absolute;left:60px;right:60px;top:975px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:1}
+#G h2 span{display:block;font-weight:500;font-size:62px;letter-spacing:-.035em;color:#6b6874;margin-bottom:10px}
+#G p{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:38px;font-weight:600;color:#4a4652;line-height:1.35}
+#G .btn{position:absolute;left:50%;top:1340px;transform:translateX(-50%);background:#14161f;color:#fff;font-size:38px;font-weight:800;padding:30px 56px;border-radius:60px;white-space:nowrap}
+</style></head><body><div id="c">
+
+<div class="S L" id="A"><div class="bg" id="bgA" style="background-image:url(../img/kw51/sanduhr.png);inset:0;background-size:1080px auto"></div>
+ <div class="meta"><span>04</span><i></i><span>KI konkret</span></div><img class="logo" src="../../img/logo-pixel56-dunkel.webp">
+ <div class="tx"><div class="lead">So planst du</div><div><div class="giant">202<em>7</em></div></div><div class="sub">in 30 Minuten. Mit 5 Prompts.</div></div>
+</div>
+
+<div class="S N" id="B"><div class="bg" id="bgB" style="background-image:url(../img/kw51/rueckblick.png)"></div><div class="shN"></div>
+ <div class="hd"><div class="l">Erst zurückschauen.</div><div class="b" id="hB">Wo kam das <em>Geld</em> her?</div></div>
+ <div class="pc" id="pB" style="top:1010px"><div class="h"><span><i></i>PROMPT</span><b id="nB">1/5</b></div><div class="t" id="tB"></div></div>
+ <div class="ft"><span>CHATGPT ODER CLAUDE</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="C"><div class="bg" id="bgC" style="background-image:url(../img/kw51/ziele.png)"></div><div class="shL"></div>
+ <div class="hd"><div class="l">Dann genau 3 Ziele.</div><div class="b">Mit <em>Zahl</em> und Datum.</div></div>
+ <div class="pc" id="pC" style="top:1010px"><div class="h"><span><i></i>PROMPT</span><b>3/5</b></div><div class="t" id="tC"></div></div>
+ <div class="ft"><span>CHATGPT ODER CLAUDE</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="S L" id="D"><div class="bg" id="bgD" style="background-image:url(../img/kw51/planer.png)"></div><div class="shL"></div>
+ <div class="hd"><div class="l">Aus Zielen wird</div><div class="b">ein <em>Plan.</em></div></div>
+ <div class="pc" id="pD" style="top:640px"><div class="h"><span><i></i>PROMPT</span><b>4/5</b></div><div class="t" id="tD" style="min-height:250px"></div></div>
+ <div id="tab"><div class="tt">BEISPIEL-ERGEBNIS</div>
+  <div class="r"><b>Q1</b>Website überarbeiten<span>10 Anfragen/Monat</span></div>
+  <div class="r"><b>Q2</b>Google-Bewertungen<span>+30 neue</span></div>
+  <div class="r"><b>Q3</b>Neue Fachkraft<span>1 Stelle besetzt</span></div>
+  <div class="r"><b>Q4</b>Preise anpassen<span>+8 % Umsatz</span></div>
+ </div>
+ <div class="ft"><span>CHATGPT ODER CLAUDE</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="S N" id="E"><div class="bg" id="bgE" style="background-image:url(../img/kw51/kaffee.png)"></div><div class="shN"></div>
+ <div class="hd"><div class="l">Und am Montag?</div><div class="b"><em>5 Aufgaben.</em> Je 60 Min.</div></div>
+ <div class="pc" id="pE" style="top:1010px"><div class="h"><span><i></i>PROMPT</span><b>5/5</b></div><div class="t" id="tE"></div></div>
+ <div class="ft"><span>CHATGPT ODER CLAUDE</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S N" id="F">
+ <div class="hd"><div class="l">Deine 5 Prompts.</div><div class="b"><em>Speicher</em> dir das.</div></div>
+ <div id="sols">
+  <div class="sol" style="top:660px"><div class="n">1</div><div>Was hat Geld gebracht?<small>Rückblick Kunden & Leistungen</small></div></div>
+  <div class="sol" style="top:800px"><div class="n">2</div><div>Was frisst Zeit?<small>Abgeben, automatisieren, streichen</small></div></div>
+  <div class="sol" style="top:940px"><div class="n">3</div><div>3 Ziele mit Zahl<small>Messbar und mit Datum</small></div></div>
+  <div class="sol" style="top:1080px"><div class="n">4</div><div>Plan Q1 bis Q4<small>Eine Aufgabe, eine Zahl pro Quartal</small></div></div>
+  <div class="sol" style="top:1220px"><div class="n">5</div><div>Woche 1<small>5 Aufgaben, je 60 Minuten</small></div></div>
+ </div>
+ <div class="ft"><span>ALLE PROMPTS IN DER CAPTION</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="G">
+ <div class="pf"><div></div></div><div class="who">ATILLA · PIXEL56</div>
+ <h2><span>Plan steht. Und jetzt?</span>Wir setzen ihn um.</h2>
+ <p>Website, Anzeigen, Mitarbeiter:<br>15 Minuten, und du weißt, wo du anfängst.</p>
+ <div class="btn">Kostenloses Erstgespräch</div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div id="bar"><span>01 RÜCKBLICK</span><span>02 ZIELE</span><span>03 PLAN</span><span>04 WOCHE 1</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eob=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.DURATION=50;
+const SC=[['A',0,3.4],['B',3.2,15.2],['C',15,23.2],['D',23,33.2],['E',33,41.2],['F',41,45.4],['G',45.2,99]];
+const BAR={B:0,C:1,D:2,E:3};const DARK={A:0,B:1,C:0,D:0,E:1,F:1,G:0};
+const P1='Hier sind meine Zahlen aus 2026: <b>[Umsatz pro Monat, Kunden, größte Aufträge]</b>. Welche Kunden und Leistungen haben das meiste Geld gebracht? Fass es in 5 Sätzen zusammen.';
+const P2='Das hat mich 2026 am meisten Zeit gekostet: <b>[Liste]</b>. Welche 3 Aufgaben bringen am wenigsten Geld pro Stunde? Was davon kann ich <b>abgeben, automatisieren oder streichen?</b>';
+const P3='Mach aus diesen Wünschen für 2027 genau <b>3 Ziele</b>, jedes mit einer Zahl und einem Datum: <b>[deine Wünsche]</b>.';
+const P4='Mach aus den 3 Zielen einen <b>Plan für Q1 bis Q4</b>. Pro Quartal eine Hauptaufgabe und eine Zahl, an der ich den Erfolg sehe. Als Tabelle.';
+const P5='Was mache ich in der <b>ersten Januarwoche</b>? Gib mir 5 Aufgaben für Montag bis Freitag, jede höchstens 60 Minuten.';
+const plain=s=>s.replace(/<[^>]+>/g,'');
+function typed(S,n){let out='',cnt=0,i=0;while(i<S.length&&cnt<n){if(S[i]=='<'){const j=S.indexOf('>',i);out+=S.slice(i,j+1);i=j+1;continue}out+=S[i];i++;cnt++}const o=(out.match(/<b>/g)||[]).length-(out.match(/<\/b>/g)||[]).length;if(o>0)out+='</b>';return out}
+function type(el,S,t,a,b){const n=Math.floor(plain(S).length*p(t,a,b));el.innerHTML=typed(S,n)+(t>a-.3&&t<b+.25&&Math.floor(t*2.5)%2==0?'<span class="caret"></span>':'')}
+function hd(id,t,a){const h=document.querySelector('#'+id+' .hd');[...h.children].forEach((c,i)=>{const k=eo(p(t,a+.1+i*.18,a+.7+i*.18));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*50}px)`})}
+function card(id,t,a){const e=$(id);const k=eob(p(t,a,a+.8));e.style.opacity=p(t,a,a+.35);e.style.transform=`translateY(${(1-k)*260}px)`}
+window.ready=async()=>{await document.fonts.ready;
+ for(const s of ['sanduhr.png','rueckblick.png','ziele.png','planer.png','kaffee.png','atilla-rund.jpg']){const i=new Image();i.src='../img/kw51/'+s;await i.decode().catch(()=>0)}
+ await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+ const g=document.querySelector('#A .giant');let lo=80,hi=360;while(hi-lo>1){const m=(lo+hi)>>1;g.style.fontSize=m+'px';if(g.getBoundingClientRect().width<=930)lo=m;else hi=m}g.style.fontSize=lo+'px';return true};
+function render(t){
+ for(const [id,a,b] of SC){const e=$(id);let k=id=='A'?(1-p(t,b-.45,b)):Math.min(p(t,a,a+.45),1-p(t,b-.45,b));e.style.opacity=k;e.style.visibility=k>0?'visible':'hidden'}
+ let cur=-1,dark=1;for(const [id,a,b] of SC){if(t>=a+.2&&t<b-.2){if(id in BAR)cur=BAR[id];dark=DARK[id]}}
+ const bar=$('bar');bar.style.opacity=(t>3.4&&t<41)?Math.min(p(t,3.4,3.9),1-p(t,40.6,41)):0;bar.style.color=dark?'#f5f4f1':'#14161f';
+ [...bar.children].forEach((s,i)=>{s.className=i==cur?'on':'';s.style.background=i==cur?(dark?'#f5f4f1':'#14161f'):'transparent';s.style.color=i==cur?(dark?'#14161f':'#fff'):''});
+ $('bgA').style.transform=`scale(${1+.04*p(t,0,3.4)})`;
+ // Ken Burns
+ [['bgB',3.2,15.2],['bgC',15,23.2],['bgD',23,33.2],['bgE',33,41.2]].forEach(([id,a,b])=>{$(id).style.transform=`scale(${1.1-.08*p(t,a,b)})`});
+ // B: Prompt 1 und 2
+ hd('B',t,3.3);card('pB',t,3.9);
+ if(t<9.6){$('nB').textContent='1/5';type($('tB'),P1,t,4.8,8.6);$('hB').innerHTML='Wo kam das <em>Geld</em> her?'}
+ else{$('nB').textContent='2/5';type($('tB'),P2,t,10,14);$('hB').innerHTML='Was frisst <em>Zeit?</em>'}
+ const sw=Math.min(p(t,9.2,9.6),1-p(t,9.6,10));$('pB').style.filter=`blur(${sw*8}px)`;
+ // C
+ hd('C',t,15.1);card('pC',t,15.6);type($('tC'),P3,t,16.4,20.4);
+ // D
+ hd('D',t,23.1);card('pD',t,23.5);type($('tD'),P4,t,24.2,27.8);
+ const tk=eob(p(t,28.4,29.2));$('tab').style.opacity=p(t,28.4,28.8);$('tab').style.transform=`translateY(${(1-tk)*200}px)`;
+ document.querySelectorAll('#tab .r').forEach((r,i)=>{const k=eo(p(t,29+i*.5,29.4+i*.5));r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-60}px)`});
+ // E
+ hd('E',t,33.1);card('pE',t,33.6);type($('tE'),P5,t,34.4,38);
+ // F
+ hd('F',t,41.1);document.querySelectorAll('.sol').forEach((e,i)=>{const k=eob(p(t,41.5+i*.35,42.1+i*.35));e.style.opacity=p(t,41.5+i*.35,41.8+i*.35);e.style.transform=`translateY(${(1-k)*90}px) scale(${.92+.08*k})`});
+ // G
+ const gk=eob(p(t,45.5,46.3));document.querySelector('#G .pf').style.transform=`scale(${.7+.3*gk})`;
+ ['#G .who','#G h2','#G p','#G .btn'].forEach((s,i)=>{const e=document.querySelector(s);const k=eo(p(t,45.9+i*.25,46.5+i*.25));e.style.opacity=k;e.style.marginTop=(1-k)*40+'px'});
+}
+</script></body></html>

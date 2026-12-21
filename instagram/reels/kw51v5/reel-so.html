@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fig;font-weight:500;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Fig;font-weight:800;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Fig;font-weight:900;src:url(/node_modules/@fontsource/figtree/files/figtree-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Fig}
+.S{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.N{background:linear-gradient(180deg,#070a16 0%,#0f1630 38%,#1d2b5c 78%,#2a3d7a 100%);color:#f5f4f1}
+.L{background:#f1ede4;color:#14161f}
+.bg{position:absolute;inset:-20px;background-repeat:no-repeat;background-size:1130px auto;background-position:50% 0}
+.shN{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,16,.82) 0%,rgba(5,7,16,.45) 28%,rgba(5,7,16,.35) 50%,rgba(5,7,16,.75) 72%,rgba(5,7,16,.95) 90%)}
+.shL{position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,237,228,.95) 0%,rgba(241,237,228,.7) 26%,rgba(241,237,228,.35) 48%,rgba(241,237,228,.75) 72%,rgba(241,237,228,.97) 88%)}
+.glow{position:absolute;left:50%;top:1050px;width:1200px;height:1000px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,79,99,.22),transparent);filter:blur(10px)}
+#bar{position:absolute;left:60px;right:60px;top:240px;display:flex;gap:10px;z-index:20;opacity:0}
+#bar span{flex:1;text-align:center;padding:14px 0;border-radius:40px;font-size:18px;font-weight:800;letter-spacing:.07em;border:2px solid currentColor;opacity:.4;white-space:nowrap}
+#bar span.on{opacity:1}
+.hd{position:absolute;left:72px;right:72px;top:345px;z-index:5}
+.hd .l{font-size:44px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#ff4f63}
+.L .hd .l{color:#e23a52}
+.hd .b{font-size:86px;font-weight:900;letter-spacing:-.05em;line-height:.98;margin-top:8px}
+.hd .b em{font-style:normal;color:#ff4f63}.L .hd .b em{color:#e23a52}
+.cap{position:absolute;left:72px;right:72px;top:1450px;font-size:46px;font-weight:800;letter-spacing:-.025em;line-height:1.18;z-index:6}
+.cap w{opacity:.16;display:inline-block}
+.cap w.k{color:#ff4f63}.L .cap w.k{color:#e23a52}
+.ft{position:absolute;left:72px;right:72px;top:1626px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:800;letter-spacing:.1em;z-index:6}
+.ft img{height:36px}
+.card{position:absolute;left:72px;right:72px;background:#fff;color:#14161f;border-radius:34px;padding:34px 38px;z-index:6;box-shadow:0 50px 110px rgba(0,0,0,.35);opacity:0}
+.L .card{box-shadow:0 40px 100px rgba(20,22,31,.2)}
+.tag{display:inline-block;font-size:20px;font-weight:800;letter-spacing:.16em;color:#e23a52;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:22px;padding:16px 0;border-top:1px solid #ebe7df;font-size:31px;font-weight:700;opacity:0}
+.row:first-of-type{border-top:0}
+.ck{flex:none;width:46px;height:46px;border-radius:50%;background:#e9e6df;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:900}
+.ck.on{background:#1f9d5a}
+.row small{display:block;font-size:23px;font-weight:600;color:#6b6874;margin-top:2px}
+.lbl{position:absolute;background:#fff;color:#14161f;font-size:30px;font-weight:800;padding:18px 30px;border-radius:40px;white-space:nowrap;z-index:8;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lbl b{color:#e23a52}
+.L .lbl{background:#14161f;color:#fff}.L .lbl b{color:#ff4f63}
+/* Cover */
+.meta{position:absolute;left:72px;top:272px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:600;opacity:.85;z-index:5}
+.meta i{width:2px;height:36px;background:currentColor;opacity:.55}
+.logo{position:absolute;right:72px;top:274px;height:34px;z-index:5}
+.tx{position:absolute;left:72px;right:72px;top:360px;z-index:5}
+.lead{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.giant{display:inline-block;font-weight:900;letter-spacing:-.06em;line-height:.88;white-space:nowrap;margin:14px 0 18px -6px;font-size:200px}
+.giant em{font-style:normal;color:#e23a52}
+.sub{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.1;display:inline;background:linear-gradient(transparent 72%,#e23a5255 72%)}
+/* Stationen */
+.st{position:absolute;left:72px;right:72px;height:150px;display:flex;align-items:center;gap:28px;opacity:0;z-index:6}
+.st .n{flex:none;width:104px;height:104px;border-radius:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900}
+.st b{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.st small{display:block;font-size:26px;font-weight:600;opacity:.7;margin-top:4px}
+.st .lk{margin-left:auto;font-size:24px;font-weight:800;letter-spacing:.1em;color:#ff4f63;opacity:0}
+.line{position:absolute;left:123px;width:3px;background:linear-gradient(#ff4f63,rgba(255,79,99,.2));z-index:5;transform-origin:top}
+.ad{position:absolute;right:72px;top:612px;background:#ff4f63;color:#fff;font-size:26px;font-weight:800;padding:14px 22px;border-radius:30px;z-index:7;opacity:0}
+/* Profil */
+.pr-h{display:flex;align-items:center;gap:22px}
+.pr-h .lg{width:84px;height:84px;border-radius:22px;background:#0e1117;color:#f5b400;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pr-h b{font-size:38px;font-weight:800;display:block;letter-spacing:-.02em}
+.pr-h span{font-size:24px;color:#6b6874;font-weight:600}
+.ph4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 10px}
+.ph4 div{aspect-ratio:1;border-radius:16px;background-size:cover;background-position:center;opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.chips span{font-size:23px;font-weight:700;padding:10px 18px;border-radius:30px;background:#f1ede4;opacity:0}
+/* Bewertung */
+.stars{color:#f5b400;font-size:48px;letter-spacing:6px}
+.rv{font-size:38px;font-weight:700;line-height:1.35;margin:10px 0 14px;min-height:154px}
+.rv b{background:linear-gradient(transparent 60%,rgba(226,58,82,.25) 60%)}
+.rvn{font-size:23px;color:#6b6874;font-weight:600}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;width:150px;height:150px;flex:none}
+.qr i{background:#14161f;border-radius:2px}
+.qr i.o{background:transparent}
+.tip{display:flex;gap:28px;align-items:center}
+.tip b{font-size:32px;font-weight:800;display:block}
+.tip span{font-size:25px;color:#6b6874;font-weight:600;line-height:1.35;display:block;margin-top:6px}
+/* Timer */
+.timer{position:absolute;right:72px;top:640px;width:250px;height:250px;border-radius:50%;background:#fff;color:#14161f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:7;box-shadow:0 40px 90px rgba(0,0,0,.4);opacity:0}
+.timer b{font-size:78px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.timer span{font-size:21px;font-weight:700;color:#6b6874;margin-top:6px;text-align:center;line-height:1.2}
+.timer svg{position:absolute;inset:0}
+/* Phone */
+.pho{position:absolute;left:50%;top:640px;width:430px;height:780px;margin-left:-215px;border-radius:64px;background:#0f1012;padding:13px;box-shadow:0 0 0 2px #8a8d94,0 0 0 4px #4b4d53,0 0 0 7px #1b1c1f,0 70px 140px rgba(0,0,0,.45);z-index:6;opacity:0}
+.pho .scr{width:100%;height:100%;border-radius:52px;overflow:hidden;background:#f7f7f5;position:relative;color:#14161f}
+.pho .isl{position:absolute;left:50%;top:18px;width:116px;height:34px;margin-left:-58px;border-radius:20px;background:#050506;z-index:3}
+.pho .top{padding:74px 28px 14px;font-size:20px;font-weight:800;letter-spacing:.1em;color:#6b6874}
+.pho h4{font-size:34px;font-weight:900;letter-spacing:-.03em;padding:0 28px 14px;line-height:1.05}
+.fld{margin:0 28px 12px;border:2px solid #e4e1da;border-radius:16px;padding:14px 16px;font-size:22px;color:#a3a1a8;background:#fff;min-height:58px}
+.fld.on{border-color:#14161f;color:#14161f}
+.fld.ph{display:flex;align-items:center;gap:12px}
+.send{margin:6px 28px;background:#e23a52;color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:23px;font-weight:800}
+.bbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px 14px 26px;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+.bbar div{border-radius:14px;padding:14px 0;text-align:center;font-size:19px;font-weight:800;color:#fff;background:#14161f}
+.bbar div:nth-child(2){background:#1f9d5a}.bbar div:nth-child(3){background:#e23a52}
+.tap{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:rgba(255,79,99,.35);border:4px solid #ff4f63;z-index:9;opacity:0}
+/* Chat */
+.chat{position:absolute;left:72px;right:72px;top:650px;z-index:6}
+.bub{max-width:760px;font-size:33px;font-weight:600;line-height:1.35;padding:24px 30px;border-radius:30px;margin-bottom:22px;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.bub small{display:block;font-size:20px;opacity:.6;margin-top:6px;text-align:right;font-weight:700}
+.bub.in{background:#fff;color:#14161f;border-bottom-left-radius:8px}
+.bub.out{background:#1f9d5a;color:#fff;margin-left:auto;border-bottom-right-radius:8px}
+.chip{display:inline-flex;align-items:center;gap:16px;background:#ff4f63;color:#fff;font-size:30px;font-weight:800;padding:20px 30px;border-radius:40px;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+/* Summary */
+.wk{position:absolute;left:72px;right:72px;border-radius:30px;padding:28px 34px;display:flex;gap:28px;align-items:flex-start;opacity:0;z-index:6}
+.wk:nth-of-type(odd){background:#fff;color:#14161f}.wk:nth-of-type(even){background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.18)}
+.wk .d{flex:none;font-size:22px;font-weight:800;letter-spacing:.12em;color:#ff4f63;width:190px;padding-top:6px}
+.wk b{font-size:34px;font-weight:800;line-height:1.25}
+.rule{position:absolute;left:72px;right:72px;top:1300px;font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1.1;z-index:6;opacity:0}
+.rule em{font-style:normal;color:#ff4f63}
+/* End */
+#H .pf{position:absolute;left:50%;top:430px;width:440px;height:440px;margin-left:-220px;border-radius:50%;padding:10px;background:conic-gradient(from 200deg,#e23a52,#b8203c 40%,rgba(226,58,82,.2) 70%,#e23a52)}
+#H .pf div{width:100%;height:100%;border-radius:50%;background:url(../img/kw51/atilla-rund.jpg) 50% 30%/cover;border:10px solid #f1ede4}
+#H .who{position:absolute;left:0;right:0;top:920px;text-align:center;font-size:26px;font-weight:800;letter-spacing:.2em;color:#e23a52}
+#H h2{position:absolute;left:60px;right:60px;top:975px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:1}
+#H h2 span{display:block;font-weight:500;font-size:62px;letter-spacing:-.035em;color:#6b6874;margin-bottom:10px}
+#H p{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:38px;font-weight:600;color:#4a4652;line-height:1.35}
+#H .btn{position:absolute;left:50%;top:1340px;transform:translateX(-50%);background:#14161f;color:#fff;font-size:38px;font-weight:800;padding:30px 56px;border-radius:60px;white-space:nowrap}
+
+.srch{display:flex;align-items:center;gap:16px;background:#f1ede4;border-radius:20px;padding:18px 22px;font-size:30px;font-weight:700;margin-bottom:18px}
+.srch i{font-style:normal;font-size:30px}
+.biz{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid #ebe7df;opacity:0}
+.biz .n{width:54px;height:54px;border-radius:14px;background:#14161f;color:#fff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
+.biz b{font-size:30px;font-weight:800;display:block}.biz span{font-size:22px;color:#6b6874;font-weight:600}
+.biz em{margin-left:auto;font-style:normal;font-size:26px;font-weight:800;color:#f5b400}
+.sort{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#14161f;font-size:28px;font-weight:800;padding:16px 26px;border-radius:30px;opacity:0;z-index:7;position:absolute;left:72px;top:640px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sort em{font-style:normal;color:#e23a52}
+.r1{position:absolute;left:72px;right:72px;background:#fff;color:#14161f;border-radius:28px;padding:22px 28px;z-index:6;opacity:0;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.r1 .s{font-size:36px;letter-spacing:3px;color:#d6d3cc}.r1 .s b{color:#f5b400}
+.r1 p{font-size:32px;font-weight:700;line-height:1.3;margin-top:4px}
+.r1 small{font-size:19px;font-weight:800;letter-spacing:.1em;color:#8a8792}
+.pc{position:absolute;left:72px;right:72px;border-radius:34px;background:#fff;color:#14161f;padding:36px 40px 40px;z-index:6;box-shadow:0 50px 110px rgba(20,22,31,.22);opacity:0}
+.pc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pc .h span{font-size:24px;font-weight:800;letter-spacing:.14em;color:#e23a52}
+.pc .h b{font-size:22px;font-weight:800;background:#14161f;color:#fff;padding:8px 16px;border-radius:20px}
+.pc .t{font-size:40px;font-weight:600;line-height:1.38;color:#24262f;min-height:470px}
+.pc .t b{font-weight:800;color:#14161f;background:linear-gradient(transparent 60%,rgba(226,58,82,.25) 60%)}
+.caret{display:inline-block;width:4px;height:40px;background:#e23a52;vertical-align:-8px;margin-left:3px}
+.tb{position:absolute;left:60px;right:60px;top:640px;z-index:6}
+.tb .tt{font-size:22px;font-weight:800;letter-spacing:.14em;color:#ff4f63;margin-bottom:14px}
+.tr{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:10px;margin-bottom:16px;opacity:0}
+.tr div{border-radius:22px;padding:20px 22px;font-size:29px;font-weight:800;line-height:1.2}
+.tr .a{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);color:#fff}
+.tr .a small{display:block;font-size:21px;font-weight:700;color:#ff8d9b;margin-top:4px}
+.tr .z{background:#fff;color:#14161f}
+.tr i{font-style:normal;font-size:40px;color:#ff4f63;text-align:center}
+.mk{position:absolute;left:72px;right:72px;background:#fff;color:#14161f;border-radius:28px;padding:24px 28px;z-index:6;opacity:0;box-shadow:0 30px 80px rgba(20,22,31,.2)}
+.mk .k{font-size:20px;font-weight:800;letter-spacing:.14em;color:#e23a52;margin-bottom:10px}
+.mk h5{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.08}
+.mk p{font-size:25px;font-weight:600;color:#4a4652;line-height:1.35}
+.mk .btnx{display:inline-block;margin-top:14px;background:#e23a52;color:#fff;font-size:22px;font-weight:800;padding:12px 20px;border-radius:14px}
+.sol{position:absolute;left:72px;right:72px;height:112px;border-radius:28px;display:flex;align-items:center;gap:24px;padding:0 30px;font-size:32px;font-weight:800;opacity:0;z-index:6}
+.sol:nth-child(odd){background:#fff;color:#14161f}.sol:nth-child(even){background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.18)}
+.sol .n{flex:none;width:60px;height:60px;border-radius:16px;background:#ff4f63;color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="c">
+
+<div class="S N" id="A"><div class="bg" id="bgA" style="background-image:url(../img/kw51/konkurrenz2.png);inset:0;background-size:1080px auto"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,16,.6) 0%,rgba(5,7,16,.1) 40%,rgba(0,0,0,0) 60%,rgba(5,7,16,.2) 92%)"></div>
+ <div class="meta"><span>07</span><i></i><span>KI konkret</span></div><img class="logo" src="../../img/logo-pixel56.webp">
+ <div class="tx"><div class="lead">Lies bei der Konkurrenz nur:</div><div><div class="giant" style="color:#f5f4f1">1 Stern<em style="color:#ff4f63">.</em></div></div><div class="sub" style="background:linear-gradient(transparent 72%,#ff4f6355 72%)">Da steht, womit du gewinnst.</div></div>
+ <div class="r1" id="cvA" style="left:44px;right:auto;width:560px;top:1290px;opacity:1;transform:rotate(-3deg)"><small style="letter-spacing:0;font-size:22px;font-weight:700;color:#6b6874">Bewertung bei einem Mitbewerber</small><div class="s"><b>★</b>★★★★</div><p>„Drei Wochen auf einen Rückruf gewartet.“</p><small>BEISPIEL</small></div>
+</div>
+
+<div class="S L" id="B"><div class="bg" id="bgB" style="background-image:url(../img/kw51/kosmetik.png)"></div><div class="shL"></div>
+ <div class="hd"><div class="l">Schritt 1 · Finden</div><div class="b">Die Top 5 in <em>deiner Region.</em></div></div>
+ <div class="card" id="cdB" style="top:650px"><div class="srch"><i>⌕</i>Deine Leistung + dein Ort</div>
+  <div class="biz"><div class="n">A</div><div><b>Betrieb A</b><span>4,7 · 212 Bewertungen</span></div><em>★ 4,7</em></div>
+  <div class="biz"><div class="n">B</div><div><b>Betrieb B</b><span>4,4 · 98 Bewertungen</span></div><em>★ 4,4</em></div>
+  <div class="biz"><div class="n">C</div><div><b>Betrieb C</b><span>4,1 · 156 Bewertungen</span></div><em>★ 4,1</em></div>
+  <div class="biz"><div class="n">D</div><div><b>Betrieb D</b><span>3,9 · 64 Bewertungen</span></div><em>★ 3,9</em></div>
+  <div class="biz"><div class="n">E</div><div><b>Betrieb E</b><span>4,6 · 41 Bewertungen</span></div><em>★ 4,6</em></div>
+ </div>
+ <div class="lbl" id="lB1" style="right:72px;top:600px">Google Maps · <b>Beispiel</b></div>
+ <div class="cap" id="capB"></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="S N" id="C"><div class="bg" id="bgC" style="background-image:url(../img/kw51/stern.png)"></div><div class="shN"></div>
+ <div class="hd"><div class="l">Schritt 2 · Lesen</div><div class="b">Nur die <em>1 Sterne.</em></div></div>
+ <div class="sort" id="soC">Sortieren: <em>Niedrigste Bewertung</em> ▾</div>
+ <div class="r1" id="rc1" style="top:760px"><div class="s"><b>★</b>★★★★</div><p>„Drei Wochen auf einen Rückruf gewartet.“</p></div>
+ <div class="r1" id="rc2" style="top:960px"><div class="s"><b>★</b>★★★★</div><p>„Am Ende deutlich teurer als im Angebot.“</p></div>
+ <div class="r1" id="rc3" style="top:1160px"><div class="s"><b>★</b>★★★★</div><p>„Termin zweimal verschoben, ohne Bescheid.“</p><small>BEISPIELE</small></div>
+ <div class="cap" id="capC"></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="D"><div class="bg" id="bgD" style="background-image:url(../img/kw51/planer.png)"></div><div class="shL"></div>
+ <div class="hd"><div class="l">Schritt 3 · Prompt</div><div class="b">Die KI <em>sortiert.</em></div></div>
+ <div class="pc" id="pcD" style="top:640px"><div class="h"><span>PROMPT</span><b>ChatGPT oder Claude</b></div><div class="t" id="tD"></div></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="S N" id="E"><div class="bg" id="bgE" style="background-image:url(../img/kw51/konkurrenz2.png)"></div><div class="shN" style="background:linear-gradient(180deg,rgba(5,7,16,.88) 0%,rgba(5,7,16,.72) 40%,rgba(5,7,16,.8) 70%,rgba(5,7,16,.95) 90%)"></div>
+ <div class="hd"><div class="l">Schritt 4 · Ergebnis</div><div class="b">Beschwerde wird <em>Versprechen.</em></div></div>
+ <div class="tb"><div class="tt">BEISPIEL-ERGEBNIS</div>
+  <div class="tr"><div class="a">Kein Rückruf<small>7× genannt</small></div><i>→</i><div class="z">Rückruf am selben Tag</div></div>
+  <div class="tr"><div class="a">Teurer als gesagt<small>5× genannt</small></div><i>→</i><div class="z">Festpreis vorher</div></div>
+  <div class="tr"><div class="a">Termin verschoben<small>4× genannt</small></div><i>→</i><div class="z">Fester Termin, schriftlich</div></div>
+  <div class="tr"><div class="a">Baustelle dreckig<small>3× genannt</small></div><i>→</i><div class="z">Wir hinterlassen alles sauber</div></div>
+ </div>
+ <div class="cap" id="capE"></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="F"><div class="glow" style="background:radial-gradient(closest-side,rgba(226,58,82,.12),transparent)"></div>
+ <div class="hd"><div class="l">Schritt 5 · Einbauen</div><div class="b">Sag es <em>überall.</em></div></div>
+ <div class="mk" id="mk1" style="top:640px"><div class="k">WEBSITE · STARTSEITE</div><h5>Rückruf am selben Tag. Festpreis vorher.</h5><span class="btnx">Anfrage senden</span></div>
+ <div class="mk" id="mk2" style="top:900px"><div class="k">GOOGLE-PROFIL · BESCHREIBUNG</div><p>Wir rufen am selben Tag zurück, nennen den Festpreis vorher und hinterlassen jede Baustelle sauber.</p></div>
+ <div class="mk" id="mk3" style="top:1130px"><div class="k">ANZEIGE</div><h5 style="font-size:34px">Keine Lust, drei Wochen auf einen Rückruf zu warten?</h5></div>
+ <div class="cap" id="capF" style="top:1400px"></div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div class="S N" id="G"><div class="glow"></div>
+ <div class="hd"><div class="l">In 5 Schritten</div><div class="b"><em>Speicher</em> dir das.</div></div>
+ <div id="sols">
+  <div class="sol" style="top:650px"><div class="n">1</div>Top 5 Betriebe in deiner Region</div>
+  <div class="sol" style="top:782px"><div class="n">2</div>Nur 1-Stern-Bewertungen lesen</div>
+  <div class="sol" style="top:914px"><div class="n">3</div>Texte in die KI, ohne Namen</div>
+  <div class="sol" style="top:1046px"><div class="n">4</div>Top-Beschwerden = Versprechen</div>
+  <div class="sol" style="top:1178px"><div class="n">5</div>Website, Profil, Anzeigen</div>
+ </div>
+ <div class="ft"><span>PROMPT IN DER CAPTION</span><img src="../../img/logo-pixel56.webp"></div>
+</div>
+
+<div class="S L" id="H">
+ <div class="pf"><div></div></div><div class="who">ATILLA · PIXEL56</div>
+ <h2><span>Versprechen gefunden?</span>Wir bauen sie ein.</h2>
+ <p>Website, Google-Profil, Anzeigen:<br>15 Minuten, und du weißt, wo du anfängst.</p>
+ <div class="btn">Kostenloses Erstgespräch</div>
+ <div class="ft"><span>PIXEL56.DE →</span><img src="../../img/logo-pixel56-dunkel.webp"></div>
+</div>
+
+<div id="bar"><span>01 FINDEN</span><span>02 LESEN</span><span>03 PROMPT</span><span>04 ERGEBNIS</span><span>05 EINBAUEN</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eob=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.DURATION=55;
+const SC=[['A',0,3.4],['B',3.2,10.2],['C',10,18.2],['D',18,28.2],['E',28,36.2],['F',36,44.2],['G',44,49.2],['H',49,99]];
+const BAR={B:0,C:1,D:2,E:3,F:4};const DARK={A:1,B:0,C:1,D:0,E:1,F:0,G:1,H:0};
+function mkcap(id,txt,keys){$(id).innerHTML=txt.split(' ').map(w=>`<w class="${keys.includes(w.replace(/[.,?!]/g,''))?'k':''}">${w}</w>`).join(' ')}
+mkcap('capB','Such deine Leistung und deinen Ort. Nimm die ersten fünf Betriebe.',['fünf']);
+mkcap('capC','Sortier nach der niedrigsten Bewertung. Kopier nur die Texte, keine Namen.',['niedrigsten','Texte']);
+mkcap('capE','Jede Beschwerde zeigt, was Kunden wirklich wollen.',['wirklich','wollen']);
+mkcap('capF','Auf die Startseite, ins Google-Profil und in deine Anzeigen.',['Startseite','Google-Profil','Anzeigen']);
+function cap(id,t,a,rate=.2){document.querySelectorAll('#'+id+' w').forEach((w,i)=>{const k=eo(p(t,a+i*rate,a+i*rate+.18));w.style.opacity=.16+.84*k;w.style.transform=`translateY(${(1-k)*14}px)`})}
+function hd(id,t,a){const h=document.querySelector('#'+id+' .hd');[...h.children].forEach((c,i)=>{const k=eo(p(t,a+.1+i*.18,a+.7+i*.18));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*50}px)`})}
+function pop(e,t,a,dy=120){const k=eob(p(t,a,a+.7));e.style.opacity=p(t,a,a+.3);e.style.transform=`translateY(${(1-k)*dy}px)`}
+function lbl(id,t,a,b){const e=$(id);const k=Math.min(eob(p(t,a,a+.4)),1-p(t,b-.3,b));e.style.opacity=cl(Math.min(p(t,a,a+.25),1-p(t,b-.3,b)));e.style.transform=`scale(${.7+.3*cl(k,0,1.2)})`}
+function kb(id,t,a,b){$(id).style.transform=`scale(${1.1-.08*p(t,a,b)})`}
+const P='Hier sind 1-Stern-Bewertungen von Betrieben aus meiner Branche: <b>[Texte einfügen, ohne Namen]</b>. Worüber beschweren sich die Kunden am häufigsten? Gib mir die <b>Top 5 mit Anzahl</b>. Mach aus jedem Punkt ein <b>konkretes Versprechen</b> für meine Website.';
+const plain=s=>s.replace(/<[^>]+>/g,'');
+function typed(S,n){let out='',c=0,i=0;while(i<S.length&&c<n){if(S[i]=='<'){const j=S.indexOf('>',i);out+=S.slice(i,j+1);i=j+1;continue}out+=S[i];i++;c++}if((out.match(/<b>/g)||[]).length>(out.match(/<\/b>/g)||[]).length)out+='</b>';return out}
+window.ready=async()=>{await document.fonts.ready;
+ for(const s of ['konkurrenz2.png','kosmetik.png','stern.png','planer.png','atilla-rund.jpg']){const i=new Image();i.src='../img/kw51/'+s;await i.decode().catch(()=>0)}
+ await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+ const g=document.querySelector('#A .giant');let lo=80,hi=380;while(hi-lo>1){const m=(lo+hi)>>1;g.style.fontSize=m+'px';if(g.getBoundingClientRect().width<=930)lo=m;else hi=m}g.style.fontSize=lo+'px';
+ return true};
+function render(t){
+ for(const [id,a,b] of SC){const e=$(id);let k=id=='A'?(1-p(t,b-.45,b)):Math.min(p(t,a,a+.45),1-p(t,b-.45,b));e.style.opacity=k;e.style.visibility=k>0?'visible':'hidden'}
+ let cur=-1,dark=1;for(const [id,a,b] of SC){if(t>=a+.2&&t<b-.2){if(id in BAR)cur=BAR[id];dark=DARK[id]}}
+ const bar=$('bar');bar.style.opacity=(t>3.4&&t<44)?Math.min(p(t,3.4,3.9),1-p(t,43.6,44)):0;bar.style.color=dark?'#f5f4f1':'#14161f';
+ [...bar.children].forEach((s,i)=>{s.className=i==cur?'on':'';s.style.background=i==cur?(dark?'#f5f4f1':'#14161f'):'transparent';s.style.color=i==cur?(dark?'#14161f':'#fff'):''});
+ $('bgA').style.transform=`scale(${1+.04*p(t,0,3.4)})`;
+ // B
+ hd('B',t,3.3);kb('bgB',t,3.2,10.2);pop($('cdB'),t,3.8);document.querySelectorAll('#cdB .biz').forEach((e,i)=>pop(e,t,4.5+i*.3,30));lbl('lB1',t,5.2,10.2);cap('capB',t,6.2,.22);
+ // C
+ hd('C',t,10.1);kb('bgC',t,10,18.2);{const e=$('soC');const k=eob(p(t,10.7,11.3));e.style.opacity=p(t,10.7,11);e.style.transform=`scale(${.7+.3*k})`}
+ ['rc1','rc2','rc3'].forEach((id,i)=>pop($(id),t,11.6+i*.7,140));cap('capC',t,14.2,.22);
+ // D
+ hd('D',t,18.1);kb('bgD',t,18,28.2);pop($('pcD'),t,18.6);{const n=Math.floor(plain(P).length*p(t,19.4,26.2));$('tD').innerHTML=typed(P,n)+(t>19.1&&t<26.6&&Math.floor(t*2.5)%2==0?'<span class="caret"></span>':'')}
+ // E
+ hd('E',t,28.1);kb('bgE',t,28,36.2);document.querySelectorAll('.tr').forEach((r,i)=>{pop(r,t,28.8+i*.6,60);const z=r.querySelector('.z');const k=eob(p(t,29.2+i*.6,29.8+i*.6));z.style.transform=`scale(${.8+.2*k})`;z.style.opacity=p(t,29.2+i*.6,29.5+i*.6)});cap('capE',t,31.8,.24);
+ // F
+ hd('F',t,36.1);['mk1','mk2','mk3'].forEach((id,i)=>pop($(id),t,36.7+i*.8,120));cap('capF',t,39.4,.22);
+ // G
+ hd('G',t,44.1);document.querySelectorAll('.sol').forEach((e,i)=>{const k=eob(p(t,44.5+i*.35,45.1+i*.35));e.style.opacity=p(t,44.5+i*.35,44.8+i*.35);e.style.transform=`translateY(${(1-k)*90}px) scale(${.92+.08*k})`});
+ // H
+ const gk=eob(p(t,49.3,50.1));document.querySelector('#H .pf').style.transform=`scale(${.7+.3*gk})`;
+ ['#H .who','#H h2','#H p','#H .btn'].forEach((s,i)=>{const e=document.querySelector(s);const k=eo(p(t,49.7+i*.25,50.3+i*.25));e.style.opacity=k;e.style.marginTop=(1-k)*40+'px'});
+}
+</script></body></html>

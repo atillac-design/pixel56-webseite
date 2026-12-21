@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main-Sprache – Deutschunterricht & Lernbegleitung in Frankfurt</title>
+<meta name="description" content="Main-Sprache – Zeynep Bozdag-Ciftcioglu: Deutsch als Fremd- und Zweitsprache (DaF/DaZ) bis C2, Alphabetisierung, Nachhilfe, Lern- und Entwicklungsberatung und Inklusion in Frankfurt am Main. Für Kinder, Jugendliche und Erwachsene.">
+<style>@font-face{font-family:'Fraunces';font-weight:400;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2)}@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}@font-face{font-family:'Inter Tight';font-weight:400;src:url(/node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2)}@font-face{font-family:'Fraunces';font-weight:500;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2)}@font-face{font-family:'Fraunces';font-weight:500;font-style:italic;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-500-italic.woff2)}@font-face{font-family:'Inter Tight';font-weight:500;src:url(/node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}@font-face{font-family:'Fraunces';font-weight:600;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2)}@font-face{font-family:'Fraunces';font-weight:600;font-style:italic;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2)}@font-face{font-family:'Inter Tight';font-weight:600;src:url(/node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}#cookie,.cookie{display:none!important}html{scroll-behavior:auto!important}
+:root{
+  --ink:#1E2B42;
+  --ink-2:#2E3D57;
+  --slate:#5E6E86;
+  --mist:#8A97AB;
+  --paper:#F7F3EC;
+  --sand:#EDE6DA;
+  --line:#DCD3C4;
+  --white:#FFFDF9;
+  --accent:#C4613A;
+  --accent-soft:#F1DDD2;
+  --gold:#B8955A;
+  --radius:18px;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(2.5rem,6vw,4.6rem)}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+h3{font-size:1.35rem}
+em.it{font-style:italic;color:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:600}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent)}
+.lead{font-size:1.15rem;color:var(--slate);max-width:36em}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:100px;font-weight:600;font-size:.98rem;transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease}
+.btn-primary{background:var(--ink);color:var(--white)}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(196,97,58,.6)}
+.btn-ghost{color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s, padding .3s;padding:22px 0}
+header.scrolled{background:rgba(247,243,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--serif);font-size:1.32rem;font-weight:600;color:var(--ink)}
+.brand-name em{font-style:italic;color:var(--accent)}
+.brand-sub{font-size:.7rem;letter-spacing:.08em;color:var(--slate)}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:.95rem;font-weight:500}
+.nav-links a:not(.btn){position:relative;color:var(--ink-2)}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:not(.btn):hover::after{transform:scaleX(1)}
+.nav-links .btn{padding:11px 20px;font-size:.9rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center}
+.burger span{display:block;width:20px;height:1.5px;background:var(--ink);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:var(--ink);transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{padding:170px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-220px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,var(--sand) 0%,rgba(237,230,218,0) 70%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}
+.hero h1{margin:22px 0 26px}
+.hero .lead{margin-bottom:38px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta strong{font-family:var(--serif);font-size:1.7rem;font-weight:500;color:var(--ink)}
+.hero-meta span{font-size:.84rem;color:var(--slate)}
+.compass-stage{position:relative;aspect-ratio:1/1;max-width:470px;margin-left:auto;width:100%}
+.compass-stage svg{width:100%;height:100%}
+.needle{transform-origin:200px 200px;animation:settle 3.4s cubic-bezier(.3,1.4,.5,1) .3s both}
+@keyframes settle{0%{transform:rotate(-140deg)}55%{transform:rotate(38deg)}75%{transform:rotate(16deg)}100%{transform:rotate(24deg)}}
+.ring-rotate{transform-origin:200px 200px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-tag{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -22px rgba(30,43,66,.35);font-size:.84rem;display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
+.float-tag b{font-weight:600;display:block;line-height:1.2}
+.float-tag small{color:var(--slate);font-size:.75rem}
+.float-tag i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-style:normal;font-family:var(--serif);font-weight:600}
+.ft1{left:-6%;top:16%}
+.ft2{right:-4%;bottom:12%;animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* TRUST STRIP */
+.strip{background:var(--ink);color:var(--white);padding:26px 0;overflow:hidden}
+.strip-track{display:flex;gap:56px;white-space:nowrap;animation:marquee 38s linear infinite;width:max-content}
+.strip-track span{display:inline-flex;align-items:center;gap:56px;font-family:var(--serif);font-size:1.15rem;font-style:italic;opacity:.92}
+.strip-track span::after{content:"✦";font-style:normal;color:var(--gold);font-size:.8rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* LEISTUNGEN */
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:64px}
+.sec-head h2{margin-top:16px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px 32px;position:relative;transition:transform .35s ease, box-shadow .35s ease, border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(30,43,66,.4);border-color:transparent}
+.card .num{position:absolute;top:28px;right:28px;font-family:var(--serif);font-size:.95rem;color:var(--mist)}
+.card .ico{width:54px;height:54px;border-radius:14px;background:var(--sand);display:grid;place-items:center;margin-bottom:26px;transition:background .35s}
+.card:hover .ico{background:var(--accent-soft)}
+.card .ico svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin-bottom:12px}
+.card p{color:var(--slate);font-size:.97rem}
+.card ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:.78rem;font-weight:500;padding:5px 11px;border-radius:100px;background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
+
+
+/* LEARNING BY DOING */
+.lbd-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.lbd h2{margin:16px 0 20px}
+.lbd-list{list-style:none;margin-top:30px;display:flex;flex-direction:column}
+.lbd-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);color:var(--ink-2);font-weight:500}
+.lbd-list li:last-child{border-bottom:1px solid var(--line)}
+.lbd-list svg{flex:none;width:22px;height:22px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lbd-list small{display:block;font-weight:400;color:var(--slate);font-size:.92rem}
+.mosaic{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto auto;gap:16px}
+.mosaic img{aspect-ratio:1/1}
+.mosaic img.wide{grid-column:1/3;aspect-ratio:2.1/1}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);min-height:0}
+.mosaic img:first-child{grid-row:1/3;aspect-ratio:auto;border-radius:var(--radius) var(--radius) var(--radius) 90px}
+@media (max-width:1020px){.lbd-grid{grid-template-columns:1fr;gap:44px}}
+@media (max-width:640px){.mosaic{gap:10px}.mosaic img:first-child{border-radius:var(--radius) var(--radius) var(--radius) 50px}}
+
+/* NIVEAU */
+.niveau{background:var(--sand)}
+.niveau-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.levels{display:flex;gap:8px;margin:34px 0 26px;flex-wrap:wrap}
+.lv{flex:1;min-width:58px;padding:16px 0 14px;border-radius:14px;background:var(--white);border:1.5px solid var(--line);font-family:var(--serif);font-size:1.25rem;font-weight:500;transition:.25s;position:relative}
+.lv small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:2px}
+.lv:hover{border-color:var(--ink)}
+.lv.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.lv.active small{color:var(--mist)}
+.lv-panel{background:var(--white);border-radius:var(--radius);padding:34px;border:1px solid var(--line);min-height:200px}
+.lv-panel .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lv-panel h3{font-size:1.7rem;margin:8px 0 12px}
+.lv-panel p{color:var(--slate)}
+.lv-bar{height:4px;background:var(--sand);border-radius:4px;margin-top:26px;overflow:hidden}
+.lv-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fade-swap{animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* RICHTUNGEN */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dir{padding:46px 36px;border-right:1px solid var(--line)}
+.dir:last-child{border-right:0}
+.dir .cardinal{font-family:var(--serif);font-size:3.2rem;color:var(--accent);line-height:1;font-style:italic}
+.dir h3{margin:18px 0 12px;font-size:1.5rem}
+.dir p{color:var(--slate);font-size:.98rem}
+
+/* ZIELGRUPPEN */
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.group{border-radius:var(--radius);padding:38px 32px;color:var(--white);position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
+.group:nth-child(1){background:var(--ink)}
+.group:nth-child(2){background:var(--slate)}
+.group:nth-child(3){background:var(--accent)}
+.group svg.deco{position:absolute;top:-30px;right:-30px;width:190px;height:190px;opacity:.14}
+.group .age{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600}
+.group h3{font-size:1.9rem;margin:8px 0 12px}
+.group p{opacity:.88;font-size:.97rem}
+.formats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.formats div{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:100px;background:var(--white);border:1px solid var(--line);font-weight:500;font-size:.95rem}
+.formats svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6}
+
+/* ABLAUF */
+.ablauf{background:var(--ink);color:var(--white)}
+.ablauf .eyebrow{color:var(--mist)}
+.ablauf .lead{color:#B8C1CF}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:64px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px)}
+.step{position:relative}
+.step .dot{width:56px;height:56px;border-radius:50%;background:var(--ink);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;margin-bottom:26px;position:relative;z-index:1;transition:.3s}
+.step:hover .dot{background:var(--accent);border-color:var(--accent)}
+.step h3{font-size:1.3rem;margin-bottom:10px}
+.step p{color:#B8C1CF;font-size:.95rem}
+
+/* ÜBER MICH */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--radius) var(--radius);background:linear-gradient(160deg,var(--sand),#E2D8C7);overflow:hidden;display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:78% 18%}
+.portrait .ph{text-align:center;color:var(--slate);font-size:.85rem}
+.portrait .ph svg{width:90px;height:90px;margin:0 auto 12px;opacity:.5}
+.portrait-badge{position:absolute;bottom:26px;left:-26px;background:var(--white);padding:18px 22px;border-radius:16px;box-shadow:0 20px 40px -24px rgba(30,43,66,.45);border:1px solid var(--line)}
+.portrait-badge b{font-family:var(--serif);font-size:1.15rem;font-weight:500;display:block}
+.portrait-badge span{font-size:.8rem;color:var(--slate)}
+.about-wrap{position:relative}
+.about h2{margin:16px 0 22px}
+.about p{color:var(--slate);margin-bottom:18px}
+.quals{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.quals div{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;font-weight:500;color:var(--ink-2);padding:12px 0;border-bottom:1px solid var(--line)}
+.quals svg{flex:none;width:20px;height:20px;margin-top:3px;stroke:var(--accent);fill:none;stroke-width:2}
+.signature{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink);margin-top:30px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faq details{border-bottom:1px solid var(--line);padding:24px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:1.22rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:.3s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:.3s}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .pm{background:var(--ink);border-color:var(--ink)}
+.faq details[open] .pm::before,.faq details[open] .pm::after{background:var(--white)}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{color:var(--slate);margin-top:14px;max-width:40em}
+
+/* KONTAKT */
+.contact{background:var(--sand)}
+.contact-box{background:var(--white);border-radius:28px;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;border:1px solid var(--line)}
+.contact-info{background:var(--ink);color:var(--white);padding:56px 48px;position:relative;overflow:hidden}
+.contact-info .eyebrow{color:var(--mist)}
+.contact-info h2{margin:16px 0 18px;font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.contact-info p{color:#B8C1CF}
+.contact-info svg.bg{position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;opacity:.08}
+.ci-list{margin-top:38px;display:flex;flex-direction:column;gap:20px;position:relative}
+.ci-list div{display:flex;gap:16px;align-items:flex-start}
+.ci-list .ci-ico{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.ci-list .ci-ico svg{width:20px;height:20px;stroke:var(--white);fill:none;stroke-width:1.6}
+.ci-list small{display:block;color:var(--mist);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.ci-list b{font-weight:500}
+form{padding:56px 48px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin-bottom:7px;letter-spacing:.02em}
+input,select,textarea{width:100%;font:inherit;font-size:.97rem;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .2s, background .2s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231E2B42' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--white)}
+textarea{min-height:130px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.chips span{display:inline-block;padding:9px 16px;border-radius:100px;border:1.5px solid var(--line);font-size:.88rem;font-weight:500;transition:.2s;background:var(--paper)}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--slate);font-weight:400}
+.consent input{width:18px;height:18px;flex:none;margin-top:2px;padding:0;border-radius:5px;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--ink)}
+.form-done{display:none;grid-column:1/-1;text-align:center;padding:40px 10px}
+.form-done svg{width:64px;height:64px;margin:0 auto 18px;stroke:var(--accent);fill:none;stroke-width:1.5}
+.form-done h3{font-size:1.8rem;margin-bottom:10px}
+.form-done p{color:var(--slate)}
+form.sent > *:not(.form-done){display:none}
+form.sent .form-done{display:block}
+
+/* FOOTER */
+footer{background:var(--ink);color:#B8C1CF;padding:70px 0 34px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .brand-name{color:var(--white)}
+footer .brand-name em{font-style:italic;color:var(--accent)}
+.brand-sub{color:var(--mist)}
+footer h4{color:var(--white);font-family:var(--serif);font-weight:500;font-size:1.1rem;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+footer a:hover{color:var(--white)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:26px;font-size:.82rem;color:var(--mist)}
+.foot-bottom nav{display:flex;gap:10px 22px;flex-wrap:wrap}
+
+
+/* RECHTLICHES */
+.legal{display:none;padding:150px 0 100px}
+.legal .wrap{max-width:820px}
+.legal h1{font-size:clamp(2.2rem,5vw,3.2rem);margin:14px 0 34px}
+.legal h2{font-size:1.45rem;margin:40px 0 12px}
+.legal h3{font-size:1.1rem;font-family:var(--sans);font-weight:600;letter-spacing:0;margin:22px 0 6px}
+.legal p,.legal li{color:var(--slate);margin-bottom:12px}
+.legal ul{padding-left:20px;margin-bottom:12px}
+.legal a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.legal .back{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem}
+.legal mark{background:var(--accent-soft);color:var(--ink);padding:1px 6px;border-radius:5px}
+.legal .stand{font-size:.85rem;margin-top:40px}
+body.legal-open main,body.legal-open .strip{display:none}
+body.legal-open .legal.show{display:block}
+/* COOKIE */
+.cookie{position:fixed;left:20px;right:20px;bottom:20px;z-index:80;max-width:560px;margin-left:auto;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 26px;box-shadow:0 30px 60px -28px rgba(30,43,66,.55);display:none}
+.cookie.show{display:block;animation:fadeUp .4s ease}
+.cookie h2{font-size:1.3rem;margin-bottom:8px}
+.cookie p{font-size:.9rem;color:var(--slate);line-height:1.55}
+.cookie p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.cookie-opts{margin:16px 0 18px;display:flex;flex-direction:column;gap:10px}
+.cookie-opts label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:500;color:var(--ink-2);margin:0;letter-spacing:0}
+.cookie-opts input{width:18px;height:18px;flex:none;margin-top:2px;padding:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--ink)}
+.cookie-opts small{display:block;font-weight:400;color:var(--slate);font-size:.8rem}
+.cookie-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cookie-btns .btn{padding:12px 20px;font-size:.9rem;min-height:44px}
+.linkbtn{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.linkbtn:hover{color:var(--white)}
+@media (max-width:640px){.cookie{left:12px;right:12px;bottom:12px;padding:20px}.cookie-btns .btn{flex:1;justify-content:center}.legal{padding:120px 0 80px}}
+
+/* REVEAL */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}.js .reveal.d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media (max-width:1020px){
+  .hero-grid,.niveau-box,.about-grid,.faq-grid,.contact-box{grid-template-columns:1fr}
+  .compass-stage{margin:20px auto 0;max-width:400px}
+  .services{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:44px 26px}
+  .steps::before{display:none}
+  .sec-head{grid-template-columns:1fr;gap:18px}
+  .about-grid{gap:60px}
+  .portrait{max-width:420px;margin:0 auto;width:100%}
+  .faq-grid{gap:30px}
+}
+@media (max-width:820px){
+  .nav-links{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;gap:28px;font-size:1.4rem;font-family:var(--serif);opacity:0;pointer-events:none;transition:opacity .3s}
+  .nav-links .btn{font-family:var(--sans);font-size:1rem;padding:15px 28px}
+  .menu-open .nav-links{opacity:1;pointer-events:auto}
+  .burger{display:flex;position:relative;z-index:60}
+  .brand{position:relative;z-index:60}
+  .dirs{grid-template-columns:1fr}
+  .dir{border-right:0;border-bottom:1px solid var(--line);padding:38px 4px}
+  .dir:last-child{border-bottom:0}
+  .groups{grid-template-columns:1fr}
+  .group{min-height:260px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  .hero{padding:130px 0 70px}
+  .services{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .quals{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:38px 24px}
+  .contact-info{padding:44px 26px}
+  .contact-box{border-radius:22px}
+  .ft1{left:0;top:4%}
+  .ft2{right:0;bottom:2%}
+  .portrait-badge{left:14px}
+  .hero-meta{gap:22px}
+  .lv{min-width:calc(25% - 6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#1E2B42" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="14" fill="none" stroke="#1E2B42" stroke-width=".7" stroke-dasharray="1 2.4" opacity=".55"/>
+      <path d="M20 5.5 L23.2 20 L20 34.5 L16.8 20 Z" fill="#1E2B42" transform="rotate(24 20 20)"/>
+      <path d="M20 5.5 L23.2 20 L16.8 20 Z" fill="#C4613A" transform="rotate(24 20 20)"/>
+      <circle cx="20" cy="20" r="2" fill="#F7F3EC" stroke="#1E2B42" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Main-Sprache – Startseite">
+      <svg><use href="#logo"/></svg>
+      <span class="brand-text"><span class="brand-name"><em>Main</em>-Sprache</span><span class="brand-sub">Lernen. Sprache. Entwicklung</span></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#niveau">Sprachniveau</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#kontakt" class="btn btn-primary">Erstgespräch vereinbaren</a>
+    </nav>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Deutschunterricht &amp; Lernbegleitung in Frankfurt</span>
+      <h1 class="reveal d1">Sprache öffnet Wege. <em class="it">Ich zeige die Richtung.</em></h1>
+      <p class="lead reveal d2">Deutsch als Fremd- und Zweitsprache, Nachhilfe und individuelle Lern- und Entwicklungsbegleitung – für Kinder, Jugendliche und Erwachsene. Von den ersten Buchstaben bis zum Sprachniveau C2.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#leistungen" class="btn btn-ghost">Leistungen ansehen</a>
+      </div>
+      <div class="hero-meta reveal d3">
+        <div><strong>A1 – C2</strong><span>alle Sprachniveaus</span></div>
+        <div><strong>DaF / DaZ</strong><span>Fremd- &amp; Zweitsprache</span></div>
+        <div><strong>Einzeln &amp; Gruppe</strong><span>flexibel im Format</span></div>
+      </div>
+    </div>
+
+    <div class="compass-stage reveal d2" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="190" fill="#FFFDF9" stroke="#DCD3C4" stroke-width="1.5"/>
+        <g class="ring-rotate">
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#1E2B42" stroke-width=".8" stroke-dasharray="2 6" opacity=".4"/>
+          <g font-family="Inter Tight, sans-serif" font-size="10" letter-spacing="3" fill="#8A97AB" font-weight="600">
+            <text x="200" y="52" text-anchor="middle">LERNEN</text>
+            <text x="200" y="356" text-anchor="middle">ENTWICKLUNG</text>
+            <text x="52" y="204" text-anchor="middle" transform="rotate(-90 52 200)">SPRACHE</text>
+            <text x="348" y="204" text-anchor="middle" transform="rotate(90 348 200)">ZUKUNFT</text>
+          </g>
+        </g>
+        <circle cx="200" cy="200" r="132" fill="none" stroke="#1E2B42" stroke-width="1.2"/>
+        <g stroke="#1E2B42" stroke-width="1.2" opacity=".7">
+          <line x1="200" y1="68" x2="200" y2="84"/><line x1="200" y1="316" x2="200" y2="332"/>
+          <line x1="68" y1="200" x2="84" y2="200"/><line x1="316" y1="200" x2="332" y2="200"/>
+        </g>
+        <g stroke="#1E2B42" stroke-width=".8" opacity=".35">
+          <line x1="293" y1="107" x2="284" y2="116"/><line x1="107" y1="107" x2="116" y2="116"/>
+          <line x1="293" y1="293" x2="284" y2="284"/><line x1="107" y1="293" x2="116" y2="284"/>
+        </g>
+        <g font-family="Fraunces, serif" font-size="20" fill="#1E2B42" text-anchor="middle" font-weight="500">
+          <text x="200" y="110">A1</text><text x="290" y="206">B1</text><text x="200" y="304">C1</text><text x="110" y="206">C2</text>
+        </g>
+        <circle cx="200" cy="200" r="74" fill="#F7F3EC"/>
+        <g class="needle">
+          <path d="M200 74 L214 200 L200 326 L186 200 Z" fill="#1E2B42"/>
+          <path d="M200 74 L214 200 L186 200 Z" fill="#C4613A"/>
+        </g>
+        <circle cx="200" cy="200" r="10" fill="#FFFDF9" stroke="#1E2B42" stroke-width="2"/>
+        <circle cx="200" cy="200" r="3" fill="#C4613A"/>
+      </svg>
+      <div class="float-tag ft1"><i>C2</i><div><b>Bis zur Perfektion</b><small>Sprachförderung auf jedem Niveau</small></div></div>
+      <div class="float-tag ft2"><i>✦</i><div><b>Individuell begleitet</b><small>für Kinder, Jugendliche &amp; Erwachsene</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Deutsch als Fremdsprache</span><span>Deutsch als Zweitsprache</span><span>Alphabetisierung</span><span>Nachhilfe</span><span>Lern- &amp; Entwicklungsberatung</span><span>Inklusion</span><span>Einzel- &amp; Gruppenunterricht</span>
+    <span>Deutsch als Fremdsprache</span><span>Deutsch als Zweitsprache</span><span>Alphabetisierung</span><span>Nachhilfe</span><span>Lern- &amp; Entwicklungsberatung</span><span>Inklusion</span><span>Einzel- &amp; Gruppenunterricht</span>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Leistungen</span>
+        <h2 class="reveal d1">Alles, was Sprache und Lernen <em class="it">voranbringt.</em></h2>
+      </div>
+      <p class="lead reveal d2">Ob Sie Deutsch neu lernen, Ihr Kind in der Schule unterstützen möchten oder eine Begleitung für den nächsten Entwicklungsschritt suchen – ich stelle das Angebot auf Ihre Ziele ab.</p>
+    </div>
+
+    <div class="services">
+      <article class="card reveal">
+        <span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/><path d="M18 8h2v11"/></svg></div>
+        <h3>Deutsch als Fremd- &amp; Zweitsprache</h3>
+        <p>Strukturierter Unterricht nach DaF/DaZ – für alle, die Deutsch neu lernen oder im Alltag, in Ausbildung und Beruf sicherer werden wollen.</p>
+        <ul><li>DaF</li><li>DaZ</li><li>Alltag &amp; Beruf</li></ul>
+      </article>
+      <article class="card reveal d1">
+        <span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V14M10 20V10M14 20V7M18 20V4"/></svg></div>
+        <h3>Deutschkurse bis C2</h3>
+        <p>Durchführung von Deutschkursen und gezielte Sprachförderung auf jedem Niveau – vom Einstieg bis zur nahezu muttersprachlichen Sicherheit.</p>
+        <ul><li>A1 – C2</li><li>Kurse</li><li>Sprachförderung</li></ul>
+      </article>
+      <article class="card reveal d2">
+        <span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19l4-14h2l4 14"/><path d="M5.5 14h7"/><path d="M15 17c0-2 1.5-3 3-3s2.5 1 2.5 2.5V19"/><path d="M20.5 16.5c-1 .2-5.5 0-5.5 1.5 0 .8.6 1 1.5 1 2 0 4-1 4-2.5"/></svg></div>
+        <h3>Alphabetisierung</h3>
+        <p>Alphabetisierungs- und Deutschkurse für Menschen, die das Lesen und Schreiben – auch in lateinischer Schrift – Schritt für Schritt erlernen.</p>
+        <ul><li>Lesen</li><li>Schreiben</li><li>Grundlagen</li></ul>
+      </article>
+      <article class="card reveal">
+        <span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M21 8v6"/></svg></div>
+        <h3>Nachhilfe &amp; Lernförderung</h3>
+        <p>Individuelle Nachhilfe und Lernförderung, die an den aktuellen Stand anknüpft, Lücken schließt und schulische Erfolge möglich macht.</p>
+        <ul><li>Schule</li><li>Lücken schließen</li><li>Lernstrategien</li></ul>
+      </article>
+      <article class="card reveal d1">
+        <span class="num">05</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>Lern- &amp; Entwicklungsberatung</h3>
+        <p>Beratung und individuelle Lern- und Entwicklungsbegleitung – um Stärken zu erkennen, Ziele zu klären und den passenden Weg zu finden.</p>
+        <ul><li>Beratung</li><li>Begleitung</li><li>Zielklärung</li></ul>
+      </article>
+      <article class="card reveal d2">
+        <span class="num">06</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6"/><path d="M14 14.5c.8-.4 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></svg></div>
+        <h3>Inklusion</h3>
+        <p>Als Fachkraft für Inklusion begleite ich Kinder und Jugendliche mit besonderem Förderbedarf achtsam, geduldig und auf Augenhöhe.</p>
+        <ul><li>Fachkraft für Inklusion</li><li>Teilhabe</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DREI RICHTUNGEN -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="dirs">
+      <div class="dir reveal">
+        <span class="cardinal">Sprache</span>
+        <h3>Sprachliche Kompetenzen</h3>
+        <p>Wortschatz, Grammatik, Aussprache und die Sicherheit, sich in jeder Situation verständlich auszudrücken.</p>
+      </div>
+      <div class="dir reveal d1">
+        <span class="cardinal">Schule</span>
+        <h3>Schulische Kompetenzen</h3>
+        <p>Lernstrategien, Textverständnis und Struktur – damit Lernen gelingt und Noten sich nachhaltig verbessern.</p>
+      </div>
+      <div class="dir reveal d2">
+        <span class="cardinal">Persönlich</span>
+        <h3>Persönliche Kompetenzen</h3>
+        <p>Selbstvertrauen, Motivation und Selbstständigkeit – die Grundlage für jeden weiteren Schritt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING BY DOING -->
+<section class="lbd" id="methode" style="padding-top:0">
+  <div class="wrap lbd-grid">
+    <div>
+      <span class="eyebrow reveal">Learning by doing</span>
+      <h2 class="reveal d1">Sprache lernt man, indem man sie <em class="it">benutzt.</em></h2>
+      <p class="lead reveal d2">Alltagssituationen werden realitätsnah geübt – mit echten Materialien, zum Anfassen und im Gespräch miteinander.</p>
+      <ul class="lbd-list reveal d2">
+        <li><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Einkaufen üben<small>Mit echten Prospekten und Lebensmitteln statt nur mit Vokabellisten.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg><span>Wortschatz zum Anfassen<small>Bildkarten und Anschauungsmaterial machen neue Wörter greifbar.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 6h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H10l-4 3v-3H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" transform="translate(1 0)"/></svg><span>Sprechen in der Gruppe<small>Gespräche und kleine Präsentationen geben Sicherheit für den Alltag.</small></span></li>
+      </ul>
+    </div>
+    <div class="mosaic reveal d2">
+      <img src="lernen-1.jpg" alt="Tisch mit Bildkarten, Spiel-Lebensmitteln und echtem Obst für eine Unterrichtsübung zum Thema Einkaufen">
+      <img src="material-1.jpg" alt="Hände arbeiten am Tisch mit Supermarkt-Prospekten, buntem Papier und Schere">
+      <img src="material-2.jpg" alt="Eine Hand mit Stift über einem Arbeitsblatt">
+    </div>
+  </div>
+</section>
+
+<!-- NIVEAU -->
+<section class="niveau" id="niveau">
+  <div class="wrap niveau-box">
+    <div>
+      <span class="eyebrow reveal">Ihr Sprachniveau</span>
+      <h2 class="reveal d1">Wo stehen Sie – und <em class="it">wohin</em> möchten Sie?</h2>
+      <p class="lead reveal d2" style="margin-top:20px">Unterricht auf allen Stufen des Gemeinsamen Europäischen Referenzrahmens – plus Alphabetisierung für den allerersten Schritt. Tippen Sie auf eine Stufe.</p>
+    </div>
+    <div class="reveal d2">
+      <div class="levels" role="tablist" aria-label="Sprachniveaus">
+        <button class="lv" role="tab" data-i="0">Alpha<small>Start</small></button>
+        <button class="lv" role="tab" data-i="1">A1<small>Einstieg</small></button>
+        <button class="lv" role="tab" data-i="2">A2<small>Basis</small></button>
+        <button class="lv active" role="tab" data-i="3">B1<small>Alltag</small></button>
+        <button class="lv" role="tab" data-i="4">B2<small>Sicher</small></button>
+        <button class="lv" role="tab" data-i="5">C1<small>Fachlich</small></button>
+        <button class="lv" role="tab" data-i="6">C2<small>Exzellent</small></button>
+      </div>
+      <div class="lv-panel" role="tabpanel" aria-live="polite">
+        <div id="lvContent">
+          <span class="tag">Niveau B1 · Selbstständige Sprachverwendung</span>
+          <h3>Im Alltag und Beruf zurechtkommen</h3>
+          <p>Sie verstehen das Wichtigste, wenn es um vertraute Themen geht, können Erfahrungen und Pläne schildern und die meisten Alltagssituationen sprachlich meistern.</p>
+        </div>
+        <div class="lv-bar"><i id="lvBar" style="width:57%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZIELGRUPPEN -->
+<section id="fuer-wen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Für wen</span>
+        <h2 class="reveal d1">Jedes Alter. Jeder Weg. <em class="it">Eine Begleitung.</em></h2>
+      </div>
+      <p class="lead reveal d2">Lernen sieht mit sechs anders aus als mit sechzehn oder sechsundvierzig. Deshalb passe ich Methode, Tempo und Material an den Menschen an – nicht umgekehrt.</p>
+    </div>
+    <div class="groups">
+      <div class="group reveal">
+        <svg class="deco" viewBox="0 0 40 40"><use href="#logo"/></svg>
+        <span class="age">Grundschule &amp; früher</span>
+        <h3>Kinder</h3>
+        <p>Spielerische Sprachförderung, Unterstützung beim Lesen- und Schreibenlernen und Begleitung im Schulalltag.</p>
+      </div>
+      <div class="group reveal d1">
+        <svg class="deco" viewBox="0 0 40 40"><use href="#logo"/></svg>
+        <span class="age">Weiterführende Schule</span>
+        <h3>Jugendliche</h3>
+        <p>Nachhilfe, Lernstrategien und Sprachförderung – für bessere Noten und einen guten Start in Ausbildung oder Studium.</p>
+      </div>
+      <div class="group reveal d2">
+        <svg class="deco" viewBox="0 0 40 40"><use href="#logo"/></svg>
+        <span class="age">Beruf &amp; Alltag</span>
+        <h3>Erwachsene</h3>
+        <p>Deutsch für Alltag, Beruf und Integration – von der Alphabetisierung bis zum anspruchsvollen C2-Niveau.</p>
+      </div>
+    </div>
+    <div class="formats reveal">
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Einzelunterricht</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5 1.1-.9 2.5-1.5 4-1.5 3.3 0 6 2.7 6 6"/></svg>Gruppenunterricht</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Frankfurt am Main</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section class="ablauf" id="ablauf">
+  <div class="wrap">
+    <span class="eyebrow reveal">So arbeiten wir zusammen</span>
+    <h2 class="reveal d1" style="margin:16px 0 18px">In vier Schritten <em class="it">auf Kurs.</em></h2>
+    <p class="lead reveal d2">Klar, persönlich und ohne Umwege – damit Sie von Anfang an wissen, woran Sie sind.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="dot">1</div><h3>Kennenlernen</h3><p>Im kostenlosen Erstgespräch erzählen Sie mir von Ihren Wünschen, Zielen und Herausforderungen.</p></div>
+      <div class="step reveal d1"><div class="dot">2</div><h3>Standort bestimmen</h3><p>Gemeinsam ermitteln wir den aktuellen Sprach- und Lernstand – ehrlich und ohne Druck.</p></div>
+      <div class="step reveal d2"><div class="dot">3</div><h3>Weg planen</h3><p>Sie erhalten einen individuellen Lernplan: Format, Tempo und Schwerpunkte passend zu Ihnen.</p></div>
+      <div class="step reveal d3"><div class="dot">4</div><h3>Begleiten &amp; wachsen</h3><p>Ich begleite Sie kontinuierlich, mache Fortschritte sichtbar und passe den Kurs bei Bedarf an.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section class="about" id="ueber-mich">
+  <div class="wrap about-grid">
+    <div class="about-wrap reveal">
+      <div class="portrait">
+        <img src="portrait.jpg" alt="Zeynep Bozdag-Ciftcioglu in ihrem Unterrichtsraum">
+      </div>
+      <div class="portrait-badge"><b>Zeynep Bozdag-Ciftcioglu</b><span>Sprachlehrerin · Lern- &amp; Entwicklungsberaterin</span></div>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Über mich</span>
+      <h2 class="reveal d1">Hallo, ich bin <em class="it">Zeynep.</em></h2>
+      <p class="reveal d2">Ich bin Zeynep, Sprach- und Nachhilfelehrerin sowie Lern- und Entwicklungsberaterin.</p>
+      <p class="reveal d2">Ich unterstütze Kinder, Jugendliche und Erwachsene mit individuellen Sprachkursen, Nachhilfe und persönlicher Lernförderung – kompetent, geduldig und mit Freude am Lehren.</p>
+      <div class="quals reveal d3">
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Sprachlehrerin DaF / DaZ</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Deutschkurse bis Niveau C2</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Alphabetisierungskurse</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Nachhilfe &amp; Lernförderung</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Lern- &amp; Entwicklungsberaterin</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Fachkraft für Inklusion</div>
+      </div>
+      <p class="signature reveal d3">Zeynep Bozdag-Ciftcioglu</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow reveal">Häufige Fragen</span>
+      <h2 class="reveal d1" style="margin-top:16px">Gut zu <em class="it">wissen.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <details open>
+        <summary>Wie läuft das Erstgespräch ab?<span class="pm"></span></summary>
+        <p>Das Erstgespräch ist kostenlos und unverbindlich. Wir sprechen über Ihre Ziele, den aktuellen Stand und darüber, welches Format am besten passt. Danach entscheiden Sie in Ruhe.</p>
+      </details>
+      <details>
+        <summary>Für welches Sprachniveau ist der Unterricht geeignet?<span class="pm"></span></summary>
+        <p>Für jedes – von der Alphabetisierung über die Einstiegsstufe A1 bis zum Niveau C2. Den genauen Stand ermitteln wir gemeinsam zu Beginn.</p>
+      </details>
+      <details>
+        <summary>Einzel- oder Gruppenunterricht – was passt zu mir?<span class="pm"></span></summary>
+        <p>Einzelunterricht ist ideal für gezielte Förderung und individuelles Tempo. In der Gruppe lernt man voneinander und übt das Sprechen im Austausch. Gerne berate ich Sie, welche Form für Ihr Ziel sinnvoll ist.</p>
+      </details>
+      <details>
+        <summary>Begleiten Sie auch Kinder mit besonderem Förderbedarf?<span class="pm"></span></summary>
+        <p>Ja. Als Fachkraft für Inklusion begleite ich Kinder und Jugendliche individuell und stimme mich auf Wunsch mit Eltern und Schule ab.</p>
+      </details>
+      <details>
+        <summary>Wo findet der Unterricht statt?<span class="pm"></span></summary>
+        <p>In Frankfurt am Main, Lyoner Straße 60a. Weitere Möglichkeiten besprechen wir gerne im Erstgespräch.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="contact-info">
+        <svg class="bg" viewBox="0 0 40 40"><use href="#logo"/></svg>
+        <span class="eyebrow">Kontakt</span>
+        <h2>Lassen Sie uns gemeinsam die Richtung finden.</h2>
+        <p>Schreiben Sie mir kurz, worum es geht – ich melde mich persönlich bei Ihnen und wir vereinbaren ein kostenloses Erstgespräch.</p>
+        <div class="ci-list">
+          <div><span class="ci-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresse</small><b>Lyoner Straße 60a<br>60528 Frankfurt am Main</b></span></div>
+          <div><span class="ci-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Termine</small><b>Nach Vereinbarung</b></span></div>
+          <div><span class="ci-ico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M11 18h2"/></svg></span><span><small>Telefon</small><b><a href="tel:+4915755948338">01575 5948338</a></b></span></div>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Vor- und Nachname" required></div>
+        <div><label for="f-mail">E-Mail oder Telefon</label><input id="f-mail" name="kontakt" type="text" placeholder="Wie erreiche ich Sie?" required></div>
+        <div class="full">
+          <label>Worum geht es?</label>
+          <div class="chips">
+            <label><input type="checkbox" name="thema" value="Deutschkurs"><span>Deutschkurs DaF/DaZ</span></label>
+            <label><input type="checkbox" name="thema" value="Alphabetisierung"><span>Alphabetisierung</span></label>
+            <label><input type="checkbox" name="thema" value="Nachhilfe"><span>Nachhilfe</span></label>
+            <label><input type="checkbox" name="thema" value="Beratung"><span>Lern- &amp; Entwicklungsberatung</span></label>
+            <label><input type="checkbox" name="thema" value="Inklusion"><span>Inklusion</span></label>
+          </div>
+        </div>
+        <div><label for="f-who">Für wen?</label>
+          <select id="f-who" name="fuer"><option>Für mich</option><option>Für mein Kind</option><option>Für eine Gruppe / Einrichtung</option></select></div>
+        <div><label for="f-format">Format</label>
+          <select id="f-format" name="format"><option>Einzelunterricht</option><option>Gruppenunterricht</option><option>Noch unsicher</option></select></div>
+        <div class="full"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" placeholder="Erzählen Sie mir kurz von Ihrem Ziel …"></textarea></div>
+        <label class="consent full"><input type="checkbox" required id="f-consent"> Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Hinweise in der <a href="#datenschutz" style="text-decoration:underline">Datenschutzerklärung</a>.</label>
+        <div class="full"><button type="submit" class="btn btn-primary">Anfrage senden
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="form-done">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+          <h3>Vielen Dank!</h3>
+          <p>Ihre Anfrage ist angekommen. Ich melde mich persönlich bei Ihnen.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="legal" id="impressum" aria-labelledby="imp-h">
+  <div class="wrap">
+    <a class="back" href="#top">&larr; Zurück zur Startseite</a>
+    <h1 id="imp-h">Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>Main-Sprache<br>Zeynep Bozdag-Ciftcioglu<br>Lyoner Straße 60a<br>60528 Frankfurt am Main</p>
+
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href="tel:+4915755948338">01575 5948338</a><br>E-Mail: <mark>[E-MAIL-ADRESSE]</mark></p>
+
+    <h2>Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV</h2>
+    <p>Zeynep Bozdag-Ciftcioglu, Anschrift wie oben</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieterin bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+
+    <h2>Haftung für Links</h2>
+    <p>Diese Website enthält gegebenenfalls Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die auf dieser Website erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung der Verfasserin.</p>
+
+    <p class="stand">Webdesign: Pixel56</p>
+  </div>
+</section>
+
+<section class="legal" id="datenschutz" aria-labelledby="ds-h">
+  <div class="wrap">
+    <a class="back" href="#top">&larr; Zurück zur Startseite</a>
+    <h1 id="ds-h">Datenschutzerklärung</h1>
+
+    <h2>1. Verantwortliche</h2>
+    <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+    <p>Zeynep Bozdag-Ciftcioglu (Main-Sprache)<br>Lyoner Straße 60a, 60528 Frankfurt am Main<br>Telefon: <a href="tel:+4915755948338">01575 5948338</a><br>E-Mail: <mark>[E-MAIL-ADRESSE]</mark></p>
+
+    <h2>2. Überblick</h2>
+    <p>Diese Website kann grundsätzlich besucht werden, ohne dass Sie Angaben zu Ihrer Person machen. Personenbezogene Daten werden nur verarbeitet, soweit das für den Betrieb der Website technisch nötig ist, wenn Sie mir über das Kontaktformular schreiben oder wenn Sie in das Laden externer Schriftarten einwilligen. Es findet keine Analyse Ihres Nutzungsverhaltens und kein Tracking zu Werbezwecken statt.</p>
+
+    <h2>3. Hosting und Server-Logfiles</h2>
+    <p>Diese Website wird bei <mark>[HOSTER, z. B. Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA]</mark> gehostet. Beim Aufruf der Website verarbeitet der Hoster automatisch Informationen, die Ihr Browser übermittelt: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, Browsertyp und Betriebssystem sowie die zuvor besuchte Seite.</p>
+    <p>Die Verarbeitung ist erforderlich, um die Website auszuliefern und ihre Sicherheit und Stabilität zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. <mark>[Bei einem Hoster in den USA: Die Übermittlung erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. der Standardvertragsklauseln der EU-Kommission.]</mark></p>
+
+    <h2>4. Kontaktformular und Kontaktaufnahme</h2>
+    <p>Wenn Sie mir über das Kontaktformular, per E-Mail oder telefonisch schreiben, verarbeite ich die von Ihnen gemachten Angaben (Name, Kontaktdaten, Angaben zu Ihrem Anliegen und Ihre Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen Vertrag oder dessen Anbahnung geht, im Übrigen Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Bitte senden Sie über das Formular keine sensiblen Angaben, etwa zu Gesundheit oder Förderbedarf eines Kindes. Solche Themen bespreche ich gern persönlich mit Ihnen.</p>
+    <p>Ihre Angaben werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. <mark>[Falls das Formular über einen Dienst wie Netlify Forms versendet wird: Dienst und Anbieter hier nennen.]</mark></p>
+
+    <h2>5. Externe Schriftarten (Google Fonts)</h2>
+    <p>Für eine einheitliche Darstellung kann diese Website Schriftarten von Google Fonts laden. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei wird Ihre IP-Adresse an Server von Google übertragen, auch in die USA.</p>
+    <p>Die Schriftarten werden nur geladen, wenn Sie im Fenster „Datenschutz-Einstellungen“ eingewilligt haben. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne Einwilligung wird die Website mit Schriftarten Ihres Geräts angezeigt. Sie können Ihre Einwilligung jederzeit über den Link „Cookie-Einstellungen“ am Ende der Seite widerrufen.</p>
+
+    <h2>6. Cookies und lokale Speicherung</h2>
+    <p>Diese Website setzt keine Cookies zu Analyse- oder Werbezwecken. Ihre Auswahl im Fenster „Datenschutz-Einstellungen“ wird im lokalen Speicher Ihres Browsers abgelegt, damit das Fenster nicht bei jedem Besuch erneut erscheint. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO). Sie können den Eintrag jederzeit in Ihrem Browser löschen.</p>
+
+    <h2>7. Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen die Verarbeitung (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Dafür genügt eine Nachricht an die oben genannten Kontaktdaten.</p>
+
+    <h2>8. Beschwerderecht</h2>
+    <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig für Hessen ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden.</p>
+
+    <h2>9. Datensicherheit</h2>
+    <p>Diese Website nutzt eine verschlüsselte Verbindung (SSL/TLS), erkennbar am „https://“ in der Adresszeile.</p>
+
+    <p class="stand">Stand: November 2026</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand" style="margin-bottom:18px">
+          <svg style="width:40px;height:40px;filter:invert(1) hue-rotate(180deg) brightness(1.6)"><use href="#logo"/></svg>
+          <span class="brand-text"><span class="brand-name"><em>Main</em>-Sprache</span><span class="brand-sub">Lernen. Sprache. Entwicklung</span></span>
+        </a>
+        <p style="max-width:24em">Deutschunterricht, Nachhilfe und Lern- &amp; Entwicklungsbegleitung für Kinder, Jugendliche und Erwachsene in Frankfurt am Main.</p>
+      </div>
+      <div>
+        <h4>Angebot</h4>
+        <ul><li><a href="#leistungen">Deutsch DaF / DaZ</a></li><li><a href="#leistungen">Alphabetisierung</a></li><li><a href="#leistungen">Nachhilfe</a></li><li><a href="#leistungen">Lern- &amp; Entwicklungsberatung</a></li><li><a href="#leistungen">Inklusion</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul><li>Zeynep Bozdag-Ciftcioglu</li><li>Lyoner Straße 60a</li><li>60528 Frankfurt am Main</li><li><a href="#kontakt">Erstgespräch vereinbaren →</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Main-Sprache · Zeynep Bozdag-Ciftcioglu</span>
+      <nav><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><button type="button" class="linkbtn" id="ck-open">Cookie-Einstellungen</button><a href="https://pixel56.de">Webdesign: Pixel56</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-h" aria-describedby="ck-p">
+  <h2 id="ck-h">Datenschutz-Einstellungen</h2>
+  <p id="ck-p">Diese Website verwendet nur technisch notwendige Speicherung. Mit Ihrer Einwilligung werden zusätzlich Schriftarten von Google geladen, dabei wird Ihre IP-Adresse an Google übertragen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+  <div class="cookie-opts">
+    <label><input type="checkbox" checked disabled> <span>Notwendig<small>Speichert Ihre Auswahl in diesem Fenster.</small></span></label>
+    <label><input type="checkbox" id="ck-fonts"> <span>Externe Schriftarten<small>Google Fonts für die vorgesehene Darstellung.</small></span></label>
+  </div>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-primary" id="ck-all">Alle akzeptieren</button>
+    <button type="button" class="btn btn-ghost" id="ck-save">Auswahl speichern</button>
+    <button type="button" class="btn btn-ghost" id="ck-min">Nur notwendige</button>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var header=document.querySelector('header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var burger=document.querySelector('.burger');
+  burger.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)})});
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  var levels=[
+    {tag:'Alphabetisierung · Der allererste Schritt',h:'Lesen und Schreiben lernen',p:'Für Menschen, die das Lesen und Schreiben – auch in lateinischer Schrift – neu erlernen. Wir beginnen bei den Buchstaben und bauen Schritt für Schritt Sicherheit auf.'},
+    {tag:'Niveau A1 · Elementare Sprachverwendung',h:'Der Einstieg in die Sprache',p:'Sie verstehen vertraute, alltägliche Ausdrücke, können sich vorstellen und einfache Fragen stellen und beantworten.'},
+    {tag:'Niveau A2 · Elementare Sprachverwendung',h:'Sicher in vertrauten Situationen',p:'Sie verständigen sich in einfachen Routinesituationen – beim Einkaufen, beim Arzt oder im Gespräch über Familie und Arbeit.'},
+    {tag:'Niveau B1 · Selbstständige Sprachverwendung',h:'Im Alltag und Beruf zurechtkommen',p:'Sie verstehen das Wichtigste, wenn es um vertraute Themen geht, können Erfahrungen und Pläne schildern und die meisten Alltagssituationen sprachlich meistern.'},
+    {tag:'Niveau B2 · Selbstständige Sprachverwendung',h:'Fließend und spontan kommunizieren',p:'Sie verstehen auch komplexere Texte, unterhalten sich spontan und fließend und können Ihren Standpunkt klar begründen – häufig eine wichtige Voraussetzung für Ausbildung und Studium.'},
+    {tag:'Niveau C1 · Kompetente Sprachverwendung',h:'Souverän in Studium und Beruf',p:'Sie verstehen anspruchsvolle, längere Texte, drücken sich flexibel und präzise aus und nutzen die Sprache wirkungsvoll im beruflichen und akademischen Umfeld.'},
+    {tag:'Niveau C2 · Kompetente Sprachverwendung',h:'Nahezu muttersprachliche Sicherheit',p:'Sie verstehen praktisch alles mühelos, fassen Informationen aus verschiedenen Quellen zusammen und drücken auch feine Bedeutungsnuancen genau aus.'}
+  ];
+  var btns=document.querySelectorAll('.lv'),box=document.getElementById('lvContent'),bar=document.getElementById('lvBar');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.i,l=levels[i];
+    btns.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false')});
+    b.classList.add('active');b.setAttribute('aria-selected','true');
+    box.innerHTML='<span class="tag">'+l.tag+'</span><h3>'+l.h+'</h3><p>'+l.p+'</p>';
+    box.classList.remove('fade-swap');void box.offsetWidth;box.classList.add('fade-swap');
+    bar.style.width=Math.round((i+1)/7*100)+'%';
+  })});
+
+  var form=document.getElementById('form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    ['f-name','f-mail'].forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){el.style.borderColor='#C4613A';ok=false}else{el.style.borderColor=''}});
+    var c=document.getElementById('f-consent');if(!c.checked){c.parentNode.style.color='#C4613A';ok=false}else{c.parentNode.style.color=''}
+    if(ok){form.classList.add('sent');form.scrollIntoView({behavior:'smooth',block:'center'})}
+  });
+
+  /* Rechtliche Seiten über #impressum / #datenschutz */
+  var legalIds=['impressum','datenschutz'];
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    var open=legalIds.indexOf(h)>-1;
+    document.body.classList.toggle('legal-open',open);
+    legalIds.forEach(function(id){document.getElementById(id).classList.toggle('show',id===h)});
+    if(open){window.scrollTo(0,0)}
+    else if(h){var el=document.getElementById(h);if(el){el.scrollIntoView()}}
+  }
+  window.addEventListener('hashchange',route);route();
+
+  /* Einwilligung */
+  var KEY='ms-consent',FONT_URL='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap';
+  function getC(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+  function setC(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function loadFonts(){if(document.getElementById('gf'))return;var l=document.createElement('link');l.id='gf';l.rel='stylesheet';l.href=FONT_URL;document.head.appendChild(l)}
+  function unloadFonts(){var l=document.getElementById('gf');if(l)l.parentNode.removeChild(l)}
+  var ck=document.getElementById('cookie'),ckFonts=document.getElementById('ck-fonts');
+  function apply(v){setC(v);if(v.fonts){loadFonts()}else{unloadFonts()}ck.classList.remove('show')}
+  var saved={fonts:false};
+  if(saved){if(saved.fonts)loadFonts()}else{ck.classList.add('show')}
+  document.getElementById('ck-all').addEventListener('click',function(){apply({fonts:true,t:Date.now()})});
+  document.getElementById('ck-min').addEventListener('click',function(){apply({fonts:false,t:Date.now()})});
+  document.getElementById('ck-save').addEventListener('click',function(){apply({fonts:ckFonts.checked,t:Date.now()})});
+  document.getElementById('ck-open').addEventListener('click',function(){var c=getC();ckFonts.checked=!!(c&&c.fonts);ck.classList.add('show')});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
