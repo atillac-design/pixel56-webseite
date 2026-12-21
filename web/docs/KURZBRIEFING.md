@@ -552,6 +552,26 @@ Partnerprogramm), in Sitemap und Schnellsuche. Kein JobPosting-Schema, weil
 Umfang und Modell offen sind. Sanity-CMS hat keine Stellen (geprüft).
 Lokal committet, Push auf Freigabe.
 
+**Siebter Export (21.12., Daten 20.9. bis 19.12., diesmal Domain-Property
+`pixel56.de`, enthält auch `https://pixel56.de/`; Zahlen daher nur grob mit
+den URL-Präfix-Exporten vergleichbar):** 134 Klicks, 61.900 Impressionen.
+Woche 14.12. (6 Tage): 8 Klicks, 5.490 Impressionen, Durchschnittsposition
+30,1, die beste seit Mitte Oktober. **Durchbruch Koblenz:** `/locations/koblenz`
+erstmals im Export (278 Impressionen, Position 23) nach der Indexierung vom
+15.12.; `/locations/koblenz-seo` 830 Impressionen auf 14,0; erste Klicks für
+„webdesign koblenz“ (3-Monats-Schnitt 49 → 45) und „seo koblenz“ (Schnitt 47).
+Blog weiter vorn: `ki-agenten` 13,5, `seo-dauer` 21,2, `landingpage` 12,1,
+`auf-google-bewertungen-antworten` nach einer Woche 93 Impressionen auf 13,9.
+Tagesplaner 46 Klicks (41), „tagesplaner vorlage kostenlos pdf“ 7,95.
+`bonn-google-ads` 1.332 Impressionen auf 12,2. **Mainz Google Ads weiter
+schwach:** Google zeigt jetzt `mainz-google-ads` (708 Impressionen, Position
+31) statt der Meta-Ads-Seite, die Begriffe rutschen auf 18 bis 22. Wenn der
+Export Ende Dezember/Anfang Januar keine Besserung zeigt: Mainz-Google-Ads-Seite
+inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de/`
+(ohne www) erscheint mit 1.396 Impressionen auf 4,6 (Markensuchen); Live-Test:
+301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
+Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
+
 **Neues Projekt Main-Sprache (14.12., Auftrag des Inhabers, gepusht mit
 Blog-Woche 6):** `main-sprache` in `lib/projekte.ts` (direkt nach Stark ins
 Neue), Website main-sprache.de, Inhaberin Zeynep Bozdag-Ciftcioglu, Frankfurt
