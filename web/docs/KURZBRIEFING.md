@@ -357,7 +357,7 @@ Titelbild GM-Dachdecker). Beide Artikel verlinken sich gegenseitig. Die
 Rohfassung nannte „ab 15 bis 20 Bewertungen“ ohne Beleg, gestrichen.
 Lernpunkt Grafiken: CSS-Animation mit `transform` überschreibt das
 SVG-Attribut `transform`; Position immer auf ein umschließendes `<g>` legen.
-**Blog-Woche 7 (21.12., lokal committet, Push offen):** neu
+**Blog-Woche 7 (21.12., gepusht 0563146 am selben Tag, live geprüft, LinkedIn-Text an die LinkedIn-Sitzung übergeben):** neu
 `whatsapp-als-kundenkanal` (10/10, 1.680 Wörter, Art Anleitung, Kategorie
 Marketing-Tools, Grafik `whatsapp-ablauf`, Bild = echter Handy-Screenshot der
 eigenen Kontaktseite `blog-whatsapp-kontaktleiste.webp`, Titelbild
