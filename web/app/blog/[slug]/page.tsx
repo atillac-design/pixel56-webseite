@@ -7,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import BlogGrafik from "@/components/BlogGrafik";
 import { ArrowIcon, CloseCta, ContactStrip } from "@/components/ui";
+import { handwerkArtikelSlugs, handwerkPfad } from "@/lib/handwerk";
 import { aehnlicheArtikel, artikel, getArtikel, kategorieVonArtikel, relativeLinks, type Artikel, type Block } from "@/lib/blog";
 import BlogCover from "@/components/BlogCover";
 import { coverQuelle } from "@/lib/blog-cover";
@@ -122,10 +123,14 @@ export default async function ArtikelPage({ params }: Props) {
   const a = await resolveArtikel(slug);
   if (!a) notFound();
   const kategorie = kategorieVonArtikel(a);
+  // Handwerk-Artikel verweisen auf die Themenseite /handwerk (Themen-Cluster).
+  const passend = handwerkArtikelSlugs.has(a.slug)
+    ? { label: "Marketing für Handwerksbetriebe", text: "Website, Google-Profil, Google Ads und Meta Ads in der richtigen Reihenfolge, mit echten Projekten aus Dach und Bau.", href: handwerkPfad, button: "Zur Handwerk-Seite" }
+    : { label: `${kategorie.leistung.label} von Pixel56`, text: kategorie.leistung.text, href: kategorie.leistung.href, button: `${kategorie.leistung.label} ansehen` };
   // Eine Checkliste je Thema statt derselben zwei Karten unter jedem Artikel.
   const checkliste = ["kunstliche-intelligenz", "marketing-tools"].includes(kategorie.slug)
     ? { titel: "KI-Agenten-Checkliste", text: "Wo KI im Betrieb wirklich Zeit spart und wo nicht.", href: resourceRoutes["ki-agenten-checkliste"], lead: `Zum Thema ${kategorie.label} passt unsere KI-Agenten-Checkliste: die Fragen, die wir vor jedem Automatisierungsprojekt stellen, als PDF mit Selbsttest.` }
-    : { titel: "SEO-Checkliste", text: "Lokales SEO für Handwerker: sieben Schritte, 30 Prüfpunkte, Selbsttest, Wochenplan.", href: resourceRoutes["seo-checkliste"], lead: `Zum Thema ${kategorie.label} passt unsere SEO-Checkliste: die Prüfpunkte für lokale Sichtbarkeit, die wir bei jeder Website durchgehen, als PDF ohne Vorkenntnisse nutzbar.` };
+    : { titel: "SEO-Checkliste", text: "Lokales SEO für Handwerker: sieben Schritte, 25 Prüfpunkte, Selbsttest, Wochenplan.", href: resourceRoutes["seo-checkliste"], lead: `Zum Thema ${kategorie.label} passt unsere SEO-Checkliste: die Prüfpunkte für lokale Sichtbarkeit, die wir bei jeder Website durchgehen, als PDF ohne Vorkenntnisse nutzbar.` };
   const weitere = aehnlicheArtikel(a, 3);
   const abschnitte = a.body.map((b, i) => (b.typ === "h2" ? { id: abschnittId(i), text: b.text } : null)).filter((x): x is { id: string; text: string } => Boolean(x));
   const blockText = (b: Block): string => {
@@ -301,10 +306,10 @@ export default async function ArtikelPage({ params }: Props) {
 
           <aside className="article-cta">
             <span>Passend zum Thema</span>
-            <b>{kategorie.leistung.label} von Pixel56</b>
-            <p>{kategorie.leistung.text}</p>
+            <b>{passend.label}</b>
+            <p>{passend.text}</p>
             <div className="article-cta-actions">
-              <Link className="btn-primary" href={kategorie.leistung.href}>{kategorie.leistung.label} ansehen <ArrowIcon /></Link>
+              <Link className="btn-primary" href={passend.href}>{passend.button} <ArrowIcon /></Link>
               <a className="btn-text" href={site.calendly} target="_blank" rel="noopener noreferrer">Kostenloses Erstgespräch →</a>
             </div>
           </aside>

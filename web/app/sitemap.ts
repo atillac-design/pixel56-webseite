@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routes.contact,
     routes.locations,
     "/dienstleistung",
+    "/handwerk",
+    "/handwerk/dachdecker",
     "/website-check",
     "/team/atilla-ciftcioglu",
     "/stellenangebote/pixel56-marketing-agentur-in-koblenz-sucht-vertriebsprofi-in",

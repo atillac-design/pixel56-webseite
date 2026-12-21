@@ -1,4 +1,4 @@
-# Kurzbriefing — Stand 14.12.2026
+# Kurzbriefing — Stand 21.12.2026
 
 Einstieg für jede neue Sitzung. Kurz halten (unter 150 Zeilen), nach jedem
 Arbeitsschritt aktualisieren. Details und Begründungen stehen im Protokoll
@@ -571,6 +571,19 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 (ohne www) erscheint mit 1.396 Impressionen auf 4,6 (Markensuchen); Live-Test:
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
+
+**SEO-Offensive 1 (21.12., lokal, Push auf Freigabe):** Inhaber findet das
+Tempo zu langsam und will echte Analyse statt Einzelaufgaben. Befund und Plan
+in [`SEO-PLAN.md`](SEO-PLAN.md): 52 von 167 Sitemap-Seiten ohne Impression
+(u. a. Webdesign Neuwied/Montabaur/Andernach/Limburg, kaum interne Links),
+Handwerk-Begriffe stehen schon auf 4 bis 8, Koblenz-Engpass sind Signale von
+außen (Links, einheitliche Firmendaten, Bewertungen). Umgesetzt: Nachbarorte
+nach Entfernung, Fußzeile „Webdesign in der Region“ + „Für
+Handwerksbetriebe“, Meta/Social-Seiten kleiner Orte noindex (Sitemap 147),
+neue Seiten `/handwerk` und `/handwerk/dachdecker`, Handwerk-Artikel
+verlinken auf `/handwerk`. Beim Inhaber: Indexierung der Listen-URLs (Tag 1/2
+in SEO-PLAN), Firmendaten in Verzeichnissen vereinheitlichen, Kundenlinks,
+Bewertungen, eigene Google-Ads-Kampagne für schnelle Kunden.
 
 **Neues Projekt Main-Sprache (14.12., Auftrag des Inhabers, gepusht mit
 Blog-Woche 6):** `main-sprache` in `lib/projekte.ts` (direkt nach Stark ins

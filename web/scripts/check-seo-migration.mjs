@@ -113,7 +113,13 @@ const unresolvedLocations = legacyLocationSlugs.filter((slug) => !staticLocation
 if (unresolvedLocations.length) errors.push(`${unresolvedLocations.length} Standort-URLs aus dem Manifest fehlen in data/legacy-locations.json`);
 const regionCities = new Set([...locationSource.matchAll(/stadt:\s*"([^"]+)"/g)].map((match) => match[1]));
 if (!regionCities.size) errors.push("lib/standorte.ts enthält keine Region-Städte (regionStaedte)");
-const indexableLocationCount = legacyLocationItems.filter((location) => regionCities.has(location.stadt)).length;
+// Spiegelt isIndexableLocation(): Meta Ads/Social Media nur in Orten mit Nachfrage.
+const setAus = (name) => new Set([...(locationSource.match(new RegExp(`${name} = new Set\\(\\[([^\\]]*)\\]`))?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+const schwacheLeistungen = setAus("schwacheOrtsLeistungen");
+const orteMitNachfrage = setAus("ortsVariantenMitNachfrage");
+const indexableLocationCount = legacyLocationItems.filter(
+  (location) => regionCities.has(location.stadt) && !(schwacheLeistungen.has(location.leistung) && !orteMitNachfrage.has(location.stadt)),
+).length;
 const noindexLocationCount = legacyLocationItems.length - indexableLocationCount;
 
 const unresolved = manifest.routes.filter((route) => route.action === "review" && route.type !== "location");

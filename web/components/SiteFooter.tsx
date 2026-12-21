@@ -64,6 +64,14 @@ export default function SiteFooter() {
           </ul>
         </div>
       </div>
+      <nav className="footer-region" aria-label="Webdesign in der Region">
+        <span className="fc-title">Webdesign in der Region</span>
+        {footerNav.region.map((l) => (
+          <Link key={l.href} href={l.href}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
       <div className="footer-bottom">
         <div>© {new Date().getFullYear()} Pixel56</div>
         <div>

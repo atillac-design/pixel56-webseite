@@ -69,7 +69,7 @@ export const services: Service[] = [
 export const primaryServices = services.filter((service) => service.primary);
 
 export const footerNav = {
-  leistungen: [{ label: "Alle Leistungen", href: "/dienstleistung" }, ...services.map((s) => ({ label: s.title.replace(" & Onlinepräsenz", ""), href: s.href }))],
+  leistungen: [{ label: "Alle Leistungen", href: "/dienstleistung" }, { label: "Für Handwerksbetriebe", href: "/handwerk" }, ...services.map((s) => ({ label: s.title.replace(" & Onlinepräsenz", ""), href: s.href }))],
   unternehmen: [
     { label: "Über uns", href: routes.about },
     { label: "Projekte", href: routes.projects },
@@ -81,6 +81,12 @@ export const footerNav = {
     { label: "Partner werden", href: "/partner" },
     { label: "Kontakt", href: routes.contact },
   ],
+  // Startseiten der Orte im Einzugsgebiet: Ohne diese Links bekam z. B.
+  // /locations/neuwied nur sechs interne Links und wurde nicht indexiert.
+  region: ["koblenz", "neuwied", "andernach", "montabaur", "lahnstein", "mayen", "limburg", "bonn", "mainz"].map((slug) => ({
+    label: slug.charAt(0).toUpperCase() + slug.slice(1),
+    href: `/locations/${slug}`,
+  })),
   ressourcen: [
     { label: "SEO-Checkliste", href: resourceRoutes["seo-checkliste"] },
     { label: "KI-Agenten-Checkliste", href: resourceRoutes["ki-agenten-checkliste"] },

@@ -16,6 +16,8 @@ const kurz = (t: string, max = 140) => {
 
 const seiten: SuchEintrag[] = [
   { typ: "Seite", titel: "Alle Leistungen im Überblick", text: "Webdesign, Meta Ads, Social Content, KI-Prozesse, Landingpages, Mitarbeitergewinnung, Google Ads und SEO.", href: "/dienstleistung" },
+  { typ: "Seite", titel: "Marketing für Handwerksbetriebe", text: "Website, Google-Profil, Google Ads und Meta Ads für Handwerk und Bau, mit Projekten und Ratgebern.", href: "/handwerk" },
+  { typ: "Seite", titel: "Website für Dachdecker", text: "Was eine Dachdecker-Website braucht: Leistungen, Notfall-Weg, echte Fotos, Karriereseite. Mit drei Dachdecker-Projekten.", href: "/handwerk/dachdecker" },
   { typ: "Seite", titel: "Website-Check", text: "Kostenlos: Adresse eingeben und zwölf Grundlagen deiner Startseite prüfen lassen.", href: "/website-check" },
   { typ: "Seite", titel: "Kundenprojekte", text: "Websites, Branding und Kampagnen für Handwerk, Dienstleister, Bildung und Vereine.", href: routes.projects },
   { typ: "Seite", titel: "Blog", text: "Marketing-Wissen für kleine Unternehmen und Handwerk, aus der Praxis geschrieben.", href: routes.blog },

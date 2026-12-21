@@ -5,7 +5,7 @@ import StandortSeite from "@/components/StandortSeite";
 import { getLegacyLocation, legacyLocations } from "@/lib/legacy-locations";
 import { getStandortLeistung } from "@/lib/standort-inhalte";
 import { getStandortText } from "@/lib/standort-texte";
-import { isIndexableLocation, stadtAnzeige } from "@/lib/standorte";
+import { getRegionStadt, isIndexableLocation, stadtAnzeige } from "@/lib/standorte";
 import { locationPath } from "@/lib/routes";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!location) return {};
   const canonical = locationPath(location.slug);
 
-  if (!isIndexableLocation(location)) {
+  if (!getRegionStadt(location.stadt)) {
     // Außerhalb des Einzugsgebiets: erreichbar, aber nicht indexierbar.
     return {
       title: { absolute: location.titel },
@@ -34,9 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stadt = stadtAnzeige(location);
   const leistung = getStandortLeistung(location.leistung);
   const text = getStandortText(location.slug);
+  // Region, aber Leistung ohne Ortsnachfrage (lib/standorte): erreichbar, nicht indexiert.
+  const robots = isIndexableLocation(location) ? undefined : { index: false, follow: true };
   if (text) {
     // Individuell geschriebene Seite: Titel und Beschreibung kommen aus dem Text.
     return {
+      robots,
       title: text.title,
       description: text.meta,
       alternates: { canonical },
@@ -51,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ];
   const title = titleCandidates.find((candidate) => candidate.length <= 50) ?? titleCandidates[2];
   return {
+    robots,
     title,
     description: leistung.metaText(stadt),
     alternates: { canonical },
