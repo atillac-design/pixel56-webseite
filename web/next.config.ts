@@ -71,6 +71,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/seo-wie-lange-dauert-es", destination: "/blog/seo-dauer-bis-ergebnisse", permanent: true },
       { source: "/blog/meta-ads-budget-realistisch", destination: "/blog/meta-ads-budget-handwerksbetrieb", permanent: true },
       { source: "/blog/mehr-google-rezensionen", destination: "/blog/mehr-google-rezensionen-handwerksbetrieb", permanent: true },
+      { source: "/blog/langsame-website-kostet-kunden", destination: "/blog/warum-langsame-website-kunden-kostet", permanent: true },
       { source: "/locations", destination: "/standorte", permanent: true },
       { source: "/standorte/:slug", destination: "/locations/:slug", permanent: true },
     ];

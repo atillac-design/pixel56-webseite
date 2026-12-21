@@ -451,7 +451,75 @@ function BewertungWeg() {
   );
 }
 
+function WhatsappAblauf() {
+  const schritte = [
+    { x: 10, t1: "Klick auf WhatsApp", t2: "Website, Google-Profil" },
+    { x: 188, t1: "Begrüßung", t2: "nennt die Antwortzeit" },
+    { x: 366, t1: "Rückfragen", t2: "Fotos, Ort, Wunschtermin" },
+    { x: 544, t1: "Termin, Angebot", t2: "klar vereinbart" },
+  ];
+  const regeln = ["Geschäftsnummer statt Privathandy", "Antwortzeit festlegen", "Werbung nur mit Einwilligung"];
+  return (
+    <svg className="bg-whatsapp-ablauf" viewBox="0 0 720 230" role="img" aria-label="Weg einer Anfrage über WhatsApp: Klick auf der Website oder im Google-Profil, automatische Begrüßung mit Antwortzeit, Rückfragen mit Fotos, Ort und Wunschtermin, dann Termin oder Angebot. Darunter drei Regeln: Geschäftsnummer statt Privathandy, Antwortzeit festlegen, Werbung nur mit Einwilligung.">
+      <text x="360" y="30" textAnchor="middle" className="bgka-t2">Von der ersten Nachricht zum Auftrag</text>
+      {schritte.map((s, i) => (
+        <g key={s.t1} className="bgwa-teil" style={{ animationDelay: `${i * 0.45}s` }}>
+          <rect x={s.x} y="56" width="166" height="72" rx="14" className={i === 3 ? "bgbw-box bgbw-wichtig" : "bgbw-box"} />
+          <text x={s.x + 14} y="86" className="bgka-t1">{s.t1}</text>
+          <text x={s.x + 14} y="108" className="bgka-t2">{s.t2}</text>
+          {i < 3 && <path className="bgbw-pfeil" d={`M${s.x + 168} 92 L${s.x + 186} 92`} />}
+        </g>
+      ))}
+      <circle className="bgka-punkt" r="6">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M20 144 L 700 144" />
+      </circle>
+      {regeln.map((r, i) => (
+        <g key={r} className="bgwa-teil" style={{ animationDelay: `${2 + i * 0.3}s` }}>
+          <rect x={10 + i * 238} y="160" width="224" height="44" rx="22" className="bgwa-regel" />
+          <text x={10 + i * 238 + 112} y="187" textAnchor="middle" className="bgka-t3">{r}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function LadezeitAmpel() {
+  const zeilen = [
+    { y: 56, t1: "Hauptinhalt sichtbar", t2: "LCP", gut: "bis 2,5 s", mittel: "bis 4 s", schlecht: "über 4 s" },
+    { y: 122, t1: "Reaktion auf Tippen", t2: "INP", gut: "bis 200 ms", mittel: "bis 500 ms", schlecht: "über 500 ms" },
+    { y: 188, t1: "Nichts springt", t2: "CLS", gut: "bis 0,1", mittel: "bis 0,25", schlecht: "über 0,25" },
+  ];
+  const x0 = 250;
+  const teile = [
+    { w: 200, k: "bgla-gut", key: "gut" as const },
+    { w: 120, k: "bgla-mittel", key: "mittel" as const },
+    { w: 140, k: "bgla-schlecht", key: "schlecht" as const },
+  ];
+  return (
+    <svg className="bg-ladezeit-ampel" viewBox="0 0 720 250" role="img" aria-label="Die drei Core Web Vitals von Google mit Grenzwerten: Hauptinhalt sichtbar (LCP) gut bis 2,5 Sekunden, schlecht über 4 Sekunden. Reaktion auf Tippen (INP) gut bis 200 Millisekunden, schlecht über 500. Nichts springt (CLS) gut bis 0,1, schlecht über 0,25.">
+      <text x="360" y="28" textAnchor="middle" className="bgka-t2">Googles Grenzwerte, gemessen bei echten Besuchern</text>
+      {zeilen.map((z, i) => (
+        <g key={z.t2} className="bgwa-teil" style={{ animationDelay: `${i * 0.5}s` }}>
+          <text x="20" y={z.y + 20} className="bgka-t1">{z.t1}</text>
+          <text x="20" y={z.y + 40} className="bgla-kurz">{z.t2}</text>
+          {teile.map((t, j) => {
+            const x = x0 + teile.slice(0, j).reduce((a, b) => a + b.w + 4, 0);
+            return (
+              <g key={t.key}>
+                <rect x={x} y={z.y} width={t.w} height="44" rx="10" className={t.k} />
+                <text x={x + t.w / 2} y={z.y + 27} textAnchor="middle" className="bgla-wert">{z[t.key]}</text>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const grafiken: Record<string, () => React.JSX.Element> = {
+  "whatsapp-ablauf": WhatsappAblauf,
+  "ladezeit-ampel": LadezeitAmpel,
   "bewertung-antwort": BewertungAntwort,
   "bewertung-weg": BewertungWeg,
   "landingpage-website": LandingpageWebsite,

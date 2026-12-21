@@ -71,32 +71,6 @@ const neueArtikel: Artikel[] = [
       { typ: "p", text: "Das Profil einmal anlegen und dann vergessen. Google belohnt Aktivität: neue Fotos, aktuelle Beiträge, beantwortete Bewertungen. Ein gepflegtes Profil signalisiert einen aktiven Betrieb — und genau das will Google vorne zeigen." },
     ],
   },
-  {
-    slug: "langsame-website-kostet-kunden",
-    cover: "c5",
-    kategorie: "Technik",
-    titel: "Warum eine langsame Website Kunden kostet",
-    teaser:
-      "Jede Sekunde Ladezeit kostet Besucher und Google-Ranking. Die Zahlen dahinter — und was wirklich hilft.",
-    lesezeit: 4,
-    datum: "2026-06-06",
-    intro:
-      "Ladezeit klingt nach einem technischen Detail, das nur Nerds interessiert. Tatsächlich ist sie einer der direktesten Hebel für mehr Anfragen: Wer zu lange wartet, ist weg — und kommt nicht wieder.",
-    body: [
-      { typ: "h2", text: "Menschen sind ungeduldig" },
-      { typ: "p", text: "Die meisten Besucher entscheiden in wenigen Sekunden, ob sie bleiben. Lädt die Seite spürbar langsam, springt ein erheblicher Teil ab — noch bevor sie überhaupt gesehen haben, was du anbietest. Auf dem Handy, wo viele lokale Suchen stattfinden, ist die Geduld noch kürzer." },
-      { typ: "h2", text: "Google misst mit" },
-      { typ: "p", text: "Ladegeschwindigkeit ist ein offizieller Ranking-Faktor. Eine langsame Seite wird schlechter platziert — du verlierst also doppelt: Besucher, die abspringen, und Sichtbarkeit, weil Google die Seite nach hinten schiebt." },
-      { typ: "h2", text: "Was Websites langsam macht" },
-      { typ: "ul", items: [
-        "Riesige, unkomprimierte Bilder, die in Originalgröße geladen werden.",
-        "Überladene Baukasten-Systeme mit viel unnötigem Code.",
-        "Zu viele externe Skripte und Tracker.",
-      ] },
-      { typ: "h2", text: "Was wirklich hilft" },
-      { typ: "p", text: "Bilder in moderne Formate umwandeln und passend verkleinern, unnötigen Ballast weglassen und die Seite technisch schlank bauen. Eine gut gebaute Website lädt fast sofort — und genau das merkt der Besucher, ohne es benennen zu können: Sie fühlt sich professionell an." },
-    ],
-  },
 ];
 
 const migrierteArtikel = legacyBlog as Artikel[];

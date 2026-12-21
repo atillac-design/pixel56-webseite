@@ -357,6 +357,23 @@ Titelbild GM-Dachdecker). Beide Artikel verlinken sich gegenseitig. Die
 Rohfassung nannte „ab 15 bis 20 Bewertungen“ ohne Beleg, gestrichen.
 Lernpunkt Grafiken: CSS-Animation mit `transform` überschreibt das
 SVG-Attribut `transform`; Position immer auf ein umschließendes `<g>` legen.
+**Blog-Woche 7 (21.12., lokal committet, Push offen):** neu
+`whatsapp-als-kundenkanal` (10/10, 1.680 Wörter, Art Anleitung, Kategorie
+Marketing-Tools, Grafik `whatsapp-ablauf`, Bild = echter Handy-Screenshot der
+eigenen Kontaktseite `blog-whatsapp-kontaktleiste.webp`, Titelbild
+`blog-whatsapp-titel.webp` aus demselben Screenshot; Quellen WhatsApp-Business-
+Seite, Klick-zum-Chat-FAQ, Plattform-Preise, WhatsApp-Datenschutzrichtlinie
+EWR, § 7 UWG; Datenschutz-Abschnitt mit Hinweis „keine Rechtsberatung“), alt
+`warum-langsame-website-kunden-kostet` neu geschrieben und mit
+`langsame-website-kostet-kunden` zusammengelegt (aus `lib/blog.ts` entfernt,
+dauerhafte Weiterleitung; 10/10, 1.370 Wörter, Art Technik, Grafik
+`ladezeit-ampel` mit den Core-Web-Vitals-Grenzwerten, Bild Website-Check,
+Titelbild Stockfoto Laptop). Die Rohfassung nannte „drei Sekunden im Schnitt“
+und „WebP spart 70 bis 80 Prozent“ ohne Beleg; ersetzt durch Googles Angaben
+(32 % mehr Absprünge bei 1 → 3 s, Think with Google 2017; WebP 25–34 %
+kleiner). Grafiken jetzt zwölf. Nächste Woche (28.12.): neu „Lokales SEO für
+Dienstleister, nicht nur Handwerk“, alt den schwächsten Altartikel mit
+Impressionen überarbeiten.
 Nächste Woche: neu „WhatsApp als Kundenkanal: Einrichtung, Regeln,
 Datenschutz“, alt die Zwillinge zur langsamen Website
 (`langsame-website-kostet-kunden` in `lib/blog.ts` und
@@ -636,7 +653,12 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
 - [x] Google-Rezensionen-Zwillinge (14.12.): zusammengelegt in
   `mehr-google-rezensionen-handwerksbetrieb`, `mehr-google-rezensionen` leitet
   dauerhaft weiter, 10/10.
-- [ ] Langsame-Website-Zwillinge zusammenlegen (nächste Woche).
+- [x] Langsame-Website-Zwillinge (21.12.): zusammengelegt in
+  `warum-langsame-website-kunden-kostet`, `langsame-website-kostet-kunden`
+  leitet dauerhaft weiter (lokal 308 geprüft), 10/10.
+- [ ] Nächster Zwilling/Altartikel: mit `npm run blog:check` den schwächsten
+  Altartikel mit Search-Console-Impressionen wählen (z. B. `revolution-durch-ki…`,
+  `skool…`, `grok-vs-deepseek…`).
 - [ ] Tagesplaner-Seite: Titel und Beschreibung auf „Tagesplaner Vorlage
   kostenlos als PDF“ schärfen, kurzer Fragen-Block; Position 8 → 3 ist
   der schnellste Klick-Gewinn der Seite.
@@ -660,7 +682,8 @@ zusammenführen), Google-Rezensionen danach. Nächster Export Anfang Dezember.
   `landingpage-oder-website`, 10/10, CTA Landingpages & Funnels)
 - [x] Auf Google-Bewertungen antworten: Vorlagen für Betriebe (14.12.,
   `auf-google-bewertungen-antworten`, 10/10, CTA SEO-Checkliste)
-- [ ] WhatsApp als Kundenkanal: Einrichtung, Regeln, Datenschutz
+- [x] WhatsApp als Kundenkanal: Einrichtung, Regeln, Datenschutz (21.12.,
+  `whatsapp-als-kundenkanal`, 10/10)
 - [ ] Lokales SEO für Dienstleister, nicht nur Handwerk
 - [ ] Was ein KI-Agent im Betrieb wirklich übernimmt, und was nicht
 - [ ] Reels für Handwerker: zehn Ideen ohne Schauspielerei

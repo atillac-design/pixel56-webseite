@@ -3633,6 +3633,14 @@ body { overflow-x: clip; }
 .article-grafik .bgba-teil { opacity: 0; animation: bgkr-ein 0.6s ease-out forwards; }
 .article-grafik .bgbwg-stern { fill: #facc15; opacity: 0; animation: bgkr-ein 0.5s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bgba-teil, .article-grafik .bgbwg-stern { opacity: 1; } }
+.article-grafik .bgwa-teil { opacity: 0; animation: bgkr-ein 0.6s ease-out forwards; }
+.article-grafik .bgwa-regel { fill: rgba(255,57,81,0.06); stroke: var(--accent); stroke-width: 1.2; }
+.article-grafik .bgla-kurz { font: 700 11px var(--mono); fill: var(--ink-faint); letter-spacing: 0.08em; }
+.article-grafik .bgla-wert { font: 700 13px var(--sans); fill: var(--ink); }
+.article-grafik .bgla-gut { fill: rgba(34,197,94,0.16); stroke: #22c55e; }
+.article-grafik .bgla-mittel { fill: rgba(250,204,21,0.14); stroke: #eab308; }
+.article-grafik .bgla-schlecht { fill: rgba(255,57,81,0.12); stroke: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .article-grafik .bgwa-teil { opacity: 1; } }
 @keyframes bgkr-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .article-grafik .bgkr-teil, .article-grafik .bgkw-zeile { opacity: 1; } }
 @keyframes bgsz-zeichnen { to { stroke-dashoffset: 0; } }
