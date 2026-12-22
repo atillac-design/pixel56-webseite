@@ -119,7 +119,7 @@ wird umgesetzt, gebaut, mit Screenshot geprüft, committet und gepusht
 - **Kontaktseite (17.10.):** Hero „15 Minuten. Dann weißt du, wo dein
   Hebel liegt.“, rechts Termin-Karte (Calendly, WhatsApp, E-Mail), darunter
   Abschnitt 01 = allgemeiner Klick-Fragebogen. Das alte `KontaktForm` ist
-  nicht mehr eingebunden (Datei bleibt).
+  entfernt (22.12.).
 - **Positionierung (15.10., mit dem Inhaber abgestimmt):** Zielgruppe
   „kleine und mittelständische Unternehmen“ (Mittelstand ausdrücklich
   erwünscht: Team, Standort, Budget), **nicht** nur Handwerk und **nicht**
@@ -572,7 +572,7 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
 
-**Spam über den Fragebogen (22.12., lokal, Push auf Freigabe):** Vier unechte
+**Spam über den Fragebogen (gepusht 22.12.):** Vier unechte
 Anfragen seit 30.10. auf der Kontaktseite, eine Person zweimal mit
 widersprüchlichen Antworten. Honigfalle, Herkunft und Mindestzeit greifen
 nicht, also Mensch oder ferngesteuerter Browser. Gemeinsam: fremde
