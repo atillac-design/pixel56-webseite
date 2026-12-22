@@ -9,7 +9,7 @@ Besucher und Kunden über Google.
 1. **Ein Drittel der Seiten war für Google unsichtbar:** 52 von 167
    Sitemap-Seiten hatten in drei Monaten keine einzige Impression, darunter
    `/locations/neuwied`, `/locations/montabaur`, `/locations/andernach`,
-   `/locations/limburg`, `montabaur-seo`. Ursache: kaum interne Links (6 je
+   `/locations/limburg`, `montabaur-seo`. Vermutete Ursache: wenige interne Links (6 bis 20 je
    Seite) und wenig Vertrauen von außen. Beleg, dass Nachhelfen wirkt:
    `/locations/koblenz` erschien erst nach dem Indexierungsantrag vom 15.12.
 2. **55 % aller Impressionen kommen über „Ort + Leistung“**, im Schnitt auf
@@ -28,11 +28,11 @@ Besucher und Kunden über Google.
    Namen „Pixel 56 Koblenz Inh. …“, agentur.de führt Pixel56 unter
    „Isenburg“. Das schwächt die lokale Zuordnung.
 
-## Umgesetzt am 21.12. (Paket „SEO-Offensive 1“, lokal)
+## Umgesetzt am 21.12. (Paket „SEO-Offensive 1“, live seit 22.12.)
 
 - Nachbarorte auf Ortsseiten nach echter Entfernung statt Listenreihenfolge.
 - Fußzeile: Zeile „Webdesign in der Region“ mit 9 Orten und Link „Für
-  Handwerksbetriebe“ → jede Ortsstartseite hat jetzt 142 statt 6 interne Links.
+  Handwerksbetriebe“ → jede Ortsstartseite hat jetzt 142 interne Links (vorher 5 bis 20, Koblenz 162).
 - Meta-Ads- und Social-Media-Seiten kleiner Orte (ohne Nachfrage) auf
   `noindex, follow`, raus aus der Sitemap (Ausnahmen: Koblenz, Bonn, Mainz,
   Montabaur). Sitemap 167 → 147 Seiten. Liste in `lib/standorte.ts`.

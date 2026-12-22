@@ -1,4 +1,4 @@
-# Kurzbriefing — Stand 21.12.2026
+# Kurzbriefing — Stand 22.12.2026
 
 Einstieg für jede neue Sitzung. Kurz halten (unter 150 Zeilen), nach jedem
 Arbeitsschritt aktualisieren. Details und Begründungen stehen im Protokoll
@@ -572,7 +572,17 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
 
-**SEO-Offensive 1 (21.12., lokal, Push auf Freigabe):** Inhaber findet das
+**Spam über den Fragebogen (22.12., Vorschlag, noch nicht gebaut):** Vier
+unechte Anfragen seit 30.10. auf der Kontaktseite, eine Person zweimal mit
+widersprüchlichen Antworten. Honigfalle, Herkunft und Mindestzeit greifen
+nicht, also Mensch oder ferngesteuerter Browser. Gemeinsam: ausländische
+Telefonnummern. Vorschlag: Nummern außerhalb DACH nicht sperren, sondern im
+Betreff „Spam-Verdacht“ markieren, dabei keine Bestätigungsmail und kein
+MailerLite-Kontakt. Zusätzlich `/api/kontakt` (Formular ungenutzt, nur
+Honigfalle) an `lib/formschutz.ts` anschließen oder entfernen. Turnstile nur,
+falls das nicht reicht.
+
+**SEO-Offensive 1 (21.12., live seit 22.12., 6c9dd5a):** Inhaber findet das
 Tempo zu langsam und will echte Analyse statt Einzelaufgaben. Befund und Plan
 in [`SEO-PLAN.md`](SEO-PLAN.md): 52 von 167 Sitemap-Seiten ohne Impression
 (u. a. Webdesign Neuwied/Montabaur/Andernach/Limburg, kaum interne Links),
