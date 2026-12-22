@@ -572,15 +572,18 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
 
-**Spam über den Fragebogen (22.12., Vorschlag, noch nicht gebaut):** Vier
-unechte Anfragen seit 30.10. auf der Kontaktseite, eine Person zweimal mit
+**Spam über den Fragebogen (22.12., lokal, Push auf Freigabe):** Vier unechte
+Anfragen seit 30.10. auf der Kontaktseite, eine Person zweimal mit
 widersprüchlichen Antworten. Honigfalle, Herkunft und Mindestzeit greifen
-nicht, also Mensch oder ferngesteuerter Browser. Gemeinsam: ausländische
-Telefonnummern. Vorschlag: Nummern außerhalb DACH nicht sperren, sondern im
-Betreff „Spam-Verdacht“ markieren, dabei keine Bestätigungsmail und kein
-MailerLite-Kontakt. Zusätzlich `/api/kontakt` (Formular ungenutzt, nur
-Honigfalle) an `lib/formschutz.ts` anschließen oder entfernen. Turnstile nur,
-falls das nicht reicht.
+nicht, also Mensch oder ferngesteuerter Browser. Gemeinsam: fremde
+Telefonnummern. Gebaut: `telefonAusRegion()` in `lib/formschutz.ts` (DE, AT,
+CH, LI, LU; Nummern mit führender 0 gelten als heimisch). Andere Nummern:
+Anfrage kommt an, Betreff „[Spam-Verdacht]“ und Hinweis in der Mail, aber
+keine Bestätigung an den Absender und kein MailerLite-Kontakt; die
+Danke-Ansicht verspricht dann keine Bestätigung. Nie sperren, damit kein
+echter Kunde verloren geht. `KontaktForm.tsx` und `/api/kontakt` (ungenutzt,
+nur Honigfalle) entfernt. Turnstile nur, falls Spam mit deutschen Nummern
+kommt.
 
 **SEO-Offensive 1 (21.12., live seit 22.12., 6c9dd5a):** Inhaber findet das
 Tempo zu langsam und will echte Analyse statt Einzelaufgaben. Befund und Plan

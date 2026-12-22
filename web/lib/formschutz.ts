@@ -73,6 +73,21 @@ export function drosselErreicht(ip: string): boolean {
   return false;
 }
 
+/**
+ * Wirkt die Telefonnummer wie eine aus unserem Einzugsgebiet (Deutschland,
+ * Österreich, Schweiz, dazu Liechtenstein und Luxemburg)? Die Spam-Anfragen
+ * über den Fragebogen (Okt. bis Dez. 2026) hatten alle fremde Nummern.
+ * Nur zum Markieren gedacht, nie zum Ablehnen: Auch ein echter Kunde kann
+ * eine ausländische Nummer haben oder sich vertippen.
+ */
+export function telefonAusRegion(telefon: string): boolean {
+  const roh = telefon.replace(/[^\d+]/g, "");
+  if (/^(\+|00)/.test(roh)) return /^(\+|00)(49|43|41|423|352)/.test(roh);
+  if (roh.startsWith("0")) return true;
+  // Vorwahl ohne Plus, z. B. 49178…; US-Nummern haben nur zehn Ziffern.
+  return /^(49|43|41)\d{9,}$/.test(roh);
+}
+
 /** Antwort, wenn eine der Prüfungen fehlschlägt; null, wenn alles passt. */
 export function pruefeFormular(request: Request, body: Record<string, unknown>): { status: number; error: string } | "stumm" | null {
   if (honigfalleGefuellt(body.website)) return "stumm";

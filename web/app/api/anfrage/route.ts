@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import { frageboegen, type FragebogenKey } from "@/lib/fragebogen";
 import { baueKundenMail } from "@/lib/anfrage-mail";
-import { pruefeFormular } from "@/lib/formschutz";
+import { pruefeFormular, telefonAusRegion } from "@/lib/formschutz";
 
 /**
  * Nimmt den Klick-Fragebogen einer Leistung entgegen: Antworten + Kontakt.
  * Zustellung per Resend an Pixel56 (Pflicht), Bestätigung an den Besucher
  * mit Termin-Link (Fehler dort blockieren nichts), zusätzlich Kontakt in
  * MailerLite mit Feldern (optional, Fehler dort blockieren nichts).
+ *
+ * Bei Spam-Verdacht (Telefonnummer von außerhalb der Region) kommt die Anfrage
+ * trotzdem an, im Betreff markiert. Bestätigung und MailerLite entfallen dann,
+ * damit Fremde, deren Adresse missbraucht wurde, keine Post von uns bekommen.
  */
 
 function text(value: unknown, max: number): string {
@@ -52,6 +56,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Bitte eine Telefonnummer für den Rückruf angeben." }, { status: 400 });
   }
 
+  const verdacht = !telefonAusRegion(telefon);
+
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.PIXEL56_CONTACT_FROM;
   const to = process.env.PIXEL56_CONTACT_TO;
@@ -69,6 +75,13 @@ export async function POST(request: Request) {
   const thema = bogen.key === "allgemein" ? antworten.find((a) => a.frage === bogen.fragen[0].frage)?.antwort : "";
   const betreffLeistung = thema ? `${bogen.leistung} · ${thema}` : bogen.leistung;
   const mail = [
+    ...(verdacht
+      ? [
+          "SPAM-VERDACHT: Die Telefonnummer ist nicht aus Deutschland, Österreich, der Schweiz, Liechtenstein oder Luxemburg.",
+          "Es ging keine Bestätigung raus und es wurde kein Kontakt in MailerLite angelegt. Wirkt die Anfrage echt, antworte einfach auf diese E-Mail.",
+          "",
+        ]
+      : []),
     `Neue Anfrage über den Fragebogen „${bogen.leistung}“`,
     "",
     `Name: ${name}`,
@@ -85,7 +98,7 @@ export async function POST(request: Request) {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: email, subject: `Pixel56 Anfrage ${betreffLeistung}: ${name}${betreffZusatz}`, text: mail }),
+      body: JSON.stringify({ from, to: [to], reply_to: email, subject: `${verdacht ? "[Spam-Verdacht] " : ""}Pixel56 Anfrage ${betreffLeistung}: ${name}${betreffZusatz}`, text: mail }),
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) throw new Error(`Resend ${response.status}`);
@@ -94,8 +107,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Senden fehlgeschlagen. Bitte schreib uns direkt per E-Mail oder WhatsApp." }, { status: 502 });
   }
 
+  if (verdacht) return NextResponse.json({ ok: true, bestaetigung: false });
+
   // Bestätigung an den Besucher: Antworten, Termin-Link, Ankündigung des Rückrufs.
   // Antworten darauf landen bei Pixel56. Ein Fehler hier blockiert die Anfrage nicht.
+  let bestaetigt = false;
   try {
     const kunde = baueKundenMail({ bogen, name, telefon, antworten });
     const bestaetigung = await fetch("https://api.resend.com/emails", {
@@ -104,6 +120,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({ from, to: [email], reply_to: to, subject: kunde.subject, text: kunde.text }),
       signal: AbortSignal.timeout(6000),
     });
+    bestaetigt = bestaetigung.ok;
     if (!bestaetigung.ok) console.error("Bestätigung an Besucher fehlgeschlagen:", bestaetigung.status);
   } catch (error) {
     console.error("Bestätigung an Besucher nicht gesendet:", error);
@@ -135,5 +152,5 @@ export async function POST(request: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, bestaetigung: bestaetigt });
 }

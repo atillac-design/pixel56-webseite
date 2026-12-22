@@ -20,6 +20,8 @@ export default function LeistungsAnfrage({ bogen, google }: { bogen: Fragebogen;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [telefon, setTelefon] = useState("");
+  // Nur versprechen, was wirklich rausging (siehe /api/anfrage).
+  const [bestaetigt, setBestaetigt] = useState(true);
   const [firma, setFirma] = useState("");
   const [einwilligung, setEinwilligung] = useState(false);
   const [website, setWebsite] = useState("");
@@ -77,6 +79,7 @@ export default function LeistungsAnfrage({ bogen, google }: { bogen: Fragebogen;
         setStatus("error");
         return;
       }
+      setBestaetigt(data.bestaetigung !== false);
       setStatus("success");
       setSchritt(n + 1);
     } catch {
@@ -203,7 +206,7 @@ export default function LeistungsAnfrage({ bogen, google }: { bogen: Fragebogen;
               <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M14 25l7 7 13-14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
             <h4>Danke{vorname ? `, ${vorname}` : ""}. Das ist angekommen.</h4>
-            <p className="anfrage-erklaerung">Du bekommst gleich eine Bestätigung per E-Mail. Atilla ruft dich in den nächsten Werktagen an. Soll es schneller gehen? Schreib kurz per WhatsApp, dann findet ihr direkt eine Zeit für das Telefonat.</p>
+            <p className="anfrage-erklaerung">{bestaetigt ? "Du bekommst gleich eine Bestätigung per E-Mail. " : ""}Atilla ruft dich in den nächsten Werktagen an. Soll es schneller gehen? Schreib kurz per WhatsApp, dann findet ihr direkt eine Zeit für das Telefonat.</p>
             <ul className="anfrage-protokoll">
               {zusammenfassung.map((z) => <li key={z.frage}><span>{z.frage}</span><b>{z.antwort}</b></li>)}
             </ul>
