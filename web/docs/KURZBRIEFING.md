@@ -572,6 +572,14 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
 
+**Search Console über Make (23.12., wartet auf Inhaber):** Make hat eine
+App `google-search-console` (Bericht, URL-Prüfung, Sitemaps). Damit ließen
+sich Zahlen und Indexstatus direkt abrufen, die Zip entfiele. Anmeldelink ist
+erstellt, der Versuch blieb „unvollständig“ (vermutlich blockiertes
+Pop-up). Inhaber holt die Google-Anmeldung am Computer nach. Danach: Abfrage
+bauen, Verbrauch an Make-Guthaben prüfen, nur lesen. „Indexierung
+beantragen“ geht darüber nicht. Bis dahin weiter per Zip.
+
 **Spam über den Fragebogen (gepusht 22.12.):** Vier unechte
 Anfragen seit 30.10. auf der Kontaktseite, eine Person zweimal mit
 widersprüchlichen Antworten. Honigfalle, Herkunft und Mindestzeit greifen
