@@ -22,7 +22,7 @@ const provision = { empfehlung: "bis zu 25 %" as string | null, vertrieb: "bis z
 export const metadata: Metadata = {
   title: "Partnerprogramm: Vertriebspartner werden",
   description:
-    "Pixel56 wächst mit Vertriebspartnern statt mit einer Vertriebsabteilung. Du bringst dein Netzwerk, wir bringen die Umsetzung. Freiberuflich, beteiligt, auf Dauer.",
+    "Pixel56 wächst mit Vertriebspartnern: Du bringst dein Netzwerk, wir bringen die Umsetzung. Freiberuflich, beteiligt, auf Dauer.",
   alternates: { canonical },
   openGraph: {
     title: "Pixel56 Partnerprogramm: du bringst das Netzwerk, wir die Umsetzung",

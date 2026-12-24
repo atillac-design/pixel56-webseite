@@ -128,7 +128,7 @@ const artikel: Artikel = {
     },
   ],
   quellen: [
-    { text: "Bitkom: „Erstmals nutzt die Mehrheit der Unternehmen KI“, Presseinformation vom 14. September 2026; Befragung von 603 Unternehmen ab 20 Beschäftigten, 57 Prozent setzen KI ein, 4 Prozent sagen, KI sei kein Thema", url: "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-die-Mehrheit-der-Unternehmen-KI" },
+    { text: "Bitkom: „Erstmals nutzt die Mehrheit der Unternehmen KI“, Presseinformation vom 14. September 2026; Befragung von 603 Unternehmen ab 20 Beschäftigten, 57 Prozent setzen KI ein, 4 Prozent sagen, KI sei kein Thema", url: "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI" },
     { text: "Pixel56: Abläufe und Regeln aus der Leistungsseite KI-Prozesse und Automatisierung sowie der KI-Agenten-Checkliste, Stand November 2026", url: "/ki-automatisierung" },
     { text: "Eigene Erfahrung aus Automatisierungen für Pixel56-Produkte (kmu-webseiten.de), keine Garantie für Zeitersparnis in anderen Betrieben" },
   ],

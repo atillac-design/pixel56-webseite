@@ -147,9 +147,9 @@ const artikel: Artikel = {
     },
   ],
   quellen: [
-    { text: "WhatsApp Business: Funktionen der kostenlosen Business-App (Unternehmensprofil, Begrüßungs- und Abwesenheitsnachrichten, Schnellantworten, Labels)", url: "https://business.whatsapp.com/products/business-app" },
+    { text: "WhatsApp Business: Funktionen der kostenlosen Business-App (Unternehmensprofil, Begrüßungs- und Abwesenheitsnachrichten, Schnellantworten, Labels)", url: "https://whatsappbusiness.com/products/business-app/" },
     { text: "WhatsApp-Hilfe: So verwendest du Klick-zum-Chat (Link wa.me mit Nummer und vorausgefülltem Text)", url: "https://faq.whatsapp.com/general/26000030" },
-    { text: "WhatsApp Business Platform: Preise je Nachrichtenart", url: "https://business.whatsapp.com/products/platform-pricing" },
+    { text: "WhatsApp Business Platform: Preise je Nachrichtenart", url: "https://whatsappbusiness.com/products/platform-pricing/" },
     { text: "WhatsApp-Datenschutzrichtlinie für den Europäischen Wirtschaftsraum, Abschnitt zu Adressbuch und Kontaktabgleich", url: "https://www.whatsapp.com/legal/privacy-policy-eea" },
     { text: "Gesetz gegen den unlauteren Wettbewerb (UWG), § 7 Unzumutbare Belästigungen: Werbung per elektronischer Post nur mit vorheriger ausdrücklicher Einwilligung", url: "https://www.gesetze-im-internet.de/uwg_2004/__7.html" },
   ],

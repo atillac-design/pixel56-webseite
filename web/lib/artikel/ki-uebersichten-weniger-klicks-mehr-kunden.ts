@@ -116,11 +116,11 @@ const artikel: Artikel = {
     },
   ],
   quellen: [
-    { text: "Sistrix: Anteil der Suchanfragen mit KI-Übersicht in Deutschland, Auswertung von über 100 Millionen Suchbegriffen; rund 17 % im August 2025, rund 20 % Anfang 2026", url: "https://www.sistrix.de/frag-sistrix/ai-grundlagen/ai-overviews" },
+    { text: "Sistrix: Anteil der Suchanfragen mit KI-Übersicht in Deutschland, Auswertung von über 100 Millionen Suchbegriffen; rund 17 % im August 2025, rund 20 % Anfang 2026", url: "https://www.sistrix.de/frag-sistrix/ai-grundlagen/ai-overviews/" },
     { text: "Google: Start des KI-Modus in Deutschland und weiteren europäischen Ländern, Oktober 2025" },
     { text: "OpenAI: über 900 Millionen wöchentlich aktive Nutzer von ChatGPT, Mitteilung vom 27. Februar 2026" },
     { text: "Google Search Console: Klicks aus KI-Übersichten seit Juni 2025 im Leistungsbericht; Bericht „Generative KI“ seit Juni 2026 (Testphase)" },
-    { text: "OpenAI: Übersicht der Zugriffe OAI-SearchBot und GPTBot", url: "https://platform.openai.com/docs/bots" },
+    { text: "OpenAI: Übersicht der Zugriffe OAI-SearchBot und GPTBot", url: "https://developers.openai.com/api/docs/bots" },
   ],
 };
 

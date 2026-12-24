@@ -21,7 +21,7 @@ const pfad = "/handwerk/dachdecker";
 export const metadata: Metadata = {
   title: "Website für Dachdecker: Anfragen und Bewerber",
   description:
-    "Website für deinen Dachdeckerbetrieb: Leistungen einzeln gezeigt, schneller Weg bei Sturmschäden, echte Baustellenfotos und eine Karriereseite für Gesellen. Mit echten Dachdecker-Projekten.",
+    "Website für deinen Dachdeckerbetrieb: klare Leistungen, schneller Weg bei Sturmschäden und Karriereseite für Gesellen. Mit drei echten Projekten.",
   alternates: { canonical: pfad },
   openGraph: {
     title: "Website für Dachdecker | Pixel56",

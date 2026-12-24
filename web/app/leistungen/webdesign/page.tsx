@@ -32,7 +32,7 @@ import { googleAnzahlLautProfil, googleBewertungLautProfil } from "@/lib/google-
 export const metadata: Metadata = {
   title: "Webdesign Agentur: Websites, die Anfragen bringen",
   description:
-    "Individuelle Websites für kleine und mittelständische Unternehmen, deutschlandweit: klare Struktur, Texte mit Suchintention, schnelle Technik, Relaunch ohne Verlust.",
+    "Individuelle Websites für kleine und mittelständische Unternehmen: klare Struktur, Texte mit Suchintention, schnelle Technik, Relaunch ohne Verlust.",
   alternates: { canonical: serviceRoutes.webdesign },
   openGraph: {
     title: "Webdesign Agentur: Websites, die Anfragen bringen | Pixel56",

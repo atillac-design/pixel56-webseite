@@ -23,7 +23,7 @@ const pfad = "/handwerk";
 export const metadata: Metadata = {
   title: "Marketing für Handwerker: Website, Google & Ads",
   description:
-    "Mehr passende Anfragen und Bewerber für deinen Handwerksbetrieb: Website, Google-Profil, Google Ads und Meta Ads in der richtigen Reihenfolge. Aus Koblenz, deutschlandweit.",
+    "Mehr passende Anfragen und Bewerber für deinen Handwerksbetrieb: Website, Google-Profil, Google Ads und Meta Ads in der richtigen Reihenfolge.",
   alternates: { canonical: pfad },
   openGraph: {
     title: "Marketing für Handwerksbetriebe | Pixel56",

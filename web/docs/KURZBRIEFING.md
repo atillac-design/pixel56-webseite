@@ -1,4 +1,4 @@
-# Kurzbriefing — Stand 22.12.2026
+# Kurzbriefing — Stand 24.12.2026
 
 Einstieg für jede neue Sitzung. Kurz halten (unter 150 Zeilen), nach jedem
 Arbeitsschritt aktualisieren. Details und Begründungen stehen im Protokoll
@@ -571,6 +571,16 @@ inhaltlich ausbauen und aus Blogartikeln verlinken. Hinweis: `https://pixel56.de
 (ohne www) erscheint mit 1.396 Impressionen auf 4,6 (Markensuchen); Live-Test:
 301 auf www, also in Ordnung; beim Inhaber optional URL-Prüfung der
 Startseite, ob Google `www` als kanonisch gewählt hat. Nächster Export Anfang Januar.
+
+**Ahrefs-Bericht (24.12., Korrekturen lokal, Push auf Freigabe):** Health
+Score 99. „Noindex page“ 23 = 22 bewusst abgeschaltete Ortsseiten + AGB,
+gewollt; laut Export 21.12. hatten alle 22 zusammen 0 Klicks. Behoben: vier
+Beschreibungen über 160 Zeichen (`/handwerk`, `/handwerk/dachdecker`,
+`/webdesign`, `/partner`), Altlinks in Blogartikeln auf `/kontakt` statt über
+Weiterleitung, fünf umgezogene Quellenlinks. Offen: Quelle der 32-Prozent-Zahl
+in `warum-langsame-website-kunden-kostet` leitet bei Google nur noch auf eine
+Übersicht, neuen Beleg suchen oder Zahl ersetzen. WhatsApp-Links leiten
+immer weiter, das ist normal.
 
 **Search Console über Make (23.12., wartet auf Inhaber):** Make hat eine
 App `google-search-console` (Bericht, URL-Prüfung, Sitemaps). Damit ließen
